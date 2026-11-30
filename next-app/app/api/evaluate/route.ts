@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type } from '@google/genai';
 import { buildValuationEventParams } from '@/lib/analytics';
-import { applyWunschpreisRule } from '@/lib/wunschpreis';
+import { CLASSIC_AGE_YEARS, dealerMarginRange, finalizeValuation, vehicleAgeYears } from '@/lib/valuationPricing';
 
 // nodejs runtime: avoids Edge cold-start latency; allows more memory for Gemini streaming
 export const runtime = 'nodejs';
@@ -101,7 +101,8 @@ export async function POST(req: Request) {
     const brand = freeText(details.brand);
     const model = freeText(details.model);
     const variant = freeText(details.variant);
-    const classicCutoffYear = new Date().getFullYear() - 30;
+    const classicCutoffYear = new Date().getFullYear() - CLASSIC_AGE_YEARS;
+    const dealerMargin = dealerMarginRange(vehicleAgeYears(details.year));
 
     const prompt = `Handel als KFZ-Einkaufsdirektor eines Premium-Ankaufportals.
       ZIEL: Berechne den Händler-Ankaufspreis für ein Fahrzeug mit folgenden Daten:
@@ -123,13 +124,12 @@ export async function POST(req: Request) {
       BEWERTUNGS-LOGIK:
       1. Nutze Google Search Grounding für aktuelle Marktpreise (Mobile.de/Autoscout24).
       2. Berücksichtige Wertverlust für Getriebeart und Motorleistung.
-      3. Abzug Händlermarge & Risiko: Ca. 23-30% vom Marktwert.
+      3. Abzug Händlermarge & Risiko: Ca. ${dealerMargin} vom Marktwert.
       4. Wenn eine Variante angegeben ist, nutze Vergleichsangebote genau dieser Motorisierung bzw. Ausführung.
       5. Erstzulassung ${classicCutoffYear} oder älter: als Oldtimer bewerten (Klassik-Marktpreise, H-Kennzeichen-Fähigkeit). Der Zustand ist hier der wichtigste Preisfaktor, die Laufleistung zählt weniger.
 
       AUSGABE-FORMAT (JSON):
       - estimatedPrice: Finaler Preis (Zahl).
-      - priceRange: { min: Zahl, max: Zahl } (+/- 10%).
       - explanation: Ein Text (30 Wörter) an den Kunden über die Vorteile unseres Services (Sofortankauf, keine Haftung, Banküberweisung). Nenne keine Preise und bezeichne den Preis nie als Angebot, Garantie oder Zusage.
       - marketTrend: (Up, Down, Stable).`;
 
@@ -144,21 +144,13 @@ export async function POST(req: Request) {
           type: Type.OBJECT,
           properties: {
             estimatedPrice: { type: Type.NUMBER },
-            priceRange: {
-              type: Type.OBJECT,
-              properties: {
-                min: { type: Type.NUMBER },
-                max: { type: Type.NUMBER },
-              },
-              required: ['min', 'max'],
-            },
             explanation: { type: Type.STRING },
             marketTrend: {
               type: Type.STRING,
               enum: ['Up', 'Down', 'Stable'],
             },
           },
-          required: ['estimatedPrice', 'priceRange', 'explanation', 'marketTrend'],
+          required: ['estimatedPrice', 'explanation', 'marketTrend'],
         },
       },
     });
@@ -176,13 +168,20 @@ export async function POST(req: Request) {
     try {
       const parsed = JSON.parse(responseText);
       result = parsed;
-      // Apply the Wunschpreis rule here so the raw AI price never reaches the browser.
+      // Deductions, Wunschpreis rule and price corridor are applied here so the raw AI price never reaches the browser.
       if (
         typeof parsed?.estimatedPrice === 'number' &&
-        typeof parsed?.priceRange?.min === 'number' &&
-        typeof parsed?.priceRange?.max === 'number'
+        Number.isFinite(parsed.estimatedPrice) &&
+        parsed.estimatedPrice > 0
       ) {
-        result = applyWunschpreisRule(parsed, details?.desiredPrice);
+        result = {
+          ...parsed,
+          ...finalizeValuation(parsed.estimatedPrice, {
+            year: details?.year,
+            mileage: details?.mileage,
+            desiredPrice: details?.desiredPrice,
+          }),
+        };
         responseBody = JSON.stringify(result);
       }
     } catch {
