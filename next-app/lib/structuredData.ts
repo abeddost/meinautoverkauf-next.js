@@ -50,7 +50,7 @@ export const buildLocalBusinessSchema = (siteUrl: string): Record<string, unknow
     vatID: "DE332778289",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Am Kuemmerling 41a",
+      streetAddress: "Am Kümmerling 41a",
       postalCode: "55294",
       addressLocality: "Bodenheim",
       addressRegion: "Rheinland-Pfalz",

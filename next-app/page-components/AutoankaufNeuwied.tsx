@@ -24,7 +24,7 @@ const AutoankaufNeuwiedPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf Neuwied - <span className="text-brand-orange">regional verkaufen mit klarem Zeitplan</span>
           </h1>
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-5">
-            Der Automarkt in Neuwied funktioniert anders als in einer reinen Grossstadt. Viele Fahrzeuge werden hier als
+            Der Automarkt in Neuwied funktioniert anders als in einer reinen Großstadt. Viele Fahrzeuge werden hier als
             Pendlerautos genutzt: morgens über B42 oder B256 Richtung Koblenz, beruflich weiter in den Raum Bonn oder
             überregional auf die Fernachsen. Das erzeugt typische Profile mit solider Wartung, aber oft höherer
             Laufleistung. Genau diese Fahrzeuge werden im privaten Verkauf häufig unter Wert diskutiert, obwohl sie für
@@ -129,7 +129,7 @@ const AutoankaufNeuwiedPage: React.FC<Props> = ({ onCtaClick }) => {
                 text: 'Bei Kombis und SUVs aus Familienhaushalten sind Pflegezustand, Innenraum und nachvollziehbare Historie oft kaufentscheidend.',
               },
               {
-                title: 'Aeltere Fahrzeuge mit Restwert',
+                title: 'Ältere Fahrzeuge mit Restwert',
                 text: 'Auch ältere Fahrzeuge lassen sich fair verkaufen, wenn Unterlagen vollständig und bekannte Mängel transparent beschrieben sind.',
               },
               {
@@ -174,7 +174,7 @@ const AutoankaufNeuwiedPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Zeit bis zum Abschluss', mv: 'Häufig 1 bis 2 Tage', privat: 'Mehrere Wochen möglich', handler: 'Abhängig von Ankaufinteresse' },
-                  { label: 'Planbarkeit', mv: 'Fester Ablauf mit Termin', privat: 'Absagen und Neuverhandlungen', handler: 'Gebunden an Oeffnungszeiten' },
+                  { label: 'Planbarkeit', mv: 'Fester Ablauf mit Termin', privat: 'Absagen und Neuverhandlungen', handler: 'Gebunden an Öffnungszeiten' },
                   { label: 'Preisermittlung', mv: 'Marktdaten plus Fahrzeugzustand', privat: 'Stark verhandlungsabhängig', handler: 'Interner Ankaufkorridor' },
                   { label: 'Neuwied-spezifischer Aufwand', mv: 'Unterstützung ohne eigenen Weg zur Zulassungsstelle Neuwied', privat: 'Abmeldung und Nachweise selbst organisieren', handler: 'Service nicht immer enthalten' },
                 ].map((row, idx) => (
@@ -192,7 +192,7 @@ const AutoankaufNeuwiedPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 gap-4 md:hidden">
             {[
               { label: 'Zeit bis zum Abschluss', mv: 'Häufig 1 bis 2 Tage', privat: 'Mehrere Wochen möglich', handler: 'Abhängig von Ankaufinteresse' },
-              { label: 'Planbarkeit', mv: 'Fester Ablauf mit Termin', privat: 'Absagen und Neuverhandlungen', handler: 'Gebunden an Oeffnungszeiten' },
+              { label: 'Planbarkeit', mv: 'Fester Ablauf mit Termin', privat: 'Absagen und Neuverhandlungen', handler: 'Gebunden an Öffnungszeiten' },
               { label: 'Preisermittlung', mv: 'Marktdaten plus Fahrzeugzustand', privat: 'Stark verhandlungsabhängig', handler: 'Interner Ankaufkorridor' },
               { label: 'Neuwied-spezifischer Aufwand', mv: 'Unterstützung ohne eigenen Weg zur Zulassungsstelle Neuwied', privat: 'Abmeldung und Nachweise selbst organisieren', handler: 'Service nicht immer enthalten' },
             ].map((row) => (

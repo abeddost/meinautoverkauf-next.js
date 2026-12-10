@@ -131,7 +131,7 @@ const AutoankaufWetzlarPage: React.FC<Props> = ({ onCtaClick }) => {
                 text: 'Durch den lokalen Wirtschaftsstandort werden Firmenfahrzeuge häufig in festen Zyklen ersetzt. Gute Dokumentation schafft hier klare Preisgrundlagen.',
               },
               {
-                title: 'Aeltere Fahrzeuge mit Restwertpotenzial',
+                title: 'Ältere Fahrzeuge mit Restwertpotenzial',
                 text: 'Auch bei älteren Modellen ist ein seriöser Ankauf möglich, sofern Unterlagen vollständig und bekannte Mängel offen kommuniziert sind.',
               },
             ].map((item) => (
@@ -173,7 +173,7 @@ const AutoankaufWetzlarPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Geschwindigkeit', mv: 'Häufig 24 bis 48 Stunden', privat: 'Oft mehrere Wochen', handler: 'Je nach Ankaufbedarf' },
-                  { label: 'Planungssicherheit', mv: 'Verbindlicher Terminprozess', privat: 'Anfragen mit hoher Ausfallquote', handler: 'Oeffnungszeitengebunden' },
+                  { label: 'Planungssicherheit', mv: 'Verbindlicher Terminprozess', privat: 'Anfragen mit hoher Ausfallquote', handler: 'Öffnungszeitengebunden' },
                   { label: 'Preisfindung', mv: 'Regional und datenbasiert', privat: 'Stark von Verhandlung abhängig', handler: 'Interne Kalkulation mit Sicherheitsabschlag' },
                   { label: 'Wetzlar-spezifischer Verwaltungsaufwand', mv: 'Unterstützung ohne Zusatztermine bei der Zulassungsstelle', privat: 'Abmeldung und Nachweise komplett selbst', handler: 'Service je Betrieb unterschiedlich' },
                 ].map((row, idx) => (
@@ -191,7 +191,7 @@ const AutoankaufWetzlarPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 gap-4 md:hidden">
             {[
               { label: 'Geschwindigkeit', mv: 'Häufig 24 bis 48 Stunden', privat: 'Oft mehrere Wochen', handler: 'Je nach Ankaufbedarf' },
-              { label: 'Planungssicherheit', mv: 'Verbindlicher Terminprozess', privat: 'Anfragen mit hoher Ausfallquote', handler: 'Oeffnungszeitengebunden' },
+              { label: 'Planungssicherheit', mv: 'Verbindlicher Terminprozess', privat: 'Anfragen mit hoher Ausfallquote', handler: 'Öffnungszeitengebunden' },
               { label: 'Preisfindung', mv: 'Regional und datenbasiert', privat: 'Stark von Verhandlung abhängig', handler: 'Interne Kalkulation mit Sicherheitsabschlag' },
               { label: 'Wetzlar-spezifischer Verwaltungsaufwand', mv: 'Unterstützung ohne Zusatztermine bei der Zulassungsstelle', privat: 'Abmeldung und Nachweise komplett selbst', handler: 'Service je Betrieb unterschiedlich' },
             ].map((row) => (
