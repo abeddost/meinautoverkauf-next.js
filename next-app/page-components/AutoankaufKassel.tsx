@@ -35,8 +35,7 @@ const AutoankaufKasselPage: React.FC<Props> = ({ onCtaClick }) => {
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-5">
             Unser Autoankauf in Kassel setzt genau dort an. Sie starten mit einer kostenlosen Online-Bewertung und
             erhalten eine transparente erste Einschätzung auf Basis aktueller Marktdaten. Danach entscheiden Sie in
-            Ruhe, ob Sie den nächsten Schritt gehen möchten. Bei Interesse koordinieren wir einen Termin, prüfen
-            Fahrzeugzustand und Unterlagen klar strukturiert und schließen den Ankauf rechtssicher ab. Diese
+            Ruhe, ob Sie den nächsten Schritt gehen möchten. Bei Interesse vereinbaren wir einen Übergabetermin an einem unserer Standorte im Rhein-Main-Gebiet (Bodenheim, Rüsselsheim oder Wiesbaden), prüfen dort Fahrzeugzustand und Unterlagen klar strukturiert und schließen den Ankauf rechtssicher ab. Diese
             Terminlogik spart besonders in einem vollen Arbeitsalltag spürbar Zeit gegenüber einem offenen
             Privatverkauf.
           </p>
@@ -92,8 +91,8 @@ const AutoankaufKasselPage: React.FC<Props> = ({ onCtaClick }) => {
               },
               {
                 step: '02',
-                title: 'Termin in Kassel abstimmen',
-                text: 'Wir koordinieren ein passendes Zeitfenster, prüfen Fahrzeug und Unterlagen transparent und beantworten offene Fragen direkt.',
+                title: 'Übergabetermin abstimmen',
+                text: 'Wir koordinieren ein passendes Zeitfenster. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt, dort prüfen wir Fahrzeug und Unterlagen transparent und beantworten offene Fragen direkt.',
               },
               {
                 step: '03',
@@ -150,8 +149,7 @@ const AutoankaufKasselPage: React.FC<Props> = ({ onCtaClick }) => {
           <p className="text-slate-300 font-medium leading-relaxed mb-4">
             Kassel ist mit dem Bergpark Wilhelmshöhe nicht nur kulturell bekannt, sondern zugleich ein zentraler
             Mobilitätsstandort in Nordhessen. Rund um das Kasseler Kreuz sowie den Bahnhof Kassel-Wilhelmshöhe ändern
-            sich Verkehrsfenster je nach Tageszeit deutlich. Deshalb stimmen wir Termine so ab, dass Übergaben in Ihren
-            Alltag passen und keine zusätzlichen Wege verursachen.
+            sich Verkehrsfenster je nach Tageszeit deutlich. Wichtig für Ihre Planung: Einen Standort in Kassel haben wir nicht. Die Übergabe erfolgt an unseren Standorten im Rhein-Main-Gebiet, von Kassel aus rund 220 km entfernt. Preisrahmen und Unterlagen klären wir deshalb vorab online und telefonisch, damit ein einziger Termin genügt.
           </p>
           <p className="text-slate-300 font-medium leading-relaxed">
             Diese regionale Besonderheit zwischen Stadtverkehr und Autobahnkorridor fließt auch in die Bewertung ein,

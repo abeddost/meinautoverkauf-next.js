@@ -54,7 +54,7 @@ const AutoankaufWiesbadenPage: React.FC<Props> = ({ onCtaClick }) => {
           </h1>
           
           <p className="text-lg text-slate-600 leading-relaxed mb-6 font-medium">
-            Sie möchten Ihr <strong>Auto in Wiesbaden verkaufen</strong>? Als erfahrener Partner für <strong>Autoankauf Wiesbaden</strong> bieten wir Ihnen einen komfortablen Service direkt vor Ihrer Haustür – ob am Kurhaus, in Biebrich am Rhein, in Dotzheim oder Mainz-Kastel. Keine Fahrten nach Frankfurt nötig: Wir kommen zu Ihnen, bewerten Ihr Fahrzeug fair und zahlen sofort aus. Egal ob gepflegter Gebrauchtwagen, Luxusfahrzeug, <strong>Motorschaden Ankauf Wiesbaden</strong> oder <strong>Unfallwagen Ankauf Wiesbaden</strong> – bei uns sind Sie richtig.
+            Sie möchten Ihr <strong>Auto in Wiesbaden verkaufen</strong>? Als erfahrener Partner für <strong>Autoankauf Wiesbaden</strong> bieten wir Ihnen einen komfortablen Service direkt vor Ihrer Haustür – ob am Kurhaus, in Biebrich am Rhein, in Dotzheim oder Mainz-Kastel. Keine Fahrten nach Frankfurt nötig: Nach Absprache kommen wir zu Ihnen, bewerten Ihr Fahrzeug fair und zahlen sofort aus. Egal ob gepflegter Gebrauchtwagen, Luxusfahrzeug, <strong>Motorschaden Ankauf Wiesbaden</strong> oder <strong>Unfallwagen Ankauf Wiesbaden</strong> – bei uns sind Sie richtig.
           </p>
 
           <div className="bg-gradient-to-br from-orange-50 to-white border-2 border-orange-200/60 rounded-3xl p-8 mb-12 relative overflow-hidden">
@@ -72,7 +72,7 @@ const AutoankaufWiesbadenPage: React.FC<Props> = ({ onCtaClick }) => {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange font-black">→</span>
-                <span>Abholung in ganz Wiesbaden & Umgebung</span>
+                <span>Abholung nach Absprache in ganz Wiesbaden & Umgebung</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange font-black">→</span>
@@ -115,7 +115,7 @@ const AutoankaufWiesbadenPage: React.FC<Props> = ({ onCtaClick }) => {
 
             <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100 my-8 relative overflow-hidden">
               <div className="absolute -left-6 -top-6 w-24 h-24 bg-blue-100/50 rounded-full blur-xl"></div>
-              <h3 className="text-lg md:text-xl font-black text-brand-dark mb-4 relative z-10">Kostenlose Abholung in ganz Wiesbaden und Umgebung:</h3>
+              <h3 className="text-lg md:text-xl font-black text-brand-dark mb-4 relative z-10">Kostenlose Abholung nach Absprache in ganz Wiesbaden und Umgebung:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <h4 className="font-bold text-brand-orange mb-2">Wiesbaden Stadtteile:</h4>
@@ -298,7 +298,7 @@ const AutoankaufWiesbadenPage: React.FC<Props> = ({ onCtaClick }) => {
               Die Wiesbadener Zulassungsstelle am Konrad-Adenauer-Ring kennen wir aus jahrelanger Praxis. Wir übernehmen die komplette Abmeldung Ihres Fahrzeugs – Sie müssen nicht einmal persönlich zur Behörde. Das spart Ihnen Zeit, Parkplatzsuche und Wartezeiten. Bei uns läuft alles digital und effizient.
             </p>
 
-            <h2 className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Wiesbaden Stadtteile – Wo wir Ihr Auto abholen</h2>
+            <h2 className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Wiesbaden Stadtteile – Wo wir Ihr Auto nach Absprache abholen</h2>
             
             <h3 className="text-lg md:text-xl font-bold text-brand-dark mt-8 mb-4">Wiesbaden Mitte & Rheingauviertel</h3>
             <p className="font-medium leading-relaxed">
@@ -428,7 +428,7 @@ const AutoankaufWiesbadenPage: React.FC<Props> = ({ onCtaClick }) => {
           <section className="mt-12 text-slate-700 font-medium leading-relaxed space-y-4 relative">
             <div className="absolute -right-6 -top-6 w-24 h-24 bg-orange-50 rounded-full blur-2xl"></div>
             <p className="relative z-10">
-              Der <strong>Autoankauf Wiesbaden</strong> mit Meinautoverkauf.de ist die unkomplizierte, sichere und faire Alternative zum privaten Verkauf. Ob Sie in der prachtvollen Innenstadt nahe dem Kurhaus wohnen, in Biebrich am Rhein, im grünen Dotzheim oder in Mainz-Kastel – wir kommen zu Ihnen! Sie sparen Zeit, vermeiden Stress mit unseriösen Käufern und erhalten einen marktgerechten Preis basierend auf aktuellen Wiesbadener Marktdaten.
+              Der <strong>Autoankauf Wiesbaden</strong> mit Meinautoverkauf.de ist die unkomplizierte, sichere und faire Alternative zum privaten Verkauf. Ob Sie in der prachtvollen Innenstadt nahe dem Kurhaus wohnen, in Biebrich am Rhein, im grünen Dotzheim oder in Mainz-Kastel – nach Absprache kommen wir zu Ihnen! Sie sparen Zeit, vermeiden Stress mit unseriösen Käufern und erhalten einen marktgerechten Preis basierend auf aktuellen Wiesbadener Marktdaten.
             </p>
             <p className="relative z-10">
               <strong>Auto verkaufen Wiesbaden</strong> war noch nie so einfach: Kostenlose Online-Bewertung, persönliche Besichtigung vor Ort, sofortige Auszahlung und kostenlose Abmeldung bei der Zulassungsstelle. Egal ob <strong>Gebrauchtwagen Ankauf Wiesbaden</strong>, <strong>Motorschaden Ankauf Wiesbaden</strong> oder <strong>Unfallwagen Ankauf Wiesbaden</strong> – wir sind Ihr vertrauensvoller Partner in der hessischen Landeshauptstadt.

@@ -42,7 +42,7 @@ const AutoankaufOffenbachPage: React.FC<Props> = ({ onCtaClick }) => {
           </h1>
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-8 max-w-3xl">
             Sie möchten Ihr Auto in Offenbach verkaufen und nicht wochenlang auf Anfragen warten?
-            Wir bieten Ihnen einen direkten Ankauf mit transparenter Bewertung, kostenloser Abholung
+            Wir bieten Ihnen einen direkten Ankauf mit transparenter Bewertung, kostenloser Abholung nach Absprache
             und schneller Auszahlung. Ohne Inserat, ohne Preisdrückerei, ohne unnötigen Aufwand.
           </p>
 
@@ -52,7 +52,7 @@ const AutoankaufOffenbachPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Online-Bewertung in 2 Minuten',
                 'Express-Auszahlung am Übergabetag',
-                'Kostenlose Abholung in ganz Offenbach und Umgebung',
+                'Kostenlose Abholung in ganz Offenbach und Umgebung nach Absprache',
                 'Abmeldung bei der Zulassungsstelle Stadt Offenbach inklusive',
                 'Ankauf auch von Pendlerfahrzeugen mit hoher Laufleistung',
                 'Flexible Termine auch außerhalb klassischer Bürozeiten',
@@ -135,7 +135,7 @@ const AutoankaufOffenbachPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin wählen',
-                desc: 'Wir kommen zu Ihnen nach Offenbach oder ins direkte Umland, auch kurzfristig.',
+                desc: 'Sie bringen Ihr Auto zu einem unserer Standorte, oder wir kommen nach Absprache zu Ihnen nach Offenbach oder ins direkte Umland, auch kurzfristig.',
               },
               {
                 step: '03',

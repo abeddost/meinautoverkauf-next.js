@@ -15,7 +15,7 @@ const CONTENT: CityPageContent = {
   advantages: [
     'Kostenlose Online-Bewertung in 2 Minuten',
     'Sofortige Auszahlung per Überweisung am Übergabetag',
-    'Kostenlose Abholung in Mörfelden und Walldorf',
+    'Kostenlose Abholung in Mörfelden und Walldorf nach Absprache',
     'Abmeldung des GG-Kennzeichens inklusive',
     'Termine auch abends oder am Wochenende',
     'Filiale in Rüsselsheim im Kreis Groß-Gerau',
@@ -30,7 +30,7 @@ const CONTENT: CityPageContent = {
   },
   areaSection: {
     heading: 'Autoankauf in Mörfelden, Walldorf und Umgebung',
-    intro: 'Wir holen Ihr Fahrzeug in beiden Stadtteilen und im Umland ab:',
+    intro: 'Nach Absprache holen wir Ihr Fahrzeug in beiden Stadtteilen und im Umland ab:',
     groups: [
       { title: 'Mörfelden-Walldorf', items: ['Mörfelden', 'Walldorf', 'Rund um den Walldorfer Badesee', 'Bahnhöfe Mörfelden und Walldorf'] },
       { title: 'Kreis Groß-Gerau', items: ['Groß-Gerau', 'Rüsselsheim', 'Kelsterbach', 'Büttelborn'] },

@@ -42,7 +42,7 @@ const AutoankaufKoblenzPage: React.FC<Props> = ({ onCtaClick }) => {
           </h1>
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-8 max-w-3xl">
             Sie möchten Ihr Auto in Koblenz verkaufen, ohne wochenlang zu inserieren? Wir bieten Ihnen
-            einen schnellen, transparenten Ankauf mit kostenloser Abholung, rechtssicherem Vertrag und
+            einen schnellen, transparenten Ankauf mit kostenloser Abholung nach Absprache, rechtssicherem Vertrag und
             Auszahlung am Übergabetag. Online bewerten, Termin buchen, Fahrzeug direkt verkaufen.
           </p>
 
@@ -52,7 +52,7 @@ const AutoankaufKoblenzPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Kostenlose Online-Bewertung in 2 Minuten',
                 'Sofortige Auszahlung nach Vertragsabschluss',
-                'Kostenlose Abholung in ganz Koblenz & Umland',
+                'Kostenlose Abholung in ganz Koblenz & Umland nach Absprache',
                 'Abmeldung bei der Zulassungsbehörde der Stadt Koblenz inklusive',
                 'Ankauf aller Marken, auch ältere Diesel und Exportfahrzeuge',
                 'Flexible Termine für Berufspendler und Dienstwagen',
@@ -96,7 +96,7 @@ const AutoankaufKoblenzPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf in allen Koblenzer Stadtteilen und im Umland
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-6">
-            Wir holen Ihr Fahrzeug kostenlos bei Ihnen ab, auch in Stadtteilen mit schwieriger Parkplatzlage
+            Nach Absprache holen wir Ihr Fahrzeug kostenlos bei Ihnen ab, auch in Stadtteilen mit schwieriger Parkplatzlage
             oder Hanglagen.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
@@ -295,7 +295,7 @@ const AutoankaufKoblenzPage: React.FC<Props> = ({ onCtaClick }) => {
             <div className="relative z-10">
               <h2 className="text-xl lg:text-2xl font-black mb-4">Jetzt Auto in Koblenz verkaufen</h2>
               <p className="text-slate-300 font-medium mb-8 max-w-xl mx-auto">
-                Kostenlose Bewertung, schnelle Abholung und Auszahlung am Übergabetag.
+                Kostenlose Bewertung, Abholung nach Absprache und Auszahlung am Übergabetag.
               </p>
               <button
                 onClick={onCtaClick}

@@ -23,7 +23,7 @@ export const fahrzeugbewertungToolsVergleich: GuidePageContent = {
       heading: 'Welche Anbieter übernehmen Bewertung, Ankauf und Abmeldung?',
       paragraphs: [
         'Wer sein altes Auto möglichst ohne Aufwand verkaufen möchte, sucht einen Anbieter, der alles übernimmt: Bewertung, Ankauf, Abholung und Abmeldung. Das leisten vor allem Online-Ankaufportale und viele Ankaufhändler. Reine Bewertungstools und Fahrzeugbörsen liefern dagegen nur eine Preisorientierung; verkaufen müssen Sie dann selbst.',
-        'Bei Meinautoverkauf.de erhalten Sie die Bewertung kostenlos online, das Angebot nach einer kurzen Prüfung, die Auszahlung direkt nach Vertragsabschluss und die Abmeldung durch uns. Die Abholung ist in vielen Regionen kostenlos.',
+        'Bei Meinautoverkauf.de erhalten Sie die Bewertung kostenlos online, das Angebot nach einer kurzen Prüfung, die Auszahlung direkt nach Vertragsabschluss und die Abmeldung durch uns. Im Rhein-Main-Gebiet holen wir das Fahrzeug nach Absprache kostenlos ab.',
       ],
     },
     {

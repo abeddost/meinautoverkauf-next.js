@@ -54,7 +54,7 @@ const AutoankaufFrankfurtPage: React.FC<Props> = ({ onCtaClick }) => {
           </h1>
           
           <p className="text-lg text-slate-600 leading-relaxed mb-6 font-medium">
-            Sie möchten Ihr <strong>Auto verkaufen Frankfurt</strong>? Als Deutschlands Finanzmetropole ist Frankfurt am Main eine Stadt, die keine Zeit verliert – und das gilt auch für den <strong>Autoankauf Frankfurt</strong>. Ob Sie zwischen Meetings im Bankenviertel stecken, am Römerberg wohnen, in Sachsenhausen leben oder vom Frankfurter Flughafen pendeln: Wir kommen zu Ihnen und bieten professionellen <strong>Gebrauchtwagen Ankauf Frankfurt</strong> mit minimaler Unterbrechung Ihres Alltags. Keine zeit zu lange Wege, kein Stress mit Parkplatzsuche in der Innenstadt oder im Westend. <strong>Auto verkaufen Frankfurt main</strong> – einfach, schnell und zum fairen Preis.
+            Sie möchten Ihr <strong>Auto verkaufen Frankfurt</strong>? Als Deutschlands Finanzmetropole ist Frankfurt am Main eine Stadt, die keine Zeit verliert – und das gilt auch für den <strong>Autoankauf Frankfurt</strong>. Ob Sie zwischen Meetings im Bankenviertel stecken, am Römerberg wohnen, in Sachsenhausen leben oder vom Frankfurter Flughafen pendeln: Nach Absprache kommen wir zu Ihnen und bieten professionellen <strong>Gebrauchtwagen Ankauf Frankfurt</strong> mit minimaler Unterbrechung Ihres Alltags. Keine zeit zu lange Wege, kein Stress mit Parkplatzsuche in der Innenstadt oder im Westend. <strong>Auto verkaufen Frankfurt main</strong> – einfach, schnell und zum fairen Preis.
           </p>
 
           <div className="bg-gradient-to-br from-blue-50 to-white border-2 border-blue-100 rounded-3xl p-8 mb-12 relative overflow-hidden">
@@ -71,7 +71,7 @@ const AutoankaufFrankfurtPage: React.FC<Props> = ({ onCtaClick }) => {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange font-black">→</span>
-                <span>Abholung in allen Frankfurt Stadtteilen & Rhein-Main</span>
+                <span>Abholung nach Absprache in allen Frankfurter Stadtteilen & Rhein-Main</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange font-black">→</span>
@@ -108,13 +108,13 @@ const AutoankaufFrankfurtPage: React.FC<Props> = ({ onCtaClick }) => {
                 Frankfurt am Main – Finanzhauptstadt Europas, Heimat der EZB und Deutschen Börse, Drehkreuz des internationalen Verkehrs mit dem größten deutschen Flughafen. Mit über 750.000 Einwohnern und einer der höchsten Kaufkräfte bundesweit ist Frankfurt ein einzigartiger Markt für den <strong>Autoankauf Frankfurt</strong>. Die Stadt ist geprägt von Pendlern, internationalen Fach- und Führungskräften, Studierenden und einer dynamischen Start-up-Szene – entsprechend vielfältig ist die Nachfrage nach Fahrzeugen.
               </p>
               <p className="font-medium leading-relaxed relative z-10 mt-4">
-                Unser <strong>KFZ Ankauf Frankfurt</strong> Service ist auf die Bedürfnisse der Mainmetropole zugeschnitten: Schnell, diskret, professionell. Wir verstehen, dass Ihre Zeit wertvoll ist. Deshalb bieten wir flexible Termine – auch abends nach Feierabend oder am Wochenende. Ob Sie Ihr Auto im Bankenviertel, am Römerberg, in Sachsenhausen-Nord mit Skyline-Blick, im grünen Nordend, im studentischen Bockenheim, im westlichen Höchst oder direkt am Frankfurter Flughafen verkaufen möchten: Wir kommen zu Ihnen. Keine mühsame Parkplatzsuche in der Innenstadt, kein Verkehrschaos auf der A5 oder A66 – wir übernehmen die Logistik.
+                Unser <strong>KFZ Ankauf Frankfurt</strong> Service ist auf die Bedürfnisse der Mainmetropole zugeschnitten: Schnell, diskret, professionell. Wir verstehen, dass Ihre Zeit wertvoll ist. Deshalb bieten wir flexible Termine – auch abends nach Feierabend oder am Wochenende. Ob Sie Ihr Auto im Bankenviertel, am Römerberg, in Sachsenhausen-Nord mit Skyline-Blick, im grünen Nordend, im studentischen Bockenheim, im westlichen Höchst oder direkt am Frankfurter Flughafen verkaufen möchten: Nach Absprache kommen wir zu Ihnen. Keine mühsame Parkplatzsuche in der Innenstadt, kein Verkehrschaos auf der A5 oder A66 – wir übernehmen die Logistik.
               </p>
             </div>
 
             <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100 my-8 relative overflow-hidden">
               <div className="absolute -left-8 -top-8 w-32 h-32 bg-blue-100/40 rounded-full blur-2xl"></div>
-              <h3 className="text-lg md:text-xl font-black text-brand-dark mb-4 relative z-10">Kostenlose Abholung in ganz Frankfurt & Rhein-Main:</h3>
+              <h3 className="text-lg md:text-xl font-black text-brand-dark mb-4 relative z-10">Kostenlose Abholung nach Absprache in ganz Frankfurt & Rhein-Main:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
                 <div>
                   <h4 className="font-bold text-brand-orange mb-2">Frankfurt Mitte & Zentrum:</h4>

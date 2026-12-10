@@ -118,14 +118,14 @@ const VorteilePage: React.FC<Props> = ({ onCtaClick }) => {
               <strong>Autoankauf ohne versteckte Kosten</strong> ist für uns selbstverständlich. Der Preis, den wir Ihnen nennen, ist der Preis, den Sie erhalten – ohne Abzüge, ohne Gebühren, ohne Überraschungen. Andere Anbieter ziehen nachträglich "Bearbeitungsgebühren" oder "Logistikkosten" ab. Nicht bei uns.
             </p>
 
-            <h2 className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Hausabholung – Autoankauf mit Abholung</h2>
+            <h2 className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Autoankauf mit Abholung im Rhein-Main-Gebiet</h2>
             <p className="font-medium leading-relaxed">
-              Sie möchten Ihr <strong>Gebrauchtwagen verkaufen</strong>, aber haben keine Zeit für lange Fahrten? Unser <strong>Autoankauf mit Abholung</strong> macht es möglich: Wir kommen zu Ihnen nach Hause, prüfen das Fahrzeug vor Ort, unterzeichnen den Vertrag und nehmen das Auto direkt mit. Innerhalb unseres Einzugsgebiets ist dieser Service vollkommen kostenlos – keine Kilometer-Pauschalen, keine versteckten Gebühren.
+              Sie möchten Ihr <strong>Gebrauchtwagen verkaufen</strong>, aber haben keine Zeit für lange Fahrten? Unser <strong>Autoankauf mit Abholung</strong> macht es im Rhein-Main-Gebiet möglich: Nach Absprache kommen wir zu Ihnen nach Hause, prüfen das Fahrzeug vor Ort, unterzeichnen den Vertrag und nehmen das Auto direkt mit. Innerhalb unseres Einzugsgebiets ist dieser Service vollkommen kostenlos – keine Kilometer-Pauschalen, keine versteckten Gebühren.
             </p>
 
-            <h3 className="text-lg md:text-xl font-bold text-brand-dark mt-8 mb-4">Deutschlandweite Abholung</h3>
+            <h3 className="text-lg md:text-xl font-bold text-brand-dark mt-8 mb-4">Online-Bewertung deutschlandweit, Übergabe an drei Standorten</h3>
             <p className="font-medium leading-relaxed">
-              Egal ob Sie in München, Berlin, Hamburg, <Link href="/autoankauf-frankfurt" className="text-brand-orange font-bold hover:underline">Frankfurt</Link>, <Link href="/autoankauf-wiesbaden" className="text-brand-orange font-bold hover:underline">Wiesbaden</Link>, <Link href="/autoankauf-mainz" className="text-brand-orange font-bold hover:underline">Mainz</Link>, Köln, Stuttgart oder einer kleineren Stadt wohnen – unser Service ist überall verfügbar. Wir haben ein deutschlandweites Netzwerk und können Ihr Fahrzeug flexibel abholen.
+              Egal ob Sie in München, Berlin, Hamburg, <Link href="/autoankauf-frankfurt" className="text-brand-orange font-bold hover:underline">Frankfurt</Link>, <Link href="/autoankauf-wiesbaden" className="text-brand-orange font-bold hover:underline">Wiesbaden</Link>, <Link href="/autoankauf-mainz" className="text-brand-orange font-bold hover:underline">Mainz</Link>, Köln, Stuttgart oder einer kleineren Stadt wohnen – die Online-Bewertung können Sie überall nutzen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; eine Abholung bieten wir nach Absprache im Rhein-Main-Gebiet an.
             </p>
 
             <h2 className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Sofortige Auszahlung – Auto verkaufen sofort Geld</h2>
@@ -194,8 +194,8 @@ const VorteilePage: React.FC<Props> = ({ onCtaClick }) => {
                 },
                 { 
                   num: "02",
-                  title: "Kostenlose Hausabholung", 
-                  desc: "Wir kommen zu Ihnen – deutschlandweit und ohne zusätzliche Kosten." 
+                  title: "Kostenlose Abholung in Rhein-Main", 
+                  desc: "Im Rhein-Main-Gebiet kommen wir nach Absprache zu Ihnen – ohne zusätzliche Kosten." 
                 },
                 { 
                   num: "03",

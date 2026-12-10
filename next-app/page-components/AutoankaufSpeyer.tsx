@@ -46,7 +46,7 @@ const AutoankaufSpeyerPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Kostenlose Online-Bewertung in 2 Minuten',
                 'Auszahlung per Banküberweisung am Tag der Übergabe',
-                'Kostenlose Abholung in Speyer, Rhein-Pfalz-Kreis und Vorderpfalz',
+                'Kostenlose Abholung in Speyer, Rhein-Pfalz-Kreis und Vorderpfalz nach Absprache',
                 'Abmeldung beim Straßenverkehrsamt Speyer (SP-Kennzeichen) inklusive',
                 'Ankauf aller Marken – auch Pendlerfahrzeuge und ältere Modelle',
                 'Flexible Termine, auch abends und am Wochenende',
@@ -95,7 +95,7 @@ const AutoankaufSpeyerPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf in allen Speyerer Stadtteilen & Rhein-Pfalz-Kreis
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-6">
-            Wir holen Ihr Fahrzeug kostenlos bei Ihnen ab – im Stadtgebiet und in der Region:
+            Nach Absprache holen wir Ihr Fahrzeug kostenlos bei Ihnen ab – im Stadtgebiet und in der Region:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
@@ -141,7 +141,7 @@ const AutoankaufSpeyerPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               { step: '01', title: 'Online bewerten', desc: 'Fahrzeugdaten eingeben, in 2 Minuten ein KI-gestütztes Angebot erhalten – kostenlos und unverbindlich.' },
-              { step: '02', title: 'Termin vereinbaren', desc: 'Wir kommen zu Ihnen nach Speyer oder in den Rhein-Pfalz-Kreis. Abholung auch abends oder am Samstag möglich.' },
+              { step: '02', title: 'Termin vereinbaren', desc: 'Sie bringen Ihr Auto zu einem unserer Standorte, oder wir kommen nach Absprache zu Ihnen nach Speyer oder in den Rhein-Pfalz-Kreis. Abholung auch abends oder am Samstag möglich.' },
               { step: '03', title: 'Übergabe & sofortige Zahlung', desc: 'Kurze Prüfung vor Ort, Kaufvertrag, Übergabe. Auszahlung noch am selben Tag. Abmeldung beim Straßenverkehrsamt Speyer übernehmen wir.' },
             ].map((item) => (
               <div key={item.step} className="relative bg-gradient-to-br from-slate-50 to-white rounded-3xl p-7 border border-slate-100 shadow-sm">
@@ -222,7 +222,7 @@ const AutoankaufSpeyerPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:hidden">
             {[
               { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-              { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+              { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
               { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko möglich' },
               { label: 'Haftung nach Verkauf', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung möglich' },
               { label: 'Abmeldung', ankauf: 'Wir übernehmen (Straßenverkehrsamt Speyer)', privat: 'Selbst zuständig' },
@@ -254,7 +254,7 @@ const AutoankaufSpeyerPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-                  { label: 'Aufwand', ankauf: 'Minimal – Abholung bei Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+                  { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
                   { label: 'Sicherheit', ankauf: 'Vertraglich, sofortige Zahlung', privat: 'Betrugsrisiko möglich' },
                   { label: 'Haftung', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung möglich' },
                   { label: 'Abmeldung', ankauf: 'Wir übernehmen (Straßenverkehrsamt Speyer)', privat: 'Selbst zuständig' },

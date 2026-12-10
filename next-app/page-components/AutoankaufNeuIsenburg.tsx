@@ -15,7 +15,7 @@ const CONTENT: CityPageContent = {
   advantages: [
     'Kostenlose Online-Bewertung in 2 Minuten',
     'Auszahlung sofort nach Vertragsunterzeichnung',
-    'Kostenlose Abholung in Neu-Isenburg und Umgebung',
+    'Kostenlose Abholung in Neu-Isenburg und Umgebung nach Absprache',
     'Abmeldung des OF-Kennzeichens inklusive',
     'Termine auch abends oder am Wochenende',
     'Ankauf aller Marken und Zustände',
@@ -30,7 +30,7 @@ const CONTENT: CityPageContent = {
   },
   areaSection: {
     heading: 'Autoankauf in allen Neu-Isenburger Stadtteilen und Nachbarorten',
-    intro: 'Wir kommen zu Ihnen – egal ob Kernstadt, Ortsteil oder Nachbarort:',
+    intro: 'Nach Absprache kommen wir zu Ihnen – egal ob Kernstadt, Ortsteil oder Nachbarort:',
     groups: [
       { title: 'Neu-Isenburg', items: ['Kernstadt', 'Gravenbruch', 'Zeppelinheim', 'Rund um das Isenburg-Zentrum'] },
       { title: 'Kreis Offenbach', items: ['Dreieich', 'Langen', 'Egelsbach', 'Heusenstamm'] },

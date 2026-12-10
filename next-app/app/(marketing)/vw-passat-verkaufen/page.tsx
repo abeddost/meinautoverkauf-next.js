@@ -219,7 +219,7 @@ export default function VwPassatVerkaufenPage() {
                 </div>
                 <div className="rounded-2xl border border-slate-200 p-4">
                   <h3 className="font-black text-brand-dark mb-2">3. Übergabe + Auszahlung</h3>
-                  <p className="text-sm text-slate-700 font-medium leading-relaxed">Vertrag, Fahrzeugübernahme, Zahlungsnachweis und auf Wunsch Abholung bundesweit.</p>
+                  <p className="text-sm text-slate-700 font-medium leading-relaxed">Vertrag, Fahrzeugübernahme, Zahlungsnachweis, Abholung im Rhein-Main-Gebiet nach Absprache.</p>
                 </div>
               </div>
             </section>

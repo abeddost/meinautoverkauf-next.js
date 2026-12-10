@@ -46,7 +46,7 @@ const AutoankaufMannheimPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Kostenlose Online-Bewertung in 2 Minuten',
                 'Sofortige Auszahlung per Überweisung am Übergabetag',
-                'Kostenlose Abholung in ganz Mannheim & Rhein-Neckar-Kreis',
+                'Kostenlose Abholung in ganz Mannheim & Rhein-Neckar-Kreis nach Absprache',
                 'Abmeldung beim Straßenverkehrsamt Mannheim inklusive',
                 'Ankauf aller Marken, Modelle und Zustände',
                 'Flexible Abend- und Wochenendtermine verfügbar',
@@ -94,7 +94,7 @@ const AutoankaufMannheimPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf in allen Mannheimer Stadtteilen & der gesamten Metropolregion
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-6">
-            Wir holen Ihr Fahrzeug kostenlos ab – egal wo in Mannheim oder der Region Sie sich befinden:
+            Nach Absprache holen wir Ihr Fahrzeug kostenlos ab – egal wo in Mannheim oder der Region Sie sich befinden:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
@@ -148,7 +148,7 @@ const AutoankaufMannheimPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin vereinbaren',
-                desc: 'Wir vereinbaren einen Vor-Ort-Termin bei Ihnen – auch abends oder am Wochenende. Die Besichtigung dauert ca. 15–20 Minuten.',
+                desc: 'Wir vereinbaren einen Termin an einem unserer Standorte oder nach Absprache bei Ihnen. Die Besichtigung dauert ca. 15–20 Minuten.',
               },
               {
                 step: '03',
@@ -248,7 +248,7 @@ const AutoankaufMannheimPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:hidden">
             {[
               { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-              { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+              { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
               { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
               { label: 'Haftung nach Verkauf', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung trotz Ausschluss möglich' },
               { label: 'Abmeldung', ankauf: 'Wir übernehmen komplett', privat: 'Selbst zuständig' },
@@ -280,7 +280,7 @@ const AutoankaufMannheimPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-                  { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+                  { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
                   { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
                   { label: 'Haftung', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung möglich' },
                   { label: 'Abmeldung', ankauf: 'Wir übernehmen komplett', privat: 'Selbst zuständig' },

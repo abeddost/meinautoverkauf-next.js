@@ -56,7 +56,7 @@ const AutoankaufRuesselsheimPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Kostenlose Online-Bewertung in 2 Minuten',
                 'Sofortige Auszahlung nach Vertragsunterzeichnung',
-                'Kostenlose Abholung in ganz Rüsselsheim & Kreis Groß-Gerau',
+                'Eigene Filiale in der Wormser Str. 8b, Abholung nach Absprache',
                 'Abmeldung beim Straßenverkehrsamt Groß-Gerau inklusive',
                 'Ankauf aller Marken – besonders Opel, Peugeot, Citroën',
                 'Flexible Abend- und Wochenendtermine verfügbar',
@@ -103,7 +103,7 @@ const AutoankaufRuesselsheimPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf in allen Rüsselsheimer Stadtteilen & Umland
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-6">
-            Wir holen Ihr Fahrzeug kostenlos ab – egal in welchem Stadtteil oder in welcher Nachbargemeinde
+            Nach Absprache holen wir Ihr Fahrzeug kostenlos ab – egal in welchem Stadtteil oder in welcher Nachbargemeinde
             Sie sich befinden:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -158,7 +158,7 @@ const AutoankaufRuesselsheimPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin vereinbaren',
-                desc: 'Wir vereinbaren einen Vor-Ort-Termin bei Ihnen – auch abends oder am Wochenende. Die Besichtigung dauert ca. 15–20 Minuten.',
+                desc: 'Sie buchen einen Termin in unserer Filiale in der Wormser Str. 8b in Rüsselsheim. Nach Absprache kommen wir auch zu Ihnen. Die Besichtigung dauert ca. 15–20 Minuten.',
               },
               {
                 step: '03',
@@ -248,7 +248,7 @@ const AutoankaufRuesselsheimPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:hidden">
             {[
               { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-              { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+              { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
               { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
               { label: 'Haftung nach Verkauf', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung trotz Ausschluss möglich' },
               { label: 'Abmeldung', ankauf: 'Wir übernehmen komplett', privat: 'Selbst zuständig' },
@@ -280,7 +280,7 @@ const AutoankaufRuesselsheimPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-                  { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+                  { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
                   { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
                   { label: 'Haftung', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung möglich' },
                   { label: 'Abmeldung', ankauf: 'Wir übernehmen komplett', privat: 'Selbst zuständig' },

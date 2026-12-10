@@ -34,8 +34,7 @@ const AutoankaufKarlsruhePage: React.FC<Props> = ({ onCtaClick }) => {
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-5">
             Unser Autoankauf in Karlsruhe ist genau auf diese Situation abgestimmt. Sie beginnen mit einer kostenlosen
             Online-Bewertung, erhalten eine transparente Preisorientierung und entscheiden anschließend ohne Druck über
-            den nächsten Schritt. Wenn Sie verkaufen möchten, koordinieren wir einen passenden Termin, prüfen Fahrzeug
-            und Unterlagen strukturiert und schließen den Ankauf rechtssicher ab. Die Auszahlung erfolgt zügig, damit
+            den nächsten Schritt. Wenn Sie verkaufen möchten, vereinbaren wir einen passenden Übergabetermin an einem unserer Standorte im Rhein-Main-Gebiet (Bodenheim, Rüsselsheim oder Wiesbaden), prüfen dort Fahrzeug und Unterlagen strukturiert und schließen den Ankauf rechtssicher ab. Die Auszahlung erfolgt zügig, damit
             der Prozess auch bei engem Zeitplan verlässlich bleibt.
           </p>
           <p className="text-lg text-slate-600 font-medium leading-relaxed">
@@ -89,8 +88,8 @@ const AutoankaufKarlsruhePage: React.FC<Props> = ({ onCtaClick }) => {
               },
               {
                 step: '02',
-                title: 'Termin in Karlsruhe festlegen',
-                text: 'Wir stimmen ein passendes Zeitfenster ab und prüfen Fahrzeug sowie Unterlagen transparent vor Ort.',
+                title: 'Übergabetermin festlegen',
+                text: 'Wir stimmen ein passendes Zeitfenster ab. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt, dort prüfen wir Fahrzeug und Unterlagen transparent.',
               },
               {
                 step: '03',
@@ -147,8 +146,7 @@ const AutoankaufKarlsruhePage: React.FC<Props> = ({ onCtaClick }) => {
           <p className="text-slate-300 font-medium leading-relaxed mb-4">
             Karlsruhe kombiniert als Fächerstadt kurze urbane Wege mit starker regionaler Verkehrsanbindung. Rund um
             Karlsruhe Hbf, Durlacher Allee und die Zubringer zum Karlsruher Dreieck variieren Verkehrszeiten deutlich.
-            Daher stimmen wir Termine so ab, dass Übergaben in Ihren Tagesablauf passen und zusätzliche Wege minimiert
-            werden.
+            Wichtig für Ihre Planung: Einen Standort in Karlsruhe haben wir nicht. Die Übergabe erfolgt an unseren Standorten im Rhein-Main-Gebiet, von Karlsruhe aus rund 130 km entfernt. Preisrahmen und Unterlagen klären wir deshalb vorab online und telefonisch, damit ein einziger Termin genügt.
           </p>
           <p className="text-slate-300 font-medium leading-relaxed">
             Das Umfeld von KIT und Technologieunternehmen sorgt für regelmäßige Fahrzeugwechsel. Diese lokale Dynamik

@@ -72,7 +72,7 @@ const AutoankaufMainzPage: React.FC<Props> = ({ onCtaClick }) => {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange font-black">→</span>
-                <span>Abholung in ganz Mainz, Rheinhessen & beide Rheinseiten</span>
+                <span>Abholung nach Absprache in Mainz, Rheinhessen & auf beiden Rheinseiten</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange font-black">→</span>
@@ -115,7 +115,7 @@ const AutoankaufMainzPage: React.FC<Props> = ({ onCtaClick }) => {
 
             <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100 my-8 relative overflow-hidden">
               <div className="absolute -left-6 -top-6 w-28 h-28 bg-amber-100/40 rounded-full blur-2xl"></div>
-              <h3 className="text-lg md:text-xl font-black text-brand-dark mb-4 relative z-10">Kostenlose Abholung in ganz Mainz & Rheinhessen:</h3>
+              <h3 className="text-lg md:text-xl font-black text-brand-dark mb-4 relative z-10">Kostenlose Abholung nach Absprache in ganz Mainz & Rheinhessen:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
                 <div>
                   <h4 className="font-bold text-brand-orange mb-2">Alle Mainz Stadtteile:</h4>
@@ -318,7 +318,7 @@ const AutoankaufMainzPage: React.FC<Props> = ({ onCtaClick }) => {
               </div>
             </div>
 
-            <h2 className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Mainz und Umgebung: Wo wir abholen</h2>
+            <h2 className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Mainz und Umgebung: Wo wir nach Absprache abholen</h2>
             
             <p className="font-medium leading-relaxed">
               Unser <strong>Autoankauf Mainz</strong> Service endet nicht an der Stadtgrenze. Wir decken das gesamte Rheinhessische Umland ab:

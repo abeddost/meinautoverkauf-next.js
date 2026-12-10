@@ -32,6 +32,8 @@ export const CITY_PAGES: CityPage[] = [
   { path: '/autoankauf-neustadt-weinstrasse', label: 'Autoankauf Neustadt an der Weinstraße' },
   { path: '/autoankauf-bad-homburg-vor-der-hoehe', label: 'Autoankauf Bad Homburg' },
   { path: '/autoankauf-oberursel', label: 'Autoankauf Oberursel' },
+  { path: '/autoankauf-bad-kreuznach', label: 'Autoankauf Bad Kreuznach' },
+  { path: '/autoankauf-dreieich', label: 'Autoankauf Dreieich' },
   { path: '/autoankauf-bensheim', label: 'Autoankauf Bensheim' },
   { path: '/autoankauf-maintal', label: 'Autoankauf Maintal' },
   { path: '/autoankauf-hofheim-am-taunus', label: 'Autoankauf Hofheim am Taunus' },

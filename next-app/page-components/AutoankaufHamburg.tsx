@@ -39,8 +39,7 @@ const AutoankaufHamburgPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf Hamburg – <span className="text-brand-orange">schnell verkaufen in der Hansestadt</span>
           </h1>
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-8 max-w-3xl">
-            Sie möchten Ihr Auto in Hamburg verkaufen, ohne wochenlange Inserate und Terminchaos? Wir bieten einen
-            strukturierten Direktankauf mit kostenloser Abholung, klarer Vertragsabwicklung und schneller Auszahlung.
+            Sie möchten Ihr Auto in Hamburg verkaufen, ohne wochenlange Inserate und Terminchaos? Wir bieten einen strukturierten Direktankauf mit Online-Bewertung, klarer Vertragsabwicklung und schneller Auszahlung. Die Übergabe findet an einem unserer Standorte im Rhein-Main-Gebiet (Bodenheim, Rüsselsheim oder Wiesbaden) statt.
           </p>
 
           <div className="bg-gradient-to-br from-slate-50 to-white border border-slate-100 rounded-3xl p-8 shadow-sm">
@@ -49,10 +48,10 @@ const AutoankaufHamburgPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Unverbindliche Online-Bewertung in wenigen Minuten',
                 'Auszahlung per Überweisung am Übergabetag',
-                'Kostenlose Abholung in ganz Hamburg',
-                'Abmeldung über den LBV Hamburg inklusive',
+                'Übergabe an unseren Standorten im Rhein-Main-Gebiet',
+                'Abmeldung Ihres Hamburger Kennzeichens inklusive',
                 'Ankauf auch bei hoher Laufleistung oder Schäden',
-                'Flexible Termine für Pendler und Schichtarbeit',
+                'Verbindlicher Übergabetermin nach Online-Buchung',
               ].map((point, index) => (
                 <li key={index} className="flex items-start gap-3 text-slate-700 font-medium">
                   <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-brand-orange/10 flex items-center justify-center">
@@ -92,7 +91,7 @@ const AutoankaufHamburgPage: React.FC<Props> = ({ onCtaClick }) => {
 
         <section className="mb-16 max-w-4xl mx-auto">
           <h2 className="text-xl lg:text-2xl font-black text-brand-dark mb-6">
-            Autoankauf in allen Hamburger Bezirken und im Umland
+            Online-Bewertung für alle Hamburger Bezirke und das Umland
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
@@ -154,7 +153,7 @@ const AutoankaufHamburgPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin abstimmen',
-                desc: 'Übergabe in Hamburg oder Umgebung flexibel planen.',
+                desc: 'Übergabetermin an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden buchen.',
               },
               {
                 step: '03',
@@ -233,35 +232,30 @@ const AutoankaufHamburgPage: React.FC<Props> = ({ onCtaClick }) => {
         <section className="mb-16 max-w-4xl mx-auto bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-8 text-white relative overflow-hidden">
           <div className="absolute -top-10 -right-10 w-64 h-64 bg-brand-orange/10 rounded-full blur-3xl pointer-events-none"></div>
           <div className="relative z-10">
-            <h2 className="text-lg lg:text-xl font-black mb-4">LBV Hamburg: Abmeldung ohne Zusatzaufwand</h2>
+            <h2 className="text-lg lg:text-xl font-black mb-4">Abmeldung ohne eigenen Termin beim LBV Hamburg</h2>
             <p className="text-slate-300 font-medium leading-relaxed mb-4">
-              Für Hamburger Kennzeichen übernehmen wir die Abmeldung über den zuständigen Landesbetrieb Verkehr
-              (LBV). Dadurch entfallen zusätzliche Behördentermine und Sie erhalten einen nachvollziehbaren Nachweis.
+              Für Hamburger Kennzeichen übernehmen wir nach der Übergabe die Abmeldung. Eine Außerbetriebsetzung ist bundesweit bei jeder Zulassungsstelle möglich, ein eigener Termin beim Landesbetrieb Verkehr (LBV) ist dafür nicht nötig. Den Nachweis erhalten Sie von uns.
             </p>
             <p className="text-slate-300 font-medium leading-relaxed">
-              Bei Fahrzeugen aus der Metropolregion klären wir die zuständige Stelle vorab, damit der Ablauf auch
-              über Bundeslandgrenzen hinweg sauber bleibt.
+              Das gilt genauso für Fahrzeuge aus der Metropolregion, unabhängig vom Kennzeichen und vom Bundesland.
             </p>
           </div>
         </section>
 
         <section className="mb-16 max-w-4xl mx-auto">
           <h2 className="text-xl lg:text-2xl font-black text-brand-dark mb-6">
-            Übergabe in Hamburg: Planung zwischen Innenstadt und Metropolregion
+            Übergabe planen: von Hamburg ins Rhein-Main-Gebiet
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">
-            In Hamburg entscheidet die Terminvorbereitung besonders stark über die Prozessqualität. Unterschiedliche
-            Verkehrsachsen, Parkplatzsituationen und Arbeitszeiten führen schnell zu Verzögerungen, wenn der Ablauf
-            nicht vorab strukturiert ist.
+            Einen Standort in Hamburg haben wir nicht, und eine Abholung bieten wir nur im Rhein-Main-Gebiet an. Die Übergabe erfolgt an unseren Standorten in Bodenheim, Rüsselsheim oder Wiesbaden, von Hamburg aus gut 500 km entfernt. Der Weg lohnt sich deshalb vor allem, wenn Sie ohnehin in der Region sind oder der Preisrahmen aus der Online-Bewertung für Sie passt.
           </p>
           <p className="text-slate-600 font-medium leading-relaxed mb-5">
-            Für einen stabilen Abschluss empfehlen sich klare Vorabpunkte: Dokumentencheck am Vortag, abgestimmter
-            Übergabestandort, transparente Zustandsangaben und bestätigte Zahlungslogik. Damit bleibt der Termin
+            Für einen stabilen Abschluss empfehlen sich klare Vorabpunkte: Dokumentencheck am Vortag, abgestimmter Standort für die Übergabe, transparente Zustandsangaben und bestätigte Zahlungslogik. Damit bleibt der Termin
             auch bei engem Zeitfenster planbar und konfliktarm.
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
-              'Übergabeort mit guter Erreichbarkeit und Stellfläche festlegen',
+              'Standort für die Übergabe und Anfahrt vorab festlegen',
               'Fahrzeugpapiere, Ausweis und Schlüssel vollständig vorbereiten',
               'Bekannte Mängel schriftlich und fotografisch vorab festhalten',
               'Abmeldung und Zahlungsnachweis im Abschluss klar dokumentieren',
@@ -284,17 +278,15 @@ const AutoankaufHamburgPage: React.FC<Props> = ({ onCtaClick }) => {
             besonders stark für die Preisstabilität.
           </p>
           <p className="text-slate-600 font-medium leading-relaxed mb-5">
-            Gleichzeitig ist die operative Umgebung anspruchsvoll. Zeitfenster, Verkehrsachsen und Parkplatzsituation
-            rund um Gewerbegebiete oder innenstadtnahe Standorte beeinflussen den Termin direkt. Eine strukturierte
-            Vorbereitung mit festen Ansprechpartnern und vollständigen Unterlagen reduziert Reibungsverluste und
+            Weil die Übergabe im Rhein-Main-Gebiet stattfindet, zählt die Vorbereitung hier doppelt. Eine strukturierte Vorbereitung mit festen Ansprechpartnern und vollständigen Unterlagen reduziert Reibungsverluste und
             beschleunigt den Abschluss messbar.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
               'Fuhrparkfahrzeuge mit Leasinghistorie vorab vollständig dokumentieren',
               'Anzahl der Schlüssel, Wartungsnachweise und Halterdaten vor Termin prüfen',
-              'Übergabezeit außerhalb stark belasteter Verkehrsfenster abstimmen',
-              'Zahlungs- und Abmeldeweg vor Ort eindeutig protokollieren',
+              'Übergabetermin und Anfahrt ins Rhein-Main-Gebiet früh abstimmen',
+              'Zahlungs- und Abmeldeweg bei der Übergabe eindeutig protokollieren',
             ].map((point) => (
               <div key={point} className="text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-100 rounded-xl px-4 py-3">
                 {point}

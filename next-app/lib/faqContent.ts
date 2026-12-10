@@ -6,7 +6,7 @@ export interface FAQItem {
 export const HOME_FAQS: FAQItem[] = [
   {
     q: "Wie kann ich mein Auto online verkaufen?",
-    a: "Geben Sie die Fahrzeugdaten in unser Online-Bewertungstool ein. Sie erhalten sofort ein unverbindliches Angebot. Wenn Ihnen der Preis zusagt, vereinbaren Sie einen Abholtermin. Wir holen das Auto bei Ihnen ab, prüfen den Zustand und überweisen Ihnen das Geld direkt."
+    a: "Geben Sie die Fahrzeugdaten in unser Online-Bewertungstool ein. Sie erhalten sofort ein unverbindliches Angebot. Wenn Ihnen der Preis zusagt, buchen Sie online einen Termin an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden. Im Rhein-Main-Gebiet holen wir Ihr Auto nach Absprache auch bei Ihnen ab. Wir prüfen den Zustand und überweisen Ihnen das Geld direkt."
   },
   {
     q: "Wie schnell bekomme ich mein Geld?",
@@ -21,7 +21,7 @@ export const HOME_FAQS: FAQItem[] = [
     a: "Absolut! Die Online-Bewertung ist 100% kostenlos und verpflichtet Sie zu nichts. Sie können das Angebot annehmen oder ablehnen – ganz wie Sie möchten."
   },
   {
-    q: "Was passiert, wenn das Auto bei der Abholung anders aussieht als beschrieben?",
+    q: "Was passiert, wenn das Auto bei der Übergabe anders aussieht als beschrieben?",
     a: "Sollte der tatsächliche Zustand von Ihren Angaben abweichen, passen wir den Preis fair an. Sie entscheiden dann, ob Sie zum angepassten Preis verkaufen möchten oder nicht. Völlig ohne Druck."
   },
   {
@@ -132,8 +132,8 @@ export const VORTEILE_FAQS: FAQItem[] = [
     a: "Beim Privatverkauf investieren Sie Wochen in Inserate, Besichtigungen und Verhandlungen – mit Haftungsrisiken und Betrugsgefahr. Bei uns verkaufen Sie Ihr Auto in 24-48 Stunden, erhalten sofort Geld, haben keine Haftung und sparen enorm viel Zeit und Nerven. Wir übernehmen alle Risiken und den gesamten Papierkram."
   },
   {
-    q: "Ist die Hausabholung wirklich kostenlos?",
-    a: "Ja, absolut. Innerhalb unseres Einzugsgebiets berechnen wir keinen Cent für die Abholung. Der Preis, den wir Ihnen anbieten, kommt ohne Abzüge bei Ihnen an. Keine Kilometer-Pauschalen, keine Logistikgebühren – komplett kostenfrei."
+    q: "Ist die Abholung wirklich kostenlos?",
+    a: "Ja. Eine Abholung bieten wir im Rhein-Main-Gebiet nach Absprache an und berechnen dafür keinen Cent. Der Preis, den wir Ihnen anbieten, kommt ohne Abzüge bei Ihnen an. Keine Kilometer-Pauschalen, keine Logistikgebühren – komplett kostenfrei."
   },
   {
     q: "Wie schnell erhalte ich mein Geld?",
@@ -165,7 +165,7 @@ export const VORTEILE_FAQS: FAQItem[] = [
   },
   {
     q: "Warum sollte ich mich für Meinautoverkauf.de entscheiden?",
-    a: "Wir kombinieren die Vorteile eines schnellen Händlerankaufs mit fairer Preisermittlung. Sie erhalten einen marktgerechten Preis, eine schnelle Auszahlung, kostenlose Abholung und kompletten Service – alles aus einer Hand."
+    a: "Wir kombinieren die Vorteile eines schnellen Händlerankaufs mit fairer Preisermittlung. Sie erhalten einen marktgerechten Preis, eine schnelle Auszahlung, kostenlose Abholung im Rhein-Main-Gebiet nach Absprache und kompletten Service – alles aus einer Hand."
   }
 ];
 
@@ -218,11 +218,11 @@ export const WIESBADEN_FAQS: FAQItem[] = [
 export const MAINZ_FAQS: FAQItem[] = [
   {
     q: "Holen Sie Fahrzeuge in allen Mainzer Stadtteilen ab?",
-    a: "Ja. Wir holen Fahrzeuge in allen Mainzer Stadtteilen ab, inklusive Altstadt, Neustadt, Gonsenheim, Bretzenheim, Weisenau, Lerchenberg sowie im Umland."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge in allen Mainzer Stadtteilen ab, inklusive Altstadt, Neustadt, Gonsenheim, Bretzenheim, Weisenau, Lerchenberg sowie im Umland."
   },
   {
     q: "Ist Autoankauf auch in Mainz-Kastel und Mainz-Kostheim möglich?",
-    a: "Ja. Auch in Mainz-Kastel und Mainz-Kostheim bieten wir Abholung und Ankauf an."
+    a: "Ja. Auch aus Mainz-Kastel und Mainz-Kostheim kaufen wir Fahrzeuge an. In Mainz-Kastel liegt zudem unsere Filiale in der Boelckestraße; eine Abholung stimmen wir nach Absprache mit Ihnen ab."
   },
   {
     q: "Kaufen Sie auch Studentenautos oder Fahrzeuge mit hoher Laufleistung?",
@@ -257,7 +257,7 @@ export const RUESSELSHEIM_FAQS: FAQItem[] = [
   },
   {
     q: "Holen Sie Fahrzeuge aus allen Rüsselsheimer Stadtteilen ab?",
-    a: "Ja. Wir holen in der Kernstadt sowie in Bauschheim, Königstädten, Haßloch, Crumstadt, Goddelau, Leeheim und Nauheim ab – ohne zusätzliche Anfahrtskosten."
+    a: "Ja, nach Absprache. Wir holen in der Kernstadt sowie in Bauschheim, Königstädten, Haßloch, Crumstadt, Goddelau, Leeheim und Nauheim ab – ohne zusätzliche Anfahrtskosten."
   }
 ];
 
@@ -276,7 +276,7 @@ export const DARMSTADT_FAQS: FAQItem[] = [
   },
   {
     q: "Holen Sie Fahrzeuge auch in Griesheim, Weiterstadt oder Pfungstadt ab?",
-    a: "Ja. Unser Einzugsgebiet umfasst das gesamte Stadtgebiet Darmstadt sowie den Landkreis Darmstadt-Dieburg, inklusive Griesheim, Weiterstadt, Pfungstadt, Langen und Mörfelden-Walldorf."
+    a: "Ja, nach Absprache. Unser Einzugsgebiet umfasst das gesamte Stadtgebiet Darmstadt sowie den Landkreis Darmstadt-Dieburg, inklusive Griesheim, Weiterstadt, Pfungstadt, Langen und Mörfelden-Walldorf."
   },
   {
     q: "Kaufen Sie auch zurückgegebene Firmenwagen oder Leasingfahrzeuge?",
@@ -291,7 +291,7 @@ export const KOBLENZ_FAQS: FAQItem[] = [
   },
   {
     q: "Holen Sie Fahrzeuge auch im Rhein-Mosel-Umland wie Lahnstein oder Neuwied ab?",
-    a: "Ja. Unser Einzugsgebiet umfasst Koblenz sowie angrenzende Orte wie Lahnstein, Neuwied, Andernach, Bendorf und Mülheim-Kärlich. Die Abholung ist für Sie kostenlos."
+    a: "Ja, nach Absprache. Unser Einzugsgebiet umfasst Koblenz sowie angrenzende Orte wie Lahnstein, Neuwied, Andernach, Bendorf und Mülheim-Kärlich. Die Abholung ist für Sie kostenlos."
   },
   {
     q: "Welche Zulassungsstelle ist für Fahrzeuge in Koblenz zuständig?",
@@ -318,7 +318,7 @@ export const OFFENBACH_FAQS: FAQItem[] = [
   },
   {
     q: "Ist eine Abholung in Kaiserlei, Hafen Offenbach oder im Gewerbegebiet möglich?",
-    a: "Ja. Wir holen Fahrzeuge auch an Firmenstandorten und Gewerbeadressen ab, z. B. im Bereich Kaiserlei oder Hafen Offenbach. Termin und Übergabepunkt stimmen wir individuell ab."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge auch an Firmenstandorten und Gewerbeadressen ab, z. B. im Bereich Kaiserlei oder Hafen Offenbach. Termin und Übergabepunkt stimmen wir individuell ab."
   },
   {
     q: "Kaufen Sie auch Fahrzeuge von internationalen Eigentümern an?",
@@ -333,7 +333,7 @@ export const OFFENBACH_FAQS: FAQItem[] = [
 export const KOELN_FAQS: FAQItem[] = [
   {
     q: "Kaufen Sie Fahrzeuge in allen Kölner Stadtteilen an?",
-    a: "Ja. Wir holen Fahrzeuge in allen Kölner Stadtteilen ab, unter anderem in Ehrenfeld, Nippes, Lindenthal, Porz, Mülheim, Kalk und Rodenkirchen."
+    a: "Ja. Verkäufer aus allen Kölner Stadtteilen können ihr Auto online bewerten lassen. Die Übergabe findet nach Terminbuchung an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt. Eine Abholung in Köln bieten wir nicht an."
   },
   {
     q: "Ist der Ankauf auch bei typischen Pendlerfahrzeugen mit hoher Laufleistung möglich?",
@@ -341,7 +341,7 @@ export const KOELN_FAQS: FAQItem[] = [
   },
   {
     q: "Welche Zulassungsstelle ist für Kölner Fahrzeuge zuständig?",
-    a: "Für Fahrzeuge mit Kölner Kennzeichen ist die Zulassungsbehörde der Stadt Köln zuständig. Wir übernehmen die Abmeldung auf Wunsch vollständig für Sie."
+    a: "Für Fahrzeuge mit Kölner Kennzeichen ist die Zulassungsbehörde der Stadt Köln zuständig. Eine Abmeldung ist aber bundesweit bei jeder Zulassungsstelle möglich; auf Wunsch übernehmen wir sie nach der Übergabe für Sie."
   },
   {
     q: "Kaufen Sie auch Unfallwagen oder Fahrzeuge ohne TÜV in Köln an?",
@@ -355,8 +355,8 @@ export const KOELN_FAQS: FAQItem[] = [
 
 export const HAMBURG_FAQS: FAQItem[] = [
   {
-    q: "Holen Sie Fahrzeuge in ganz Hamburg und der Metropolregion ab?",
-    a: "Ja. Wir holen in allen Hamburger Bezirken sowie in Teilen der Metropolregion ab, zum Beispiel in Norderstedt, Ahrensburg, Seevetal oder Pinneberg."
+    q: "Holen Sie Fahrzeuge in Hamburg ab?",
+    a: "Nein. Eine Abholung bieten wir nur im Rhein-Main-Gebiet an. Die Online-Bewertung können Sie von Hamburg aus nutzen; die Übergabe findet nach Terminbuchung an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt."
   },
   {
     q: "Ist Autoankauf auch bei hoher Laufleistung oder Pendlerprofil möglich?",
@@ -364,7 +364,7 @@ export const HAMBURG_FAQS: FAQItem[] = [
   },
   {
     q: "Welche Stelle ist für die Abmeldung in Hamburg zuständig?",
-    a: "Für Hamburger Fahrzeuge ist der Landesbetrieb Verkehr (LBV) zuständig. Wir übernehmen die Abmeldung auf Wunsch für Sie."
+    a: "Für Hamburger Fahrzeuge ist der Landesbetrieb Verkehr (LBV) zuständig. Eine Abmeldung ist aber bundesweit bei jeder Zulassungsstelle möglich; auf Wunsch übernehmen wir sie nach der Übergabe für Sie."
   },
   {
     q: "Kaufen Sie auch Firmenwagen oder Leasingrückläufer in Hamburg an?",
@@ -387,7 +387,7 @@ export const LUDWIGSHAFEN_FAQS: FAQItem[] = [
   },
   {
     q: "Ist die Abholung in Oggersheim, Friesenheim, Mundenheim und Oppau ohne Aufpreis möglich?",
-    a: "Ja. Wir holen in allen großen Ludwigshafener Stadtteilen ab, darunter Oggersheim, Friesenheim, Mundenheim, Oppau, Gartenstadt und Rheingönheim."
+    a: "Ja, nach Absprache. Wir holen in allen großen Ludwigshafener Stadtteilen ab, darunter Oggersheim, Friesenheim, Mundenheim, Oppau, Gartenstadt und Rheingönheim."
   },
   {
     q: "Was benötige ich bei einem LU-Fahrzeug mit laufender Finanzierung oder Leasingablöse?",
@@ -406,7 +406,7 @@ export const HANAU_FAQS: FAQItem[] = [
   },
   {
     q: "Sind Abholungen in Kesselstadt, Steinheim, Großauheim und Wolfgang ohne Zusatzkosten möglich?",
-    a: "Ja. Wir bieten die Abholung im gesamten Hanauer Stadtgebiet an, inklusive Kesselstadt, Steinheim, Großauheim, Lamboy, Mittelbuchen und Wolfgang."
+    a: "Ja, nach Absprache. Wir bieten die Abholung im gesamten Hanauer Stadtgebiet an, inklusive Kesselstadt, Steinheim, Großauheim, Lamboy, Mittelbuchen und Wolfgang."
   },
   {
     q: "Kann die Übergabe in Hanau auch nach Feierabend in der Nähe vom Hanau Hauptbahnhof stattfinden?",
@@ -429,7 +429,7 @@ export const NEUWIED_FAQS: FAQItem[] = [
   },
   {
     q: "Ist die Abholung in Heddesdorf, Engers, Niederbieber und Irlich ohne Zusatzkosten möglich?",
-    a: "Ja. Wir organisieren die Abholung im gesamten Stadtgebiet Neuwied, einschließlich Heddesdorf, Engers, Niederbieber, Irlich und den angrenzenden Ortsteilen."
+    a: "Ja, nach Absprache. Wir organisieren die Abholung im gesamten Stadtgebiet Neuwied, einschließlich Heddesdorf, Engers, Niederbieber, Irlich und den angrenzenden Ortsteilen."
   },
   {
     q: "Kann ich mein NR-Fahrzeug verkaufen, wenn noch eine Finanzierung läuft?",
@@ -452,7 +452,7 @@ export const WETZLAR_FAQS: FAQItem[] = [
   },
   {
     q: "Ist die Abholung in Dalheim, Nauborn, Hermannstein und gar nicht zentralen Lagen möglich?",
-    a: "Ja. Wir holen Fahrzeuge im gesamten Stadtgebiet Wetzlar ab, auch in Dalheim, Nauborn, Hermannstein und weiteren Ortsteilen ohne Zusatzkosten."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge im gesamten Stadtgebiet Wetzlar ab, auch in Dalheim, Nauborn, Hermannstein und weiteren Ortsteilen ohne Zusatzkosten."
   },
   {
     q: "Kaufen Sie auch Firmen- oder Dienstwagen aus dem Wetzlarer Industrie- und Optikumfeld an?",
@@ -471,7 +471,7 @@ export const WETZLAR_FAQS: FAQItem[] = [
 export const BAD_HOMBURG_FAQS: FAQItem[] = [
   {
     q: "Ist die Abholung in Kirdorf, Gonzenheim, Dornholzhausen und Ober-Erlenbach möglich?",
-    a: "Ja. Wir holen Fahrzeuge im gesamten Stadtgebiet Bad Homburg vor der Höhe ab, einschließlich Kirdorf, Gonzenheim, Dornholzhausen, Ober-Erlenbach und den angrenzenden Wohnlagen."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge im gesamten Stadtgebiet Bad Homburg vor der Höhe ab, einschließlich Kirdorf, Gonzenheim, Dornholzhausen, Ober-Erlenbach und den angrenzenden Wohnlagen."
   },
   {
     q: "Kaufen Sie in Bad Homburg auch Pendlerfahrzeuge mit hoher Laufleistung aus dem A5/A661-Korridor an?",
@@ -494,7 +494,7 @@ export const BAD_HOMBURG_FAQS: FAQItem[] = [
 export const OBERURSEL_FAQS: FAQItem[] = [
   {
     q: "Bieten Sie Abholung in Oberstedten, Bommersheim, Weißkirchen und Stierstadt an?",
-    a: "Ja. Wir holen Fahrzeuge in allen Oberurseler Stadtteilen ab, darunter Oberstedten, Bommersheim, Weißkirchen, Stierstadt und den angrenzenden Bereichen."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge in allen Oberurseler Stadtteilen ab, darunter Oberstedten, Bommersheim, Weißkirchen, Stierstadt und den angrenzenden Bereichen."
   },
   {
     q: "Kaufen Sie in Oberursel auch Fahrzeuge mit täglicher Nutzung über B455 oder Richtung A661 an?",
@@ -517,7 +517,7 @@ export const OBERURSEL_FAQS: FAQItem[] = [
 export const BAD_KREUZNACH_FAQS: FAQItem[] = [
   {
     q: "Ist die Abholung in Winzenheim, Planig und Bad Münster am Stein-Ebernburg möglich?",
-    a: "Ja. Wir holen Fahrzeuge im gesamten Stadtgebiet Bad Kreuznach ab, einschließlich Winzenheim, Planig, Bad Münster am Stein-Ebernburg und angrenzender Ortsteile."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge im gesamten Stadtgebiet Bad Kreuznach ab, einschließlich Winzenheim, Planig, Bad Münster am Stein-Ebernburg und angrenzender Ortsteile."
   },
   {
     q: "Kaufen Sie in Bad Kreuznach auch Pendlerfahrzeuge mit Laufleistung aus dem B41- und A61-Korridor an?",
@@ -540,7 +540,7 @@ export const BAD_KREUZNACH_FAQS: FAQItem[] = [
 export const DREIEICH_FAQS: FAQItem[] = [
   {
     q: "Bieten Sie Abholung in Sprendlingen, Dreieichenhain, Götzenhain, Buchschlag und Offenthal an?",
-    a: "Ja. Wir holen Fahrzeuge in allen Dreieicher Stadtteilen ab, darunter Sprendlingen, Dreieichenhain, Götzenhain, Buchschlag und Offenthal."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge in allen Dreieicher Stadtteilen ab, darunter Sprendlingen, Dreieichenhain, Götzenhain, Buchschlag und Offenthal."
   },
   {
     q: "Kaufen Sie in Dreieich auch Pendlerfahrzeuge mit täglicher Nutzung über A661 und B486 an?",
@@ -563,7 +563,7 @@ export const DREIEICH_FAQS: FAQItem[] = [
 export const BENSHEIM_FAQS: FAQItem[] = [
   {
     q: "Bieten Sie Abholung in Auerbach, Fehlheim und Schwanheim an?",
-    a: "Ja. Wir holen Fahrzeuge im gesamten Stadtgebiet Bensheim ab, einschließlich Auerbach, Fehlheim, Schwanheim und weiterer Ortsteile an der Bergstraße."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge im gesamten Stadtgebiet Bensheim ab, einschließlich Auerbach, Fehlheim, Schwanheim und weiterer Ortsteile an der Bergstraße."
   },
   {
     q: "Kaufen Sie in Bensheim auch Pendlerfahrzeuge mit Laufleistung über A5 und A67 an?",
@@ -586,7 +586,7 @@ export const BENSHEIM_FAQS: FAQItem[] = [
 export const MAINTAL_FAQS: FAQItem[] = [
   {
     q: "Ist die Abholung in Dörnigheim, Bischofsheim, Hochstadt und Wachenbuchen möglich?",
-    a: "Ja. Wir holen Fahrzeuge in allen Maintaler Stadtteilen ab, darunter Dörnigheim, Bischofsheim, Hochstadt und Wachenbuchen."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge in allen Maintaler Stadtteilen ab, darunter Dörnigheim, Bischofsheim, Hochstadt und Wachenbuchen."
   },
   {
     q: "Kaufen Sie in Maintal auch Pendlerfahrzeuge mit täglicher Nutzung über A66 und B8 an?",
@@ -609,7 +609,7 @@ export const MAINTAL_FAQS: FAQItem[] = [
 export const HOFHEIM_AM_TAUNUS_FAQS: FAQItem[] = [
   {
     q: "Ist die Abholung in Marxheim, Diedenbergen, Wallau und Lorsbach möglich?",
-    a: "Ja. Wir holen Fahrzeuge im gesamten Stadtgebiet Hofheim am Taunus ab, einschließlich Marxheim, Diedenbergen, Wallau, Lorsbach und weiterer Ortsteile."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge im gesamten Stadtgebiet Hofheim am Taunus ab, einschließlich Marxheim, Diedenbergen, Wallau, Lorsbach und weiterer Ortsteile."
   },
   {
     q: "Kaufen Sie in Hofheim auch Pendlerfahrzeuge mit täglicher Nutzung über A66 und A3 an?",
@@ -632,7 +632,7 @@ export const HOFHEIM_AM_TAUNUS_FAQS: FAQItem[] = [
 export const WEINHEIM_FAQS: FAQItem[] = [
   {
     q: "Bieten Sie Abholung in Sulzbach, Lützelsachsen und Oberflockenbach an?",
-    a: "Ja. Wir holen Fahrzeuge in allen Weinheimer Stadtteilen ab, darunter Sulzbach, Lützelsachsen, Oberflockenbach und angrenzende Bereiche."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge in allen Weinheimer Stadtteilen ab, darunter Sulzbach, Lützelsachsen, Oberflockenbach und angrenzende Bereiche."
   },
   {
     q: "Kaufen Sie in Weinheim auch Pendlerfahrzeuge mit regelmäßiger Nutzung über A5 und A659 an?",
@@ -654,16 +654,16 @@ export const WEINHEIM_FAQS: FAQItem[] = [
 
 export const KASSEL_FAQS: FAQItem[] = [
   {
-    q: "Ist die Abholung in Kassel auch in Bad Wilhelmshöhe, Vorderer Westen und Niederzwehren möglich?",
-    a: "Ja. Wir holen Fahrzeuge im gesamten Stadtgebiet Kassel ab, einschließlich Bad Wilhelmshöhe, Vorderer Westen, Niederzwehren und angrenzender Stadtteile."
+    q: "Holen Sie Fahrzeuge in Kassel ab?",
+    a: "Nein. Eine Abholung bieten wir nur im Rhein-Main-Gebiet an. Die Online-Bewertung können Sie von Kassel aus nutzen; die Übergabe findet nach Terminbuchung an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt."
   },
   {
     q: "Kaufen Sie in Kassel auch Pendlerfahrzeuge mit Nutzung über A7, A44 und A49 an?",
     a: "Ja. Solche Fahrprofile sind in Kassel sehr häufig. Wir bewerten transparent auf Basis von Zustand, Wartung, Ausstattung und nachvollziehbarer Nutzungshistorie."
   },
   {
-    q: "Sind in Kassel Termine auch nahe Bahnhof Kassel-Wilhelmshöhe oder nach Feierabend möglich?",
-    a: "In vielen Fällen ja. Wir stimmen Termine so ab, dass sie mit Ihrem Arbeitsalltag und den typischen Pendelzeiten im Raum Kassel vereinbar sind."
+    q: "Wo findet die Übergabe statt, wenn ich aus Kassel verkaufe?",
+    a: "Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt, von Kassel aus rund 220 km entfernt. Den Termin buchen Sie online; Preisrahmen und Unterlagen klären wir vorab, damit ein einziger Termin genügt."
   },
   {
     q: "Kaufen Sie in Kassel auch ältere Zweitwagen oder Elektrofahrzeuge an?",
@@ -671,22 +671,22 @@ export const KASSEL_FAQS: FAQItem[] = [
   },
   {
     q: "Unterstützen Sie bei der Abmeldung von Fahrzeugen in Kassel?",
-    a: "Ja. Auf Wunsch unterstützen wir den Abmeldeprozess bei der zuständigen Zulassungsstelle in Kassel und dokumentieren die Abwicklung nachvollziehbar."
+    a: "Ja. Auf Wunsch übernehmen wir die Abmeldung nach der Übergabe und dokumentieren sie nachvollziehbar. Sie ist bundesweit bei jeder Zulassungsstelle möglich, ein eigener Termin in Kassel ist nicht nötig."
   }
 ];
 
 export const STUTTGART_FAQS: FAQItem[] = [
   {
-    q: "Bieten Sie Abholung in Bad Cannstatt, Vaihingen und Zuffenhausen an?",
-    a: "Ja. Wir holen Fahrzeuge in allen Stuttgarter Stadtbezirken ab, darunter Bad Cannstatt, Vaihingen, Zuffenhausen und angrenzende Bereiche."
+    q: "Holen Sie Fahrzeuge in Stuttgart ab?",
+    a: "Nein. Eine Abholung bieten wir nur im Rhein-Main-Gebiet an. Die Online-Bewertung können Sie von Stuttgart aus nutzen; die Übergabe findet nach Terminbuchung an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt."
   },
   {
     q: "Kaufen Sie in Stuttgart auch Pendlerfahrzeuge mit täglicher Nutzung über A8 und A81 an?",
     a: "Ja. Solche Fahrprofile sind im Großraum Stuttgart typisch. Wir bewerten auf Basis von Zustand, Wartung und dokumentierter Nutzung statt nur nach Laufleistung."
   },
   {
-    q: "Sind Übergabetermine in Stuttgart auch in Abstimmung mit Berufsverkehr und Arbeitszeiten möglich?",
-    a: "In vielen Fällen ja. Wir planen Terminfenster so, dass sie mit Ihrem Tagesablauf und den typischen Verkehrszeiten in Stuttgart möglichst gut vereinbar sind."
+    q: "Wo findet die Übergabe statt, wenn ich aus Stuttgart verkaufe?",
+    a: "Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt, von Stuttgart aus rund 200 km entfernt. Den Termin buchen Sie online; Preisrahmen und Unterlagen klären wir vorab, damit ein einziger Termin genügt."
   },
   {
     q: "Kaufen Sie in Stuttgart auch Leasingrückläufer, Firmenwagen und Elektrofahrzeuge an?",
@@ -694,22 +694,22 @@ export const STUTTGART_FAQS: FAQItem[] = [
   },
   {
     q: "Unterstützen Sie bei der Abmeldung bei der Zulassungsstelle Stuttgart?",
-    a: "Ja. Auf Wunsch unterstützen wir den Abmeldeprozess bei der zuständigen Zulassungsstelle in Stuttgart und halten die Abwicklung transparent fest."
+    a: "Ja. Auf Wunsch übernehmen wir die Abmeldung nach der Übergabe und halten sie transparent fest. Sie ist bundesweit bei jeder Zulassungsstelle möglich, ein eigener Termin in Stuttgart ist nicht nötig."
   }
 ];
 
 export const BONN_FAQS: FAQItem[] = [
   {
-    q: "Ist die Abholung in Beuel, Bad Godesberg und Duisdorf möglich?",
-    a: "Ja. Wir holen Fahrzeuge im gesamten Bonner Stadtgebiet ab, einschließlich Beuel, Bad Godesberg, Duisdorf und angrenzender Stadtteile."
+    q: "Holen Sie Fahrzeuge in Bonn ab?",
+    a: "Nein. Eine Abholung bieten wir nur im Rhein-Main-Gebiet an. Die Online-Bewertung können Sie von Bonn aus nutzen; die Übergabe findet nach Terminbuchung an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt."
   },
   {
     q: "Kaufen Sie in Bonn auch Pendlerfahrzeuge mit täglicher Nutzung über A565, A59 und A555 an?",
     a: "Ja. Solche Fahrprofile sind in Bonn typisch. Wir bewerten diese Fahrzeuge auf Basis von Zustand, Wartung, Ausstattung und nachvollziehbarer Nutzung."
   },
   {
-    q: "Sind Übergabetermine in Bonn auch in Abstimmung mit Arbeitszeiten und Verkehrsspitzen möglich?",
-    a: "In vielen Fällen ja. Wir planen Termine so, dass sie mit Ihrem Tagesablauf und den üblichen Pendelzeiten in der Region Bonn/Köln vereinbar sind."
+    q: "Wo findet die Übergabe statt, wenn ich aus Bonn verkaufe?",
+    a: "Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt, von Bonn aus rund 170 km entfernt. Den Termin buchen Sie online; Preisrahmen und Unterlagen klären wir vorab, damit ein einziger Termin genügt."
   },
   {
     q: "Kaufen Sie in Bonn auch ältere Zweitwagen und Elektrofahrzeuge an?",
@@ -717,22 +717,22 @@ export const BONN_FAQS: FAQItem[] = [
   },
   {
     q: "Unterstützen Sie bei der Abmeldung bei der Zulassungsstelle Bonn?",
-    a: "Ja. Auf Wunsch unterstützen wir den Abmeldeprozess bei der zuständigen Stelle in Bonn und dokumentieren die Abwicklung transparent."
+    a: "Ja. Auf Wunsch übernehmen wir die Abmeldung nach der Übergabe und dokumentieren sie transparent. Sie ist bundesweit bei jeder Zulassungsstelle möglich, ein eigener Termin in Bonn ist nicht nötig."
   }
 ];
 
 export const KARLSRUHE_FAQS: FAQItem[] = [
   {
-    q: "Bieten Sie Abholung in Durlach, Mühlburg und Knielingen an?",
-    a: "Ja. Wir holen Fahrzeuge in allen Karlsruher Stadtteilen ab, darunter Durlach, Mühlburg, Knielingen und angrenzende Bereiche."
+    q: "Holen Sie Fahrzeuge in Karlsruhe ab?",
+    a: "Nein. Eine Abholung bieten wir nur im Rhein-Main-Gebiet an. Die Online-Bewertung können Sie von Karlsruhe aus nutzen; die Übergabe findet nach Terminbuchung an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt."
   },
   {
     q: "Kaufen Sie in Karlsruhe auch Pendlerfahrzeuge mit Nutzung über A5 und Karlsruher Dreieck an?",
     a: "Ja. Diese Fahrprofile sind in Karlsruhe sehr häufig. Wir bewerten transparent auf Basis von Wartung, Zustand und dokumentierter Nutzungshistorie."
   },
   {
-    q: "Sind in Karlsruhe Termine auch nahe Hauptbahnhof oder nach Feierabend möglich?",
-    a: "In vielen Fällen ja. Wir stimmen Terminfenster so ab, dass sie mit Ihrem Arbeitsalltag und den typischen Verkehrszeiten im Raum Karlsruhe vereinbar sind."
+    q: "Wo findet die Übergabe statt, wenn ich aus Karlsruhe verkaufe?",
+    a: "Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt, von Karlsruhe aus rund 130 km entfernt. Den Termin buchen Sie online; Preisrahmen und Unterlagen klären wir vorab, damit ein einziger Termin genügt."
   },
   {
     q: "Kaufen Sie in Karlsruhe auch Firmenwagen, Leasingrückläufer und Elektrofahrzeuge an?",
@@ -740,14 +740,14 @@ export const KARLSRUHE_FAQS: FAQItem[] = [
   },
   {
     q: "Unterstützen Sie bei der Abmeldung bei der Zulassungsstelle Karlsruhe?",
-    a: "Ja. Auf Wunsch unterstützen wir den Abmeldeprozess bei der zuständigen Zulassungsstelle in Karlsruhe und halten den Ablauf nachvollziehbar fest."
+    a: "Ja. Auf Wunsch übernehmen wir die Abmeldung nach der Übergabe und halten sie nachvollziehbar fest. Sie ist bundesweit bei jeder Zulassungsstelle möglich, ein eigener Termin in Karlsruhe ist nicht nötig."
   }
 ];
 
 export const MANNHEIM_FAQS: FAQItem[] = [
   {
     q: "Holen Sie Fahrzeuge in allen Mannheimer Stadtteilen ab?",
-    a: "Ja. Wir holen in der gesamten Quadratestadt ab – inklusive Neckarstadt-Ost, Neckarstadt-West, Lindenhof, Rheinau, Sandhofen, Käfertal, Vogelstang und Innenstadt. Keine Anfahrtskosten."
+    a: "Ja, nach Absprache. Wir holen in der gesamten Quadratestadt ab – inklusive Neckarstadt-Ost, Neckarstadt-West, Lindenhof, Rheinau, Sandhofen, Käfertal, Vogelstang und Innenstadt. Keine Anfahrtskosten."
   },
   {
     q: "Kaufen Sie auch Fahrzeuge aus dem Raum Ludwigshafen und Rhein-Neckar-Kreis?",
@@ -782,7 +782,7 @@ export const HEIDELBERG_FAQS: FAQItem[] = [
   },
   {
     q: "Holen Sie Fahrzeuge auch aus Leimen, Wiesloch, Walldorf oder Schwetzingen ab?",
-    a: "Ja. Unser Einzugsgebiet umfasst das gesamte Stadtgebiet Heidelberg sowie den Rhein-Neckar-Kreis, inklusive Leimen, Wiesloch, Walldorf, Schwetzingen, Dossenheim, Eppelheim und Sandhausen."
+    a: "Ja, nach Absprache. Unser Einzugsgebiet umfasst das gesamte Stadtgebiet Heidelberg sowie den Rhein-Neckar-Kreis, inklusive Leimen, Wiesloch, Walldorf, Schwetzingen, Dossenheim, Eppelheim und Sandhausen."
   },
   {
     q: "Kaufen Sie auch Leasingfahrzeuge oder Dienstwagen aus dem SAP-Umfeld an?",
@@ -801,7 +801,7 @@ export const WORMS_FAQS: FAQItem[] = [
   },
   {
     q: "Muss ich mein Auto selbst zur Übergabe bringen oder holt ihr es ab?",
-    a: "Wir kommen zu Ihnen – kostenlos, in ganz Worms und Umgebung. Einfach online bewerten, Termin auswählen und wir erscheinen an Ihrer Adresse. Abholung ist auch abends oder am Wochenende möglich."
+    a: "Beides ist möglich. Online buchen Sie einen Termin an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden. Nach telefonischer Absprache kommen wir auch zu Ihnen – kostenlos, in ganz Worms und Umgebung."
   },
   {
     q: "Was brauche ich für den Autoverkauf in Worms – welche Unterlagen?",
@@ -816,7 +816,7 @@ export const WORMS_FAQS: FAQItem[] = [
 export const GIESSEN_FAQS: FAQItem[] = [
   {
     q: "Wie schnell kann ich mein Auto in Gießen verkaufen?",
-    a: "In der Regel ist alles innerhalb von 1–2 Tagen erledigt. Online-Bewertung dauert ca. 2 Minuten, danach wählen Sie einen Termin. Wir kommen zu Ihnen – egal ob Innenstadt, Wieseck oder Kleinlinden – und zahlen noch am selben Tag per Banküberweisung aus."
+    a: "In der Regel ist alles innerhalb von 1–2 Tagen erledigt. Online-Bewertung dauert ca. 2 Minuten, danach buchen Sie einen Termin an einem unserer Standorte oder sprechen eine Abholung in Gießen mit uns ab. Die Auszahlung erfolgt noch am selben Tag per Banküberweisung."
   },
   {
     q: "Kauft ihr in Gießen auch Autos ohne TÜV oder mit hoher Laufleistung an?",
@@ -832,14 +832,14 @@ export const GIESSEN_FAQS: FAQItem[] = [
   },
   {
     q: "Holt ihr das Auto in Gießen kostenlos ab oder muss ich es irgendwo bringen?",
-    a: "Wir kommen zu Ihnen – kostenlos, im gesamten Stadtgebiet Gießen und Umgebung (Lahn-Dill-Kreis, Marburg-Biedenkopf, Wetteraukreis). Abendtermine und Samstage sind auf Anfrage möglich."
+    a: "Beides ist möglich: Sie bringen das Auto zu einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden, oder wir kommen nach Absprache zu Ihnen – kostenlos, im gesamten Stadtgebiet Gießen und Umgebung (Lahn-Dill-Kreis, Marburg-Biedenkopf, Wetteraukreis). Abendtermine und Samstage sind auf Anfrage möglich."
   }
 ];
 
 export const ASCHAFFENBURG_FAQS: FAQItem[] = [
   {
     q: "Wie läuft der Autoverkauf in Aschaffenburg bei euch ab?",
-    a: "Ganz einfach in drei Schritten: Fahrzeugdaten online eingeben und kostenloses Angebot erhalten, Abholtermin auswählen und wir kommen zu Ihnen. Bei der Übergabe prüfen wir das Fahrzeug kurz, Sie unterschreiben den Kaufvertrag und erhalten noch am selben Tag die Auszahlung per Banküberweisung."
+    a: "Ganz einfach in drei Schritten: Fahrzeugdaten online eingeben und kostenloses Angebot erhalten, Termin an einem unserer Standorte buchen oder Abholung mit uns absprechen. Bei der Übergabe prüfen wir das Fahrzeug kurz, Sie unterschreiben den Kaufvertrag und erhalten noch am selben Tag die Auszahlung per Banküberweisung."
   },
   {
     q: "Kauft ihr in Aschaffenburg auch Fahrzeuge mit Unfallschäden oder ohne TÜV an?",
@@ -847,7 +847,7 @@ export const ASCHAFFENBURG_FAQS: FAQItem[] = [
   },
   {
     q: "Was kostet die Abholung in Aschaffenburg?",
-    a: "Die Abholung ist kostenlos – egal ob Sie in der Innenstadt, in Damm, Schweinheim, Obernau oder im Landkreis Aschaffenburg (z. B. Alzenau, Großostheim, Stockstadt) wohnen. Wir kommen zu Ihrem Fahrzeug, nicht umgekehrt."
+    a: "Die Abholung ist kostenlos und wird nach Absprache vereinbart – egal ob Sie in der Innenstadt, in Damm, Schweinheim, Obernau oder im Landkreis Aschaffenburg (z. B. Alzenau, Großostheim, Stockstadt) wohnen."
   },
   {
     q: "Übernehmt ihr die Kfz-Abmeldung auch in Bayern (Aschaffenburg)?",
@@ -862,7 +862,7 @@ export const ASCHAFFENBURG_FAQS: FAQItem[] = [
 export const KAISERSLAUTERN_FAQS: FAQItem[] = [
   {
     q: "Wie läuft der Autoverkauf in Kaiserslautern bei euch ab?",
-    a: "Ganz einfach: Fahrzeugdaten online eingeben, kostenloses Angebot erhalten, Termin vereinbaren. Wir kommen zu Ihnen – egal ob Innenstadt, Siegelbach oder Umland. Bei der Übergabe prüfen wir das Fahrzeug kurz, Sie unterschreiben den Kaufvertrag und erhalten noch am selben Tag die Zahlung per Überweisung."
+    a: "Ganz einfach: Fahrzeugdaten online eingeben, kostenloses Angebot erhalten, Termin vereinbaren: an einem unserer Standorte oder nach Absprache bei Ihnen – egal ob Innenstadt, Siegelbach oder Umland. Bei der Übergabe prüfen wir das Fahrzeug kurz, Sie unterschreiben den Kaufvertrag und erhalten noch am selben Tag die Zahlung per Überweisung."
   },
   {
     q: "Kauft ihr in Kaiserslautern auch ältere oder beschädigte Fahrzeuge an?",
@@ -885,7 +885,7 @@ export const KAISERSLAUTERN_FAQS: FAQItem[] = [
 export const SPEYER_FAQS: FAQItem[] = [
   {
     q: "Wie schnell bekomme ich mein Geld beim Autoverkauf in Speyer?",
-    a: "Die Auszahlung erfolgt per Banküberweisung noch am selben Tag der Fahrzeugübergabe. Online-Bewertung dauert ca. 2 Minuten, danach Termin wählen – wir kommen zu Ihnen in Speyer oder Umgebung und zahlen am Übergabetag aus."
+    a: "Die Auszahlung erfolgt per Banküberweisung noch am selben Tag der Fahrzeugübergabe. Online-Bewertung dauert ca. 2 Minuten, danach Termin an einem unserer Standorte buchen oder Abholung in Speyer und Umgebung absprechen – die Auszahlung erfolgt am Übergabetag."
   },
   {
     q: "Kauft ihr in Speyer auch Autos ohne TÜV oder mit Unfallschaden an?",
@@ -897,7 +897,7 @@ export const SPEYER_FAQS: FAQItem[] = [
   },
   {
     q: "Holt ihr das Auto in Speyer und Umgebung kostenlos ab?",
-    a: "Ja. Wir kommen zu Ihnen – kostenlos in der Domstadt, in den Stadtteilen und im Umland (Rhein-Pfalz-Kreis, Ludwigshafen-Nähe). Abholung auch abends oder am Wochenende auf Anfrage möglich."
+    a: "Ja, nach Absprache. Wir kommen zu Ihnen – kostenlos in der Domstadt, in den Stadtteilen und im Umland (Rhein-Pfalz-Kreis, Ludwigshafen-Nähe). Abholung auch abends oder am Wochenende auf Anfrage möglich."
   },
   {
     q: "Bekomme ich in Speyer einen fairen Preis oder wird vor Ort nachverhandelt?",
@@ -908,7 +908,7 @@ export const SPEYER_FAQS: FAQItem[] = [
 export const NEUSTADT_WEINSTRASSE_FAQS: FAQItem[] = [
   {
     q: "Wie läuft der Autoverkauf in Neustadt an der Weinstraße bei euch ab?",
-    a: "In drei Schritten: Fahrzeugdaten online eingeben und kostenloses Angebot erhalten, Abholtermin wählen – wir kommen zu Ihnen. Bei der Übergabe prüfen wir das Fahrzeug kurz, Sie unterschreiben den Kaufvertrag und erhalten noch am selben Tag die Auszahlung per Überweisung."
+    a: "In drei Schritten: Fahrzeugdaten online eingeben und kostenloses Angebot erhalten, Termin an einem unserer Standorte buchen oder Abholung mit uns absprechen. Bei der Übergabe prüfen wir das Fahrzeug kurz, Sie unterschreiben den Kaufvertrag und erhalten noch am selben Tag die Auszahlung per Überweisung."
   },
   {
     q: "Kauft ihr in Neustadt auch ältere oder beschädigte Fahrzeuge an?",
@@ -920,7 +920,7 @@ export const NEUSTADT_WEINSTRASSE_FAQS: FAQItem[] = [
   },
   {
     q: "Holt ihr auch in den Ortsbezirken und an der Weinstraße ab?",
-    a: "Ja. Unser Einzugsgebiet umfasst die gesamte Stadt Neustadt an der Weinstraße inklusive aller Ortsbezirke sowie die Region Deutsche Weinstraße. Abholung ist kostenlos; Termine auch abends oder am Wochenende möglich."
+    a: "Ja, nach Absprache. Unser Einzugsgebiet umfasst die gesamte Stadt Neustadt an der Weinstraße inklusive aller Ortsbezirke sowie die Region Deutsche Weinstraße. Abholung ist kostenlos; Termine auch abends oder am Wochenende möglich."
   },
   {
     q: "Wie lange dauert es bis zur Auszahlung?",
@@ -931,7 +931,7 @@ export const NEUSTADT_WEINSTRASSE_FAQS: FAQItem[] = [
 export const FRANKENTHAL_FAQS: FAQItem[] = [
   {
     q: "Wie läuft der Autoverkauf in Frankenthal bei euch ab?",
-    a: "In drei Schritten: Fahrzeugdaten online eingeben und ein kostenloses Angebot erhalten, Übergabetermin wählen – wir kommen zu Ihnen nach Frankenthal. Bei der Besichtigung prüfen wir das Fahrzeug kurz, Sie unterzeichnen den Kaufvertrag und erhalten noch am selben Tag die Auszahlung per Überweisung."
+    a: "In drei Schritten: Fahrzeugdaten online eingeben und ein kostenloses Angebot erhalten, Termin an einem unserer Standorte buchen oder Abholung in Frankenthal mit uns absprechen. Bei der Besichtigung prüfen wir das Fahrzeug kurz, Sie unterzeichnen den Kaufvertrag und erhalten noch am selben Tag die Auszahlung per Überweisung."
   },
   {
     q: "Kauft ihr in Frankenthal auch Autos ohne TÜV oder mit Schäden?",
@@ -943,7 +943,7 @@ export const FRANKENTHAL_FAQS: FAQItem[] = [
   },
   {
     q: "Holt ihr auch in den Stadtteilen und entlang der A61 ab?",
-    a: "Ja. Unser Einzugsgebiet umfasst das gesamte Stadtgebiet Frankenthal – Kernstadt, Mörsch, Studernheim, Eppstein – sowie das Umland entlang der A61 und im Rhein-Pfalz-Kreis. Abholung ist kostenlos, auch abends oder am Wochenende."
+    a: "Ja, nach Absprache. Unser Einzugsgebiet umfasst das gesamte Stadtgebiet Frankenthal – Kernstadt, Mörsch, Studernheim, Eppstein – sowie das Umland entlang der A61 und im Rhein-Pfalz-Kreis. Abholung ist kostenlos, auch abends oder am Wochenende."
   },
   {
     q: "Bekomme ich in Frankenthal einen fairen Preis oder wird nachverhandelt?",
@@ -954,7 +954,7 @@ export const FRANKENTHAL_FAQS: FAQItem[] = [
 export const RODGAU_FAQS: FAQItem[] = [
   {
     q: "Wie läuft der Autoverkauf in Rodgau bei euch ab?",
-    a: "In drei Schritten: Fahrzeugdaten online eingeben und ein kostenloses Angebot erhalten, Termin vereinbaren – wir kommen zu Ihnen nach Rodgau. Bei der Übergabe prüfen wir das Fahrzeug, Sie unterzeichnen den Kaufvertrag und erhalten noch am selben Tag die Auszahlung per Überweisung."
+    a: "In drei Schritten: Fahrzeugdaten online eingeben und ein kostenloses Angebot erhalten, Termin an einem unserer Standorte buchen oder Abholung in Rodgau mit uns absprechen. Bei der Übergabe prüfen wir das Fahrzeug, Sie unterzeichnen den Kaufvertrag und erhalten noch am selben Tag die Auszahlung per Überweisung."
   },
   {
     q: "Kauft ihr in Rodgau auch Autos ohne TÜV oder mit Unfallschäden?",
@@ -966,7 +966,7 @@ export const RODGAU_FAQS: FAQItem[] = [
   },
   {
     q: "Holt ihr auch in allen Rodgauer Stadtteilen und im Umland ab?",
-    a: "Ja. Wir holen in allen Stadtteilen ab: Nieder-Roden, Dudenhofen, Jügesheim, Hainhausen und Weiskirchen. Auch im Umland – Heusenstamm, Dietzenbach, Obertshausen – ist die Abholung kostenlos. Termine auch abends oder am Wochenende möglich."
+    a: "Ja, nach Absprache. Wir holen in allen Stadtteilen ab: Nieder-Roden, Dudenhofen, Jügesheim, Hainhausen und Weiskirchen. Auch im Umland – Heusenstamm, Dietzenbach, Obertshausen – ist die Abholung kostenlos. Termine auch abends oder am Wochenende möglich."
   },
   {
     q: "Wie lange dauert es bis zur Auszahlung in Rodgau?",
@@ -977,7 +977,7 @@ export const RODGAU_FAQS: FAQItem[] = [
 export const BODENHEIM_FAQS: FAQItem[] = [
   {
     q: "Wie läuft der Autoankauf in Bodenheim konkret ab?",
-    a: "Sie starten mit einer kostenlosen Online-Bewertung Ihres Fahrzeugs. Anschließend erhalten Sie ein transparentes Angebot, vereinbaren einen Termin und erhalten die Auszahlung direkt bei der Übergabe – auf Wunsch inklusive Abholung."
+    a: "Sie starten mit einer kostenlosen Online-Bewertung Ihres Fahrzeugs. Anschließend erhalten Sie ein transparentes Angebot, vereinbaren einen Termin und erhalten die Auszahlung direkt bei der Übergabe – nach Absprache auch mit Abholung."
   },
   {
     q: "Welche Fahrzeugtypen kaufen Sie in Bodenheim und der Region an?",
@@ -993,7 +993,7 @@ export const BODENHEIM_FAQS: FAQItem[] = [
   },
   {
     q: "Holen Sie das Fahrzeug auch in Nackenheim, Mainz oder anderen Gemeinden im Landkreis Mainz-Bingen ab?",
-    a: "Ja. Von unserem Standort in Bodenheim aus bieten wir die kostenlose Abholung im gesamten Landkreis Mainz-Bingen sowie in angrenzenden Gemeinden wie Nackenheim und Gau-Bischofsheim an."
+    a: "Ja, nach Absprache. Von unserem Standort in Bodenheim aus bieten wir die kostenlose Abholung im gesamten Landkreis Mainz-Bingen sowie in angrenzenden Gemeinden wie Nackenheim und Gau-Bischofsheim an."
   },
   {
     q: "Unterstützen Sie bei der Abmeldung bei der zuständigen Zulassungsstelle?",
@@ -1004,7 +1004,7 @@ export const BODENHEIM_FAQS: FAQItem[] = [
 export const NEU_ISENBURG_FAQS: FAQItem[] = [
   {
     q: "Holen Sie mein Auto in Neu-Isenburg ab?",
-    a: "Ja. Wir holen Fahrzeuge in der Kernstadt, in Gravenbruch und in Zeppelinheim kostenlos ab, auch wenn sie nicht mehr fahrbereit sind."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge in der Kernstadt, in Gravenbruch und in Zeppelinheim kostenlos ab, auch wenn sie nicht mehr fahrbereit sind."
   },
   {
     q: "Wie schnell bekomme ich mein Geld?",
@@ -1027,7 +1027,7 @@ export const NEU_ISENBURG_FAQS: FAQItem[] = [
 export const MOERFELDEN_WALLDORF_FAQS: FAQItem[] = [
   {
     q: "Holen Sie mein Auto in Mörfelden-Walldorf ab?",
-    a: "Ja. Wir holen Fahrzeuge in Mörfelden und in Walldorf kostenlos ab, auch wenn sie nicht mehr fahrbereit sind."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge in Mörfelden und in Walldorf kostenlos ab, auch wenn sie nicht mehr fahrbereit sind."
   },
   {
     q: "Kann ich einen Termin nach meiner Schicht vereinbaren?",
@@ -1050,7 +1050,7 @@ export const MOERFELDEN_WALLDORF_FAQS: FAQItem[] = [
 export const GROSS_GERAU_FAQS: FAQItem[] = [
   {
     q: "Holen Sie mein Auto in Groß-Gerau ab?",
-    a: "Ja. Wir holen Fahrzeuge in der Kernstadt sowie in Dornheim, Wallerstädten, Berkach und Auf Esch kostenlos ab."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge in der Kernstadt sowie in Dornheim, Wallerstädten, Berkach und Auf Esch kostenlos ab."
   },
   {
     q: "Wo ist Ihre nächste Filiale?",
@@ -1096,7 +1096,7 @@ export const HASSLOCH_FAQS: FAQItem[] = [
 export const LANGEN_FAQS: FAQItem[] = [
   {
     q: "Holen Sie mein Auto in Langen ab?",
-    a: "Ja. Wir holen Fahrzeuge in Langen und Egelsbach kostenlos ab, auch wenn sie nicht mehr fahrbereit sind."
+    a: "Ja, nach Absprache. Wir holen Fahrzeuge in Langen und Egelsbach kostenlos ab, auch wenn sie nicht mehr fahrbereit sind."
   },
   {
     q: "Kann ich mein Auto auch selbst abgeben?",

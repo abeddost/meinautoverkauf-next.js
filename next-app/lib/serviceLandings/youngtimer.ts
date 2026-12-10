@@ -57,7 +57,7 @@ export const youngtimer: ServiceLandingContent = {
       'Ankauf gepflegter Exemplare ebenso wie von Projektfahrzeugen',
       'Kostenlose Online-Bewertung in 2 Minuten',
       'Sofortige Auszahlung nach Vertragsabschluss',
-      'Abholung in vielen Regionen und Abmeldung inklusive',
+      'Abholung im Rhein-Main-Gebiet nach Absprache, Abmeldung inklusive',
       'Kein Inserat, keine Besichtigungstouristen',
     ],
     processHeading: 'Youngtimer verkaufen in 3 Schritten',

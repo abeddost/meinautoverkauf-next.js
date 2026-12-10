@@ -240,7 +240,7 @@ const AutoVerkaufenPage: React.FC<Props> = ({ onCtaClick }) => {
               <div className="space-y-4 p-6 rounded-2xl bg-gradient-to-br from-slate-50 to-white border border-slate-100">
                 <div className="w-20 h-20 bg-brand-orange/10 text-brand-orange rounded-full flex items-center justify-center mx-auto text-3xl font-black">2</div>
                 <h3 className="font-black text-lg text-brand-dark">Termin vereinbaren</h3>
-                <p className="text-sm text-slate-600 font-medium leading-relaxed">Wählen Sie einen passenden Termin für die Fahrzeugübergabe oder lassen Sie Ihr Auto bei sich abholen.</p>
+                <p className="text-sm text-slate-600 font-medium leading-relaxed">Wählen Sie einen passenden Termin für die Fahrzeugübergabe oder lassen Sie Ihr Auto im Rhein-Main-Gebiet nach Absprache bei sich abholen.</p>
               </div>
               <div className="space-y-4 p-6 rounded-2xl bg-gradient-to-br from-slate-50 to-white border border-slate-100">
                 <div className="w-20 h-20 bg-brand-orange/10 text-brand-orange rounded-full flex items-center justify-center mx-auto text-3xl font-black">3</div>

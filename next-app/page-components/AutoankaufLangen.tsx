@@ -8,14 +8,14 @@ const CONTENT: CityPageContent = {
   h1Lead: 'Autoankauf Langen –',
   h1Accent: 'Auto verkaufen im Kreis Offenbach',
   intro: [
-    'Beim **Autoankauf Langen** verkaufen Sie Ihr Auto ohne Inserat: kostenlos online bewerten, Angebot erhalten, Termin vereinbaren. Wir kommen zu Ihnen nach Langen und Egelsbach, oder Sie geben Ihr Fahrzeug an unserer Filiale in Rüsselsheim ab. Nach Vertragsabschluss wird die Auszahlung sofort veranlasst, die Abmeldung des OF-Kennzeichens übernehmen wir.',
+    'Beim **Autoankauf Langen** verkaufen Sie Ihr Auto ohne Inserat: kostenlos online bewerten, Angebot erhalten, Termin vereinbaren. Nach Absprache kommen wir zu Ihnen nach Langen und Egelsbach, oder Sie geben Ihr Fahrzeug an unserer Filiale in Rüsselsheim ab. Nach Vertragsabschluss wird die Auszahlung sofort veranlasst, die Abmeldung des OF-Kennzeichens übernehmen wir.',
     'Wir kaufen alle Marken und Zustände an – vom gepflegten Dienstwagen bis zum Zweitwagen mit Mängeln. Auch bei laufender Finanzierung ist ein Verkauf möglich, die Restschuld kann im Ankauf berücksichtigt werden.',
   ],
   advantagesHeading: 'Ihre Vorteile beim Autoankauf in Langen',
   advantages: [
     'Kostenlose Online-Bewertung in 2 Minuten',
     'Sofortige Auszahlung nach Vertragsunterzeichnung',
-    'Kostenlose Abholung in Langen und Egelsbach',
+    'Kostenlose Abholung in Langen und Egelsbach nach Absprache',
     'Abmeldung des OF-Kennzeichens inklusive',
     'Termine auch abends oder am Wochenende',
     'Ankauf aller Marken und Zustände',
@@ -30,7 +30,7 @@ const CONTENT: CityPageContent = {
   },
   areaSection: {
     heading: 'Autoankauf in ganz Langen und Umgebung',
-    intro: 'Wir holen Ihr Fahrzeug im gesamten Stadtgebiet und in den Nachbarorten ab:',
+    intro: 'Nach Absprache holen wir Ihr Fahrzeug im gesamten Stadtgebiet und in den Nachbarorten ab:',
     groups: [
       { title: 'Langen', items: ['Innenstadt', 'Oberlinden', 'Rund um den Bahnhof', 'Am Langener Waldsee'] },
       { title: 'Nachbarorte', items: ['Egelsbach', 'Dreieich', 'Erzhausen', 'Mörfelden-Walldorf'] },

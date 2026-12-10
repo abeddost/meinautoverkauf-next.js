@@ -48,7 +48,7 @@ const AutoankaufFrankenthalPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Kostenlose Online-Bewertung in 2 Minuten',
                 'Sofortige Auszahlung nach Vertragsunterzeichnung',
-                'Kostenlose Abholung in Frankenthal & Rhein-Pfalz-Kreis',
+                'Kostenlose Abholung in Frankenthal & Rhein-Pfalz-Kreis nach Absprache',
                 'Abmeldung bei der Zulassungsstelle Frankenthal inklusive',
                 'Ankauf aller Marken & Zustände – auch ohne TÜV',
                 'Flexible Abend- und Wochenendtermine verfügbar',
@@ -101,7 +101,7 @@ const AutoankaufFrankenthalPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf in allen Frankenthaler Stadtteilen & Umland
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-6">
-            Wir holen Ihr Fahrzeug kostenlos ab – egal in welchem Stadtteil oder in welcher Nachbargemeinde
+            Nach Absprache holen wir Ihr Fahrzeug kostenlos ab – egal in welchem Stadtteil oder in welcher Nachbargemeinde
             Sie sich befinden:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -156,7 +156,7 @@ const AutoankaufFrankenthalPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin vereinbaren',
-                desc: 'Wir kommen zu Ihnen nach Frankenthal oder in den Rhein-Pfalz-Kreis. Abholung auch abends oder am Samstag möglich.',
+                desc: 'Sie bringen Ihr Auto zu einem unserer Standorte, oder wir kommen nach Absprache zu Ihnen nach Frankenthal oder in den Rhein-Pfalz-Kreis. Abholung auch abends oder am Samstag möglich.',
               },
               {
                 step: '03',
@@ -251,7 +251,7 @@ const AutoankaufFrankenthalPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 md:hidden gap-4">
             {[
               { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen', handler: 'Schnell, aber Preisabzüge' },
-              { label: 'Aufwand', ankauf: 'Minimal – Abholung bei Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen', handler: 'Fahrt zur Filiale nötig' },
+              { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen', handler: 'Fahrt zur Filiale nötig' },
               { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich', handler: 'Sicher, aber Konditionen unklar' },
               { label: 'Abmeldung', ankauf: 'Wir übernehmen komplett', privat: 'Selbst zuständig', handler: 'Meist selbst zuständig' },
               { label: 'Frankenthal-Vorteil', ankauf: 'Abmeldung FT-Kennzeichen inklusive', privat: 'Amt selbst aufsuchen', handler: 'Kein lokaler Vorteil' },
@@ -285,7 +285,7 @@ const AutoankaufFrankenthalPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen', handler: 'Schnell, aber Preisabzüge' },
-                  { label: 'Aufwand', ankauf: 'Minimal – Abholung bei Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen', handler: 'Fahrt zur Filiale nötig' },
+                  { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen', handler: 'Fahrt zur Filiale nötig' },
                   { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich', handler: 'Sicher, aber Konditionen unklar' },
                   { label: 'Abmeldung', ankauf: 'Wir übernehmen komplett', privat: 'Selbst zuständig', handler: 'Meist selbst zuständig' },
                   { label: 'Frankenthal-Vorteil', ankauf: 'Abmeldung FT-Kennzeichen inklusive', privat: 'Amt selbst aufsuchen', handler: 'Kein lokaler Vorteil' },

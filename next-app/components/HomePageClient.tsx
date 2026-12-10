@@ -40,7 +40,7 @@ const VORTEILE = [
   { label: 'Sie sparen Nerven', text: 'Keine Preisverhandlungen oder unseriöse Interessenten' },
   { label: 'Sie erhalten faire Preise', text: 'KI-gestützte Bewertung, oft höher als Angebote lokaler Händler' },
   { label: 'Maximale Sicherheit', text: 'Keine Betrüger, sichere Banküberweisung, rechtssichere Dokumentation' },
-  { label: 'Abholung', text: 'Wir kommen zu Ihnen nach Hause' },
+  { label: 'Abholung', text: 'Im Rhein-Main-Gebiet nach Absprache auch bei Ihnen zu Hause' },
   { label: 'Blitzschnelle Auszahlung', text: 'Geld in weniger Stunden auf Ihrem Konto' },
   { label: 'Keine Gewährleistung', text: 'Sie verkaufen "wie gesehen" ohne spätere Haftung' },
 ];

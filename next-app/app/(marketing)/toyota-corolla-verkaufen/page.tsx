@@ -205,7 +205,7 @@ export default function ToyotaCorollaVerkaufenPage() {
                 <li>Hybrid- und Laufleistungsthemen werden differenziert statt pauschal bewertet.</li>
                 <li>Ankauf auch bei Defekten, Unfall, hoher Laufleistung und ohne TUV.</li>
                 <li>Transparenter Prozess mit klaren Dokumenten und sicherer Auszahlung.</li>
-                <li>Auf Wunsch bundesweite Abholung in vielen Regionen.</li>
+                <li>Abholung im Rhein-Main-Gebiet nach Absprache.</li>
               </ul>
             </section>
 

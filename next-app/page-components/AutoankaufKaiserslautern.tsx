@@ -46,7 +46,7 @@ const AutoankaufKaiserslauternPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Kostenlose Online-Bewertung in 2 Minuten',
                 'Sofortige Auszahlung per Überweisung am Übergabetag',
-                'Kostenlose Abholung im gesamten Stadtgebiet & Umland',
+                'Kostenlose Abholung im gesamten Stadtgebiet & Umland nach Absprache',
                 'Abmeldung bei der Zulassungsstelle Kaiserslautern (KL) inklusive',
                 'Ankauf aller Marken, Modelle und Zustände',
                 'Flexible Abend- und Wochenendtermine verfügbar',
@@ -129,7 +129,7 @@ const AutoankaufKaiserslauternPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf in allen Stadtteilen Kaiserslauterns & der gesamten Westpfalz
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-6">
-            Wir holen Ihr Fahrzeug kostenlos ab – in jedem Stadtteil und in der gesamten Region:
+            Nach Absprache holen wir Ihr Fahrzeug kostenlos ab – in jedem Stadtteil und in der gesamten Region:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
@@ -183,7 +183,7 @@ const AutoankaufKaiserslauternPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin vereinbaren',
-                desc: 'Wir kommen zu Ihnen – auf dem Campus, an der Wohnadresse oder an einem anderen Wunschort in Kaiserslautern und Umgebung. Auch kurzfristige Termine möglich.',
+                desc: 'Sie bringen Ihr Auto zu einem unserer Standorte, oder wir kommen nach Absprache zu Ihnen – auf dem Campus, an der Wohnadresse oder an einem anderen Wunschort in Kaiserslautern und Umgebung. Auch kurzfristige Termine möglich.',
               },
               {
                 step: '03',
@@ -285,7 +285,7 @@ const AutoankaufKaiserslauternPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:hidden">
             {[
               { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-              { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+              { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
               { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
               { label: 'Haftung nach Verkauf', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung trotz Ausschluss möglich' },
               { label: 'Abmeldung (KL)', ankauf: 'Wir übernehmen bei Zulassungsstelle KL', privat: 'Selbst zuständig, Wartezeit möglich' },
@@ -317,7 +317,7 @@ const AutoankaufKaiserslauternPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-                  { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+                  { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
                   { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
                   { label: 'Haftung', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung möglich' },
                   { label: 'Abmeldung (KL)', ankauf: 'Wir übernehmen bei Zulassungsstelle KL', privat: 'Selbst zuständig' },

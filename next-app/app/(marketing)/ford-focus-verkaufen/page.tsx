@@ -228,7 +228,7 @@ export default function FordFocusVerkaufenPage() {
                 <li>Technische Einordnung statt pauschaler Preisabschlaege.</li>
                 <li>Ankauf auch bei Defekten, Unfall, hoher Laufleistung oder ohne TUV.</li>
                 <li>Planbarer Prozess mit rechtssicherer Dokumentation.</li>
-                <li>Schnelle Auszahlung und auf Wunsch Abholung in vielen Regionen.</li>
+                <li>Schnelle Auszahlung, Abholung im Rhein-Main-Gebiet nach Absprache.</li>
               </ul>
             </section>
 

@@ -34,8 +34,7 @@ const AutoankaufStuttgartPage: React.FC<Props> = ({ onCtaClick }) => {
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-5">
             Genau dafür ist unser Autoankauf in Stuttgart aufgebaut. Sie starten mit einer kostenlosen Online-Bewertung
             und erhalten eine nachvollziehbare erste Preisorientierung. Danach entscheiden Sie ohne Druck, ob Sie
-            verkaufen möchten. Bei Interesse koordinieren wir einen Termin, prüfen Fahrzeugzustand und Unterlagen
-            sauber strukturiert und schließen den Verkauf rechtssicher ab. Die Auszahlung wird zügig veranlasst, damit
+            verkaufen möchten. Bei Interesse vereinbaren wir einen Übergabetermin an einem unserer Standorte im Rhein-Main-Gebiet (Bodenheim, Rüsselsheim oder Wiesbaden), prüfen dort Fahrzeugzustand und Unterlagen sauber strukturiert und schließen den Verkauf rechtssicher ab. Die Auszahlung wird zügig veranlasst, damit
             der Prozess auch im engen Arbeitsalltag zuverlässig planbar bleibt.
           </p>
           <p className="text-lg text-slate-600 font-medium leading-relaxed">
@@ -89,8 +88,8 @@ const AutoankaufStuttgartPage: React.FC<Props> = ({ onCtaClick }) => {
               },
               {
                 step: '02',
-                title: 'Termin in Stuttgart vereinbaren',
-                text: 'Wir stimmen ein passendes Zeitfenster ab und prüfen Fahrzeug sowie Unterlagen transparent vor Ort.',
+                title: 'Übergabetermin vereinbaren',
+                text: 'Wir stimmen ein passendes Zeitfenster ab. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt, dort prüfen wir Fahrzeug und Unterlagen transparent.',
               },
               {
                 step: '03',
@@ -146,9 +145,7 @@ const AutoankaufStuttgartPage: React.FC<Props> = ({ onCtaClick }) => {
           <h2 className="text-lg lg:text-xl font-black mb-4">Lokaler Bezug: Stuttgart Hbf, Neckartal und Zuffenhausen</h2>
           <p className="text-slate-300 font-medium leading-relaxed mb-4">
             Stuttgart ist durch Topografie, dichten Berufsverkehr und starke Industriebezüge geprägt. Rund um
-            Stuttgart Hbf, Bad Cannstatt und die Zubringer zu A8 und A81 variieren Verkehrszeiten deutlich. Deshalb
-            planen wir Termine so, dass Übergaben im Alltag praktikabel bleiben und keine unnötigen Zusatzwege
-            entstehen.
+            Stuttgart Hbf, Bad Cannstatt und die Zubringer zu A8 und A81 variieren Verkehrszeiten deutlich. Wichtig für Ihre Planung: Einen Standort in Stuttgart haben wir nicht. Die Übergabe erfolgt an unseren Standorten im Rhein-Main-Gebiet, von Stuttgart aus rund 200 km entfernt. Preisrahmen und Unterlagen klären wir deshalb vorab online und telefonisch, damit ein einziger Termin genügt.
           </p>
           <p className="text-slate-300 font-medium leading-relaxed">
             Mit Standorten wie Zuffenhausen und Untertürkheim ist die Region automobil stark geprägt. Diese lokale

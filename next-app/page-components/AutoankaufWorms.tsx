@@ -46,7 +46,7 @@ const AutoankaufWormsPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Kostenlose Online-Bewertung in 2 Minuten',
                 'Sofortige Auszahlung per Überweisung am Übergabetag',
-                'Kostenlose Abholung in ganz Worms & Umkreis',
+                'Kostenlose Abholung in ganz Worms & Umkreis nach Absprache',
                 'Abmeldung bei der Zulassungsstelle Worms (WO) inklusive',
                 'Ankauf aller Marken, Modelle und Zustände',
                 'Flexible Abend- und Wochenendtermine verfügbar',
@@ -127,7 +127,7 @@ const AutoankaufWormsPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf in allen Wormser Stadtteilen & dem Landkreis Alzey-Worms
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-6">
-            Wir holen Ihr Fahrzeug kostenlos ab – egal in welchem Stadtteil oder welcher Gemeinde im Umland:
+            Nach Absprache holen wir Ihr Fahrzeug kostenlos ab – egal in welchem Stadtteil oder welcher Gemeinde im Umland:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
@@ -181,7 +181,7 @@ const AutoankaufWormsPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin vereinbaren',
-                desc: 'Wir kommen zu Ihnen – nach Hause, an Ihren Arbeitsplatz im Industriepark oder an einen anderen Wunschort in Worms oder dem Umland. Auch abends und samstags.',
+                desc: 'Sie bringen Ihr Auto zu einem unserer Standorte, oder wir kommen nach Absprache zu Ihnen – nach Hause, an Ihren Arbeitsplatz im Industriepark oder an einen anderen Wunschort in Worms oder dem Umland. Auch abends und samstags.',
               },
               {
                 step: '03',
@@ -283,7 +283,7 @@ const AutoankaufWormsPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:hidden">
             {[
               { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-              { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+              { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
               { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
               { label: 'Haftung nach Verkauf', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung trotz Ausschluss möglich' },
               { label: 'Abmeldung (WO)', ankauf: 'Wir übernehmen bei Zulassungsstelle Worms', privat: 'Selbst zuständig, Wartezeit möglich' },
@@ -315,7 +315,7 @@ const AutoankaufWormsPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-                  { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+                  { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
                   { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
                   { label: 'Haftung', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung möglich' },
                   { label: 'Abmeldung (WO)', ankauf: 'Wir übernehmen bei Zulassungsstelle Worms', privat: 'Selbst zuständig' },

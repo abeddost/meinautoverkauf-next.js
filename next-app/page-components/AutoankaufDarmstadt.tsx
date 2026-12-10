@@ -56,7 +56,7 @@ const AutoankaufDarmstadtPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Kostenlose Online-Bewertung in 2 Minuten',
                 'Express-Auszahlung per Banküberweisung am Übergabetag',
-                'Kostenlose Abholung in ganz Darmstadt & Landkreis DA-DI',
+                'Kostenlose Abholung in ganz Darmstadt & Landkreis DA-DI nach Absprache',
                 'Abmeldung beim Straßenverkehrsamt Darmstadt inklusive',
                 'Ankauf aller Marken und Fahrzeugtypen',
                 'Flexible Abend- und Wochenendtermine verfügbar',
@@ -103,7 +103,7 @@ const AutoankaufDarmstadtPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf in allen Darmstädter Stadtteilen & Landkreis DA-DI
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-6">
-            Wir holen Ihr Fahrzeug kostenlos bei Ihnen ab – im gesamten Stadtgebiet und im Landkreis
+            Nach Absprache holen wir Ihr Fahrzeug kostenlos bei Ihnen ab – im gesamten Stadtgebiet und im Landkreis
             Darmstadt-Dieburg:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -158,7 +158,7 @@ const AutoankaufDarmstadtPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin vereinbaren',
-                desc: 'Wir kommen zu Ihnen nach Darmstadt oder in den Landkreis. Auch Abendtermine und Samstage sind möglich.',
+                desc: 'Sie bringen Ihr Auto zu einem unserer Standorte, oder wir kommen nach Absprache zu Ihnen nach Darmstadt oder in den Landkreis. Auch Abendtermine und Samstage sind möglich.',
               },
               {
                 step: '03',
@@ -258,7 +258,7 @@ const AutoankaufDarmstadtPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:hidden">
             {[
               { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-              { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+              { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
               { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
               { label: 'Haftung nach Verkauf', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung trotz Ausschluss möglich' },
               { label: 'Abmeldung', ankauf: 'Wir übernehmen komplett', privat: 'Selbst zuständig' },
@@ -290,7 +290,7 @@ const AutoankaufDarmstadtPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-                  { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+                  { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
                   { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
                   { label: 'Haftung', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung möglich' },
                   { label: 'Abmeldung', ankauf: 'Wir übernehmen komplett', privat: 'Selbst zuständig' },

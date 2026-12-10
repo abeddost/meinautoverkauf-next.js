@@ -238,7 +238,7 @@ export default function OpelCorsaVerkaufenPage() {
                 <li>Wir bewerten den Corsa als Einzelfahrzeug mit realem Stadt- oder Pendelprofil.</li>
                 <li>Auch schwierige Zustande bleiben verkaufbar: Defekte, Unfall, hohe Laufleistung, ohne TUV.</li>
                 <li>Sie erhalten einen dokumentierten, rechtssicheren Ablauf mit klaren Schritten.</li>
-                <li>Keine versteckten Kosten und auf Wunsch Abholung in vielen Regionen.</li>
+                <li>Keine versteckten Kosten, Abholung im Rhein-Main-Gebiet nach Absprache.</li>
               </ul>
             </section>
 

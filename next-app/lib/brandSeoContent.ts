@@ -156,7 +156,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/bmw-verkaufen',
       seoTitle: 'BMW verkaufen | BMW Autoankauf Deutschland',
       seoDescription:
-        'BMW verkaufen ohne Stress: faire Bewertung, schnelle Auszahlung, kostenlose Abholung in Deutschland. Auch Unfallwagen und Motorschaden.',
+        'BMW verkaufen ohne Stress: faire Bewertung, schnelle Auszahlung, Abholung in Rhein-Main nach Absprache. Auch Unfallwagen und Motorschaden.',
       canonicalPath: '/bmw-verkaufen',
       heroHeadline: 'BMW verkaufen – schnell, fair und sicher',
       heroSubheadline:
@@ -172,7 +172,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Marktorientierte BMW Bewertung statt Standardpreis: Wir bewerten Motor, Laufleistung, Wartungshistorie und Reparaturrisiko differenziert.',
         'Schnelle Abwicklung: Von der Erstbewertung bis zur Übergabe vergehen häufig nur 24 bis 48 Stunden.',
         'Ankauf auch bei Problemen: Wir kaufen BMW Unfallwagen, BMW mit Motorschaden, Getriebeschaden und Fahrzeuge ohne TÜV.',
-        'Deutschlandweiter Service: BMW Ankauf in Ballungsräumen und ländlichen Regionen mit optionaler Abholung.',
+        'BMW Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache.',
         'Rechtssichere Übergabe: Vertrag, Fahrzeugunterlagen, Schlüsselanzahl und Zahlung werden sauber dokumentiert.',
         'Planbarer Abschluss ohne Inseratstress: Keine Besichtigungsmarathons, keine Scheininteressenten, kein Nachverhandlungschaos.',
       ],
@@ -188,7 +188,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Übergabe und Auszahlung',
-          text: 'Nach Terminabstimmung erfolgt die Fahrzeugübergabe inklusive Vertragsdokumentation. Die Auszahlung wird nachvollziehbar und zügig abgewickelt, auf Wunsch mit Abholung.',
+          text: 'Nach Terminabstimmung erfolgt die Fahrzeugübergabe inklusive Vertragsdokumentation. Die Auszahlung wird nachvollziehbar und zügig abgewickelt, im Rhein-Main-Gebiet nach Absprache auch mit Abholung.',
         },
       ],
       buyTypesHeading: 'Welche BMW wir ankaufen',
@@ -248,7 +248,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       trustHeading: 'Vertrauen durch klare Zusagen',
       trustPoints: [
         'Schnelle Auszahlung mit nachvollziehbarer Zahlungsdokumentation',
-        'Kostenlose Abholung in vielen Regionen Deutschlands',
+        'Kostenlose Abholung im Rhein-Main-Gebiet nach Absprache',
         'Faire Bewertung mit nachvollziehbaren Preisfaktoren',
         'Ankauf in nahezu jedem Zustand ohne versteckte Zusatzkosten',
         'Erreichbarer Support für Rückfragen vor und nach dem Termin',
@@ -297,7 +297,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Muss ich meinen BMW selbst bringen?',
-          a: 'Nicht zwingend. In vielen Regionen bieten wir eine Abholung an. Details klären wir im Rahmen der Terminplanung.',
+          a: 'Im Rhein-Main-Gebiet nicht zwingend: Dort bieten wir nach Absprache eine Abholung an. Sonst findet die Übergabe an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt.',
         },
         {
           q: 'Ist das Angebot verbindlich und kostenlos?',
@@ -313,7 +313,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         {
           href: '/bmw-totalschaden-verkaufen',
           label: 'BMW mit Totalschaden verkaufen',
-          context: 'Restwert nach Unfall oder Motorschaden sichern, mit Abholung und Abmeldung.',
+          context: 'Restwert nach Unfall oder Motorschaden sichern, mit Abmeldung und Abholung nach Absprache.',
         },
         {
           href: '/auto-bewerten',
@@ -547,7 +547,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/mercedes-verkaufen',
       seoTitle: 'Mercedes verkaufen | Mercedes Ankauf Deutschland',
       seoDescription:
-        'Mercedes verkaufen mit Premium-Abwicklung: faire Bewertung, schnelle Auszahlung, kostenlose Abholung in Deutschland. Auch AMG, Unfallwagen und Motorschaden.',
+        'Mercedes verkaufen mit Premium-Abwicklung: faire Bewertung, schnelle Auszahlung, Abholung in Rhein-Main nach Absprache. Auch AMG, Unfallwagen und Motorschaden.',
       canonicalPath: '/mercedes-verkaufen',
       heroHeadline: 'Mercedes verkaufen mit Premium-Service und klarer Bewertung',
       heroSubheadline:
@@ -565,7 +565,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Spezialisierung auf hochwertige Fahrzeuge: Auch Mercedes AMG sowie E-Klasse und S-Klasse werden differenziert bewertet.',
         'Ankauf bei Defekten: Wir kaufen auch Mercedes Unfallwagen, Fahrzeuge mit Motorschaden, Getriebeschaden oder ohne TUV.',
         'Schneller Prozess: Nach vollstandigen Daten ist ein strukturierter Abschluss oft in 24 bis 48 Stunden moglich.',
-        'Bundesweiter Service: Mercedes Ankauf Deutschland mit optionaler Abholung und klarer Terminabstimmung.',
+        'Mercedes Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache.',
         'Rechtssichere Abwicklung: Vertrag, Fahrzeugstatus, Schlusselanzahl und Auszahlung werden transparent dokumentiert.',
       ],
       processHeading: 'Mercedes schnell verkaufen in 3 klaren Schritten',
@@ -580,7 +580,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Ubergabe, Vertrag und Auszahlung',
-          text: 'Nach Terminabstimmung erfolgt die Ubergabe mit sauberer Dokumentation. Die Auszahlung wird sicher und nachvollziehbar abgewickelt, auf Wunsch inklusive Abholung.',
+          text: 'Nach Terminabstimmung erfolgt die Ubergabe mit sauberer Dokumentation. Die Auszahlung wird sicher und nachvollziehbar abgewickelt, im Rhein-Main-Gebiet nach Absprache auch mit Abholung.',
         },
       ],
       buyTypesHeading: 'Welche Mercedes wir ankaufen',
@@ -640,7 +640,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       trustHeading: 'Vertrauen durch professionelle Premium-Abwicklung',
       trustPoints: [
         'Sichere Auszahlung mit nachvollziehbarem Zahlungsnachweis',
-        'Kostenlose Abholung in vielen Regionen Deutschlands',
+        'Kostenlose Abholung im Rhein-Main-Gebiet nach Absprache',
         'Faire Preisfindung ohne versteckte Zusatzkosten',
         'Transparente Kommunikation zu Zustand, Angebot und Ablauf',
         'Erreichbarer Support fur Ruckfragen vor und nach dem Termin',
@@ -693,7 +693,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Bieten Sie eine Abholung fur meinen Mercedes an?',
-          a: 'Ja, in vielen Regionen Deutschlands ist eine Abholung moglich. Die Details werden in der Terminplanung festgelegt.',
+          a: 'Im Rhein-Main-Gebiet ist nach Absprache eine Abholung möglich. Sonst findet die Übergabe an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt.',
         },
         {
           q: 'Ist die Ersteinschatzung kostenlos und unverbindlich?',
@@ -973,7 +973,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/audi-verkaufen',
       seoTitle: 'Audi verkaufen | Audi Ankauf Deutschland',
       seoDescription:
-        'Audi verkaufen mit fairer Bewertung, schneller Auszahlung und kostenloser Abholung in Deutschland. Auch bei Motorschaden, Unfallwagen und ohne TÜV.',
+        'Audi verkaufen mit fairer Bewertung, schneller Auszahlung und Abholung in Rhein-Main nach Absprache. Auch bei Motorschaden, Unfallwagen und ohne TÜV.',
       canonicalPath: '/audi-verkaufen',
       heroHeadline: 'Audi verkaufen - schnell, fair und technisch fundiert',
       heroSubheadline:
@@ -983,7 +983,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Einen Audi zu verkaufen ist selten eine Standardentscheidung. Viele Halter wissen, dass ein gepflegter Audi wegen Qualität, Ausstattung und Markenwahrnehmung einen stabilen Markt hat. Gleichzeitig können komplexe Technik, hohe Ersatzteilpreise und teure Werkstattpositionen den idealen Verkaufszeitpunkt stark beeinflussen.',
         'Genau hier setzt unser Audi Ankauf an. Statt pauschaler Lockpreise erhalten Sie eine nachvollziehbare Bewertung, die Motorisierung, Laufleistung, Servicehistorie, Ausstattungsniveau und bekannten Reparaturbedarf realistisch einordnet. Das gilt für den Audi A3 im Alltag genauso wie für einen Audi A6, einen Q5 mit hoher Laufleistung oder einen Audi S/RS mit besonderem Leistungsprofil.',
         'Wenn Sie Ihren Audi schnell verkaufen möchten, brauchen Sie vor allem Klarheit: Was ist das Fahrzeug heute wert, welche Risiken sind in den nächsten Monaten wahrscheinlich und wie sicher ist der Abschluss? Unser Audi Autoankauf Deutschland liefert genau diese Klarheit - strukturiert, transparent und ohne Inseratsstress.',
-        'Ob Audi Unfallwagen verkaufen, Audi Motorschaden verkaufen oder Audi gebraucht verkaufen im guten Zustand: Sie bekommen einen planbaren Prozess mit verbindlicher Kommunikation, optionaler Abholung und dokumentierter Auszahlung.',
+        'Ob Audi Unfallwagen verkaufen, Audi Motorschaden verkaufen oder Audi gebraucht verkaufen im guten Zustand: Sie bekommen einen planbaren Prozess mit verbindlicher Kommunikation, Abholung im Rhein-Main-Gebiet nach Absprache und dokumentierter Auszahlung.',
         'Viele Verkäufer vergleichen zunächst Privatverkauf, Händlerangebot und Direktankauf. Genau in diesem Vergleich zeigt sich oft der Vorteil eines spezialisierten Audi Autoankaufs: Sie sparen Wochen an Abstimmung, vermeiden Preisdebatten ohne Abschlussabsicht und erhalten eine deutlich höhere Planungssicherheit für den nächsten Schritt - sei es ein Fahrzeugwechsel, ein Umstieg auf Elektromobilität oder die Reduktion laufender Kosten. Besonders bei Fahrzeugen mit anstehenden Werkstattarbeiten, auslaufender Garantie oder steigender Laufleistung ist Zeit ein zentraler Faktor. Je früher Sie den realistischen Marktwert kennen, desto besser können Sie entscheiden.',
         'Unser Anspruch ist nicht nur ein schneller Kauf, sondern ein sauberer Prozess von der ersten Anfrage bis zur finalen Auszahlung. Dazu gehören klare Kommunikation, technische Einordnung Ihres Fahrzeugs, nachvollziehbare Preisargumentation und ein Übergabetermin, der in Ihren Alltag passt. Gerade bei hochwertigen Modellen wie Audi quattro, S oder RS erwarten Verkäufer zu Recht ein professionelles Niveau beim Ankauf. Genau dafür ist unser Audi Ankauf Deutschland ausgelegt - fachlich präzise, effizient in der Abwicklung und konsequent auf Sicherheit für den Verkäufer ausgerichtet.',
         'Hinzu kommt ein weiterer Vorteil: Sie erhalten nicht nur einen Verkaufspreis, sondern eine echte Entscheidungsgrundlage. Wir zeigen transparent, welche Faktoren den Audi Ankaufpreis treiben, wo mögliche Reparatur- und Folgekosten liegen und warum ein Verkauf jetzt oder später sinnvoller sein kann. Diese Klarheit ist gerade bei technisch anspruchsvollen Audi-Modellen entscheidend, weil sie Fehlentscheidungen vermeidet und den Verkaufsprozess deutlich souveräner macht.',
@@ -994,7 +994,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'quattro und Ausstattung werden differenziert betrachtet, nicht pauschal abgewertet.',
         'Audi Ankauf auch bei Defekten: Motorschaden, Getriebeschaden, Elektronikprobleme und ohne TÜV möglich.',
         'Schneller Abschluss: In vielen Fällen sind Bewertung, Termin und Verkauf innerhalb von 24 bis 72 Stunden umsetzbar.',
-        'Audi Ankauf Deutschland mit optionaler Abholung - auch bei nicht fahrbereiten Fahrzeugen.',
+        'Audi Ankauf mit Abholung im Rhein-Main-Gebiet nach Absprache - auch bei nicht fahrbereiten Fahrzeugen.',
         'Sichere, nachvollziehbare Auszahlung und klare Vertragsdokumentation ohne versteckte Gebühren.',
         'Kein Besichtigungsmarathon, keine unseriösen Nachverhandlungen, kein Risiko durch unklare Interessenten.',
       ],
@@ -1010,7 +1010,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Übergabe, Abholung und Auszahlung',
-          text: 'Nach Terminabstimmung erfolgt die Übergabe strukturiert mit Vertrags- und Zahlungsdokumentation. Auf Wunsch holen wir den Audi ab und schließen den Verkauf ohne Umwege ab.',
+          text: 'Nach Terminabstimmung erfolgt die Übergabe strukturiert mit Vertrags- und Zahlungsdokumentation. Im Rhein-Main-Gebiet holen wir den Audi nach Absprache ab und schließen den Verkauf ohne Umwege ab.',
         },
       ],
       buyTypesHeading: 'Welche Audi wir ankaufen',
@@ -1082,7 +1082,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       trustHeading: 'Vertrauen durch klare Zusagen im Audi Ankauf',
       trustPoints: [
         'Schnelle Auszahlung mit nachvollziehbarem Zahlungsnachweis',
-        'Kostenlose Abholung in vielen Regionen Deutschlands',
+        'Kostenlose Abholung im Rhein-Main-Gebiet nach Absprache',
         'Keine versteckten Kosten oder nachträgliche Gebühren',
         'Transparente Bewertung mit belastbarer Preislogik',
         'Ankauf in nahezu jedem Zustand, auch bei technischen Problemen',
@@ -1136,7 +1136,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Kann mein Audi abgeholt werden?',
-          a: 'In vielen Regionen ja. Die Details zur Abholung stimmen wir im Rahmen der Terminplanung transparent mit Ihnen ab.',
+          a: 'Im Rhein-Main-Gebiet ja, nach Absprache. Sonst findet die Übergabe an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt.',
         },
         {
           q: 'Wie erfolgt die Auszahlung?',
@@ -1158,7 +1158,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         {
           href: '/audi-motorschaden-verkaufen',
           label: 'Audi mit Motorschaden verkaufen',
-          context: 'Ankauf auch bei defektem oder nicht fahrbereitem Motor, inklusive Abholung.',
+          context: 'Ankauf auch bei defektem oder nicht fahrbereitem Motor, Abholung nach Absprache.',
         },
         {
           href: '/auto-bewerten',
@@ -1460,7 +1460,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/vw-verkaufen',
       seoTitle: 'VW verkaufen | VW Autoankauf in Deutschland',
       seoDescription:
-        'VW verkaufen ohne Stress: faire Bewertung, schnelle Auszahlung und kostenlose Abholung in Deutschland. Auch Unfallwagen, Motorschaden und ohne TÜV.',
+        'VW verkaufen ohne Stress: faire Bewertung, schnelle Auszahlung und Abholung in Rhein-Main nach Absprache. Auch Unfallwagen, Motorschaden und ohne TÜV.',
       canonicalPath: '/vw-verkaufen',
       heroHeadline: 'VW verkaufen - einfach, fair und sicher',
       heroSubheadline:
@@ -1482,7 +1482,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Praktische und faire Bewertung statt Lockpreis: Zustand, Historie, Motor und Getriebe werden realistisch eingeordnet.',
         'Schnelle Abwicklung: In vielen Fällen erfolgt der Verkauf innerhalb von 24 bis 72 Stunden.',
         'Ankauf auch bei Problemen: VW Unfallwagen, Motorschaden, DSG/Getriebeschaden und ohne TÜV sind möglich.',
-        'Volkswagen Ankauf in ganz Deutschland mit optionaler kostenloser Abholung.',
+        'Volkswagen Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache.',
         'Sichere Zahlung mit klarer Dokumentation und rechtssicherem Kaufvertrag.',
         'Kein Zeitverlust durch Inseratverwaltung, Probefahrttermine und unzuverlässige Interessenten.',
         'Klare Ansprechpartner und ein strukturierter Prozess vom ersten Kontakt bis zur Übergabe.',
@@ -1499,7 +1499,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Termin, Übergabe, Auszahlung',
-          text: 'Bei Zustimmung stimmen wir den Übergabetermin ab, dokumentieren den Verkauf sauber und zahlen schnell aus. Auf Wunsch holen wir den VW direkt bei Ihnen ab.',
+          text: 'Bei Zustimmung stimmen wir den Übergabetermin ab, dokumentieren den Verkauf sauber und zahlen schnell aus. Im Rhein-Main-Gebiet holen wir den VW nach Absprache auch bei Ihnen ab.',
         },
       ],
       buyTypesHeading: 'Welche Volkswagen wir ankaufen',
@@ -1567,7 +1567,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       trustHeading: 'Vertrauen durch klare Zusagen',
       trustPoints: [
         'Schnelle Auszahlung mit nachvollziehbarem Zahlungsnachweis',
-        'Kostenlose Abholung in vielen Regionen Deutschlands',
+        'Kostenlose Abholung im Rhein-Main-Gebiet nach Absprache',
         'Keine versteckten Gebühren oder nachträglichen Zusatzkosten',
         'Faire Bewertung mit transparenter Preislogik',
         'Ankauf auch bei Defekten, hoher Laufleistung und ohne TÜV',
@@ -1617,7 +1617,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Bieten Sie auch VW Ankauf in ganz Deutschland an?',
-          a: 'Ja. Unser VW Ankauf Deutschland ist bundesweit ausgerichtet, inklusive optionaler Abholung in vielen Regionen.',
+          a: 'Ja. Verkäufer aus ganz Deutschland können ihr Fahrzeug online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir nach Absprache auch ab.',
         },
         {
           q: 'Wie läuft die Auszahlung beim Volkswagen Ankauf ab?',
@@ -1907,7 +1907,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/porsche-verkaufen',
       seoTitle: 'Porsche verkaufen | Porsche Ankauf Deutschland',
       seoDescription:
-        'Porsche verkaufen mit Premium-Service: faire Expertenbewertung, diskrete Abwicklung, schnelle Auszahlung und bundesweite Abholung.',
+        'Porsche verkaufen mit Premium-Service: faire Expertenbewertung, diskrete Abwicklung, schnelle Auszahlung und Abholung in Rhein-Main nach Absprache.',
       canonicalPath: '/porsche-verkaufen',
       heroHeadline: 'Porsche verkaufen - exklusiv, sicher und wertgerecht',
       heroSubheadline:
@@ -1932,7 +1932,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Ankauf auch bei komplexen Fällen: Porsche Unfallwagen, Motorschaden, Getriebeschaden und Fahrzeuge mit hoher Laufleistung.',
         'Besondere Kompetenz für 911, Cayenne, Panamera, Macan sowie Performance-Linien wie Turbo, GTS und GT3.',
         'Schnelle, sichere Auszahlung mit transparenter Dokumentation und ohne versteckte Gebühren.',
-        'Bundesweite Abholung auf Wunsch - auch bei nicht fahrbereiten Fahrzeugen.',
+        'Abholung im Rhein-Main-Gebiet nach Absprache - auch bei nicht fahrbereiten Fahrzeugen.',
         'Zeitersparnis ohne Qualitätsverlust: keine unproduktiven Besichtigungsmarathons und keine unseriösen Verhandlungssituationen.',
       ],
       processHeading: 'Porsche verkaufen in 3 sicheren Schritten',
@@ -1947,7 +1947,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Diskrete Übergabe und schnelle Auszahlung',
-          text: 'Nach Terminabstimmung erfolgt die Übergabe strukturiert und rechtssicher. Die Auszahlung wird zügig und dokumentiert durchgeführt, auf Wunsch inklusive bundesweiter Abholung.',
+          text: 'Nach Terminabstimmung erfolgt die Übergabe strukturiert und rechtssicher. Die Auszahlung wird zügig und dokumentiert durchgeführt, im Rhein-Main-Gebiet nach Absprache auch mit Abholung.',
         },
       ],
       buyTypesHeading: 'Welche Porsche wir ankaufen',
@@ -2021,7 +2021,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Professionelle, diskrete Betreuung für hochpreisige Fahrzeuge',
         'Faire und transparente Preislogik ohne versteckte Kosten',
         'Schnelle Auszahlung mit klarer Zahlungsdokumentation',
-        'Bundesweite Abholung und strukturierte Übergabe auf Wunsch',
+        'Strukturierte Übergabe, Abholung im Rhein-Main-Gebiet nach Absprache',
         'Kompetenz für Performance- und Sammlersegmente',
         'Rechtssichere Abwicklung mit verbindlicher Kommunikation',
       ],
@@ -2065,7 +2065,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Ist der Porsche Ankauf in ganz Deutschland möglich?',
-          a: 'Ja. Unser Porsche Ankauf Deutschland ist bundesweit ausgerichtet. In vielen Fällen bieten wir eine Abholung an.',
+          a: 'Ja. Verkäufer aus ganz Deutschland können ihr Fahrzeug online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir nach Absprache auch ab.',
         },
         {
           q: 'Wie läuft die Auszahlung bei hochpreisigen Fahrzeugen ab?',
@@ -2355,7 +2355,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/toyota-verkaufen',
       seoTitle: 'Toyota verkaufen | Toyota Ankauf Deutschland',
       seoDescription:
-        'Toyota verkaufen mit fairer Bewertung, schneller Auszahlung und kostenloser Abholung in Deutschland. Auch Hybrid, Unfallwagen und hohe Laufleistung.',
+        'Toyota verkaufen mit fairer Bewertung, schneller Auszahlung und Abholung in Rhein-Main nach Absprache. Auch Hybrid, Unfallwagen und hohe Laufleistung.',
       canonicalPath: '/toyota-verkaufen',
       heroHeadline: 'Toyota verkaufen - zuverlässig, fair und einfach',
       heroSubheadline:
@@ -2381,7 +2381,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Ankauf auch bei Defekten: Toyota Unfallwagen, Motorschaden, Getriebeschaden und Fahrzeuge ohne TÜV sind möglich.',
         'Toyota Hybrid verkaufen mit technischer Einordnung statt pauschaler Batterie-Abwertung.',
         'Faire Bewertung auch bei hoher Laufleistung - ein klarer Vorteil bei langlebigen Toyota-Modellen.',
-        'Bundesweiter Service mit optionaler kostenloser Abholung.',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache.',
         'Sichere Auszahlung und rechtssichere Vertragsdokumentation ohne versteckte Zusatzkosten.',
       ],
       processHeading: 'Toyota verkaufen in 3 klaren Schritten',
@@ -2396,7 +2396,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Übergabe und Auszahlung',
-          text: 'Nach Terminabstimmung erfolgt die Übergabe strukturiert und dokumentiert. Die Auszahlung wird schnell und transparent abgewickelt, auf Wunsch mit Abholung.',
+          text: 'Nach Terminabstimmung erfolgt die Übergabe strukturiert und dokumentiert. Die Auszahlung wird schnell und transparent abgewickelt, im Rhein-Main-Gebiet nach Absprache auch mit Abholung.',
         },
       ],
       buyTypesHeading: 'Welche Toyota wir ankaufen',
@@ -2470,7 +2470,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Transparente Preislogik statt undurchsichtiger Schnellangebote',
         'Keine versteckten Kosten oder nachträglichen Gebühren',
         'Schnelle Auszahlung mit nachvollziehbarem Zahlungsnachweis',
-        'Bundesweite Abwicklung inklusive optionaler Abholung',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache',
         'Faire Bewertung auch bei hoher Laufleistung',
         'Verbindliche Kommunikation und strukturierter Ablauf',
       ],
@@ -2518,7 +2518,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Ist Toyota Ankauf Deutschland bundesweit verfügbar?',
-          a: 'Ja. Wir bieten den Ankauf bundesweit an, in vielen Regionen inklusive kostenloser Abholung.',
+          a: 'Ja. Verkäufer aus ganz Deutschland können ihr Fahrzeug online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir nach Absprache auch ab.',
         },
         {
           q: 'Ist Toyota Export Ankauf ebenfalls möglich?',
@@ -2816,7 +2816,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/opel-verkaufen',
       seoTitle: 'Opel verkaufen | Opel Ankauf Deutschland',
       seoDescription:
-        'Opel verkaufen mit fairer Bewertung, schneller Auszahlung und kostenloser Abholung in Deutschland. Auch Unfallwagen, Motorschaden und hohe Laufleistung.',
+        'Opel verkaufen mit fairer Bewertung, schneller Auszahlung und Abholung in Rhein-Main nach Absprache. Auch Unfallwagen, Motorschaden und hohe Laufleistung.',
       canonicalPath: '/opel-verkaufen',
       heroHeadline: 'Opel verkaufen - schnell, fair und unkompliziert',
       heroSubheadline:
@@ -2831,7 +2831,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Wenn Sie Ihren Opel schnell verkaufen wollen, bedeutet das bei uns nicht Druck, sondern Struktur. Sie ubermitteln die wichtigsten Fahrzeugdaten, erhalten eine transparente Einschatzung und konnen den Verkauf mit sicherer Vertrags- und Zahlungsabwicklung abschließen. Damit sparen Sie Zeit gegenuber langwierigen Inseratschleifen.',
         'Auch bei Defekten bleibt ein geordneter Ankauf moglich. Opel Unfallwagen, Fahrzeuge mit Motorschaden, Getriebeschaden oder ohne TUV konnen oft weiterhin wirtschaftlich verkauft werden, wenn Zustand und Unterlagen klar beschrieben sind. Gerade bei alteren Fahrzeugen ist das fur viele Halter die effizienteste Losung.',
         'Unser Ansatz ist alltagsnah: Wir kennen Opel als Gebraucht- und Langstreckenfahrzeug und bewerten nicht nur den Kilometerstand, sondern den gesamten Nutzungs- und Wartungskontext. So vermeiden Sie pauschale Abschlage, die den realen Fahrzeugzustand nicht sauber abbilden.',
-        'Zusatzlich profitieren Sie von einer bundesweiten Abwicklung. Ob Großstadt oder landliche Region: Wir organisieren den Prozess so, dass Sie den Verkauf ohne unnotige Fahrten und Organisationsaufwand abschließen konnen. Auf Wunsch inklusive Abholung und dokumentierter Ubergabe.',
+        'Zusätzlich können Sie Ihren Opel von überall in Deutschland online bewerten lassen. Die dokumentierte Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir das Fahrzeug nach Absprache auch ab.',
         'Gerade wenn bereits erste Reparaturthemen sichtbar sind, zahlt ein klarer Zeitplan. Ein Verkauf vor einer Kette aus Einzelreparaturen kann wirtschaftlich sinnvoller sein als ein spaterer Notverkauf unter Zeitdruck. Wir unterstutzen Sie dabei mit einer realistischen Einordnung statt Werbeversprechen.',
         'Unser Ziel ist ein Opel Ankauf Deutschland, der zu Ihrem Alltag passt: fair, transparent und schnell abschließbar. Sie erhalten belastbare Zahlen und konnen auf dieser Basis entscheiden, wie Sie Ihr Fahrzeug am sinnvollsten verkaufen.',
       ],
@@ -2842,7 +2842,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Ankauf auch bei Problemen: Opel Unfallwagen, Motorschaden, Getriebeschaden und Fahrzeuge ohne TUV sind moglich.',
         'Faire Preislogik auch bei hoher Laufleistung, wie sie bei Opel im Alltag haufig vorkommt.',
         'Praxisnahe Bewertung von Benzin- und Dieselmodellen inklusive typischer Kostenrisiken.',
-        'Bundesweiter Service mit optionaler kostenloser Abholung.',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache.',
         'Rechtssichere Vertragsabwicklung und schnelle Auszahlung ohne versteckte Kosten.',
       ],
       processHeading: 'Opel verkaufen in 3 klaren Schritten',
@@ -2857,7 +2857,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Ubergabe und Auszahlung',
-          text: 'Nach Terminabstimmung erfolgt die dokumentierte Ubergabe. Die Auszahlung wird sicher und schnell abgewickelt, auf Wunsch mit Abholung.',
+          text: 'Nach Terminabstimmung erfolgt die dokumentierte Ubergabe. Die Auszahlung wird sicher und schnell abgewickelt, im Rhein-Main-Gebiet nach Absprache auch mit Abholung.',
         },
       ],
       buyTypesHeading: 'Welche Opel wir ankaufen',
@@ -2931,7 +2931,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Transparenter Prozess mit nachvollziehbarer Preisbegrundung',
         'Keine versteckten Kosten und keine nachtraglichen Zusatzgebuhren',
         'Schnelle Auszahlung mit dokumentiertem Zahlungsnachweis',
-        'Bundesweite Abwicklung inklusive optionaler kostenloser Abholung',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache',
         'Faire Behandlung auch bei hoher Laufleistung und alteren Modellen',
         'Verbindliche Kommunikation von der Anfrage bis zur Ubergabe',
       ],
@@ -2971,7 +2971,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Ist Opel Ankauf Deutschland bundesweit moglich?',
-          a: 'Ja, wir bieten den Ankauf bundesweit an. In vielen Regionen ist eine kostenlose Abholung moglich.',
+          a: 'Ja. Verkäufer aus ganz Deutschland können ihr Fahrzeug online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir nach Absprache auch ab.',
         },
         {
           q: 'Kaufen Sie auch Opel ohne TUV?',
@@ -3302,7 +3302,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/seat-verkaufen',
       seoTitle: 'SEAT verkaufen | SEAT Ankauf Deutschland',
       seoDescription:
-        'SEAT verkaufen mit fairer Bewertung, schneller Auszahlung und kostenloser Abholung in Deutschland. Auch Unfallwagen, DSG- und Motorschaden.',
+        'SEAT verkaufen mit fairer Bewertung, schneller Auszahlung und Abholung in Rhein-Main nach Absprache. Auch Unfallwagen, DSG- und Motorschaden.',
       canonicalPath: '/seat-verkaufen',
       heroHeadline: 'SEAT verkaufen - modern, fair und schnell',
       heroSubheadline:
@@ -3318,7 +3318,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'SEAT schnell verkaufen bedeutet bei uns nicht hektisch verkaufen. Es bedeutet: klare Datenerfassung, marktorientierte Bewertung, verbindliche Kommunikation und sichere Auszahlung. Damit erhalten Sie Planungssicherheit, ohne wochenlange Inserate und unzuverlassige Besichtigungstermine.',
         'Auch bei schwierigen Fahrzeugen bleibt ein Verkauf moglich. Wir kaufen SEAT Unfallwagen, Fahrzeuge mit Motorschaden, DSG- oder Getriebeschaden sowie Autos ohne TUV. Vor allem bei alteren Fahrzeugen mit hoher Laufleistung kann das wirtschaftlich sinnvoller sein als weitere Reparaturketten.',
         'Unser Team kennt Fahrzeuge aus dem VW-Konzern seit Jahren. Diese Erfahrung hilft dabei, technische Risiken und Marktpotenzial realistisch einzuordnen, statt pauschal abzuwerten. Sie erhalten ein Angebot, das Nutzung und Zustand in Balance bringt.',
-        'Zusatzlich bieten wir bundesweiten Service mit optionaler Abholung. So konnen Sie den SEAT Verkauf bequem abschliessen, egal ob Sie in einer Grossstadt oder im Umland wohnen. Sie sparen Zeit und behalten jederzeit den Uberblick uber den Ablauf.',
+        'Zusätzlich können Sie Ihren SEAT von überall in Deutschland online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir das Fahrzeug nach Absprache auch ab. Sie sparen Zeit und behalten jederzeit den Überblick über den Ablauf.',
         'Gerade bei Fahrzeugen mit wechselnder Nutzung, etwa Stadtverkehr unter der Woche und Langstrecke am Wochenende, sind pauschale Marktpreise oft unzutreffend. Wir beziehen deshalb typische Belastungsmuster in die Bewertung ein und schaffen so mehr Preissicherheit fur Sie.',
         'Wenn Sie zwischen Privatverkauf und Direktankauf abwagen, lohnt sich ein Vergleich der Gesamtkosten: Inseratzeit, Besichtigungsaufwand, Verhandlungsrisiko und mogliche Nachforderungen. Unser strukturierter Ankauf reduziert diese Unsicherheiten und liefert einen klaren Abschlussrahmen.',
         'Damit ist der Verkauf nicht nur schnell, sondern auch kalkulierbar. Sie wissen fruh, welche Daten den Preis bewegen, welche Schritte als nachstes folgen und wann Sie mit einem belastbaren Abschluss rechnen konnen.',
@@ -3331,7 +3331,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Ankauf auch bei Problemen: SEAT Unfallwagen, Motorschaden, Getriebeschaden und Fahrzeuge ohne TUV sind moglich.',
         'Faire Preislogik auch bei hoher Laufleistung und urban gepragtem Verschleissprofil.',
         'Erfahrung mit VW-Konzerntechnik fur realistische Einordnung von TSI- und DSG-Themen.',
-        'Bundesweiter Service inklusive optionaler kostenloser Abholung.',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache.',
         'Sichere Auszahlung und klare Vertragsdokumentation ohne versteckte Zusatzkosten.',
       ],
       processHeading: 'SEAT verkaufen in 3 klaren Schritten',
@@ -3346,7 +3346,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Ubergabe und Auszahlung',
-          text: 'Nach Terminabstimmung erfolgt die dokumentierte Fahrzeugubergabe. Die Auszahlung erfolgt schnell und nachvollziehbar, auf Wunsch mit Abholung.',
+          text: 'Nach Terminabstimmung erfolgt die dokumentierte Fahrzeugubergabe. Die Auszahlung erfolgt schnell und nachvollziehbar, im Rhein-Main-Gebiet nach Absprache auch mit Abholung.',
         },
       ],
       buyTypesHeading: 'Welche SEAT wir ankaufen',
@@ -3420,7 +3420,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Transparenter Ablauf vom Erstkontakt bis zur Ubergabe',
         'Keine versteckten Kosten oder nachtraglichen Zusatzgebuhren',
         'Schnelle Auszahlung mit nachvollziehbarem Zahlungsnachweis',
-        'Bundesweiter Service inklusive optionaler Abholung',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache',
         'Faire Bewertung auch bei hoher Laufleistung oder Defekten',
         'Verbindliche Kommunikation und klare Terminabstimmung',
       ],
@@ -3464,7 +3464,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Ist SEAT Ankauf Deutschland bundesweit verfugbar?',
-          a: 'Ja. Wir bieten den Ankauf bundesweit an, in vielen Regionen inklusive kostenloser Abholung.',
+          a: 'Ja. Verkäufer aus ganz Deutschland können ihr Fahrzeug online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir nach Absprache auch ab.',
         },
         {
           q: 'Kaufen Sie auch SEAT ohne TUV?',
@@ -3784,7 +3784,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/ford-verkaufen',
       seoTitle: 'Ford verkaufen | Ford Ankauf Deutschland',
       seoDescription:
-        'Ford verkaufen mit fairer Bewertung, schneller Auszahlung und kostenloser Abholung in Deutschland. Auch Transit, Motorschaden und hohe Laufleistung.',
+        'Ford verkaufen mit fairer Bewertung, schneller Auszahlung und Abholung in Rhein-Main nach Absprache. Auch Transit, Motorschaden und hohe Laufleistung.',
       canonicalPath: '/ford-verkaufen',
       heroHeadline: 'Ford verkaufen - fair, schnell und transparent',
       heroSubheadline:
@@ -3801,7 +3801,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Auch bei Defekten bleibt ein Verkauf moglich. Wir kaufen Ford Unfallwagen, Ford mit Motorschaden, Getriebeschaden und Fahrzeuge ohne TUV. Gerade fur altere Fahrzeuge oder stark genutzte Arbeitsfahrzeuge ist ein professioneller Direktankauf haufig der pragmatischste Weg.',
         'Ford Diesel- und EcoBoost-Modelle brauchen bei der Bewertung Erfahrung. Nicht jedes Symptom ist ein Kapitalschaden, aber Unsicherheit fuhrt im Privatmarkt oft zu harten Nachverhandlungen. Wir ordnen technische Hinweise fruh ein und schaffen dadurch mehr Preissicherheit.',
         'Fur gewerbliche Kunden ist der Ablauf ebenso wichtig wie der Preis. Deshalb unterstutzen wir auch Firmenwagen, Leasingrucklaufer und Transit-Fahrzeuge mit klaren Anforderungen an Unterlagen, Terminierung und Zahlung. So bleibt der Verkauf planbar und passt in den Betriebsalltag.',
-        'Unser Service ist bundesweit verfugbar, auf Wunsch mit kostenloser Abholung. Damit konnen Sie den Ford Verkauf auch bei engem Zeitplan oder eingeschrankter Mobilitat effizient abschliessen.',
+        'Die Online-Bewertung können Sie von überall in Deutschland nutzen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir Ihren Ford nach Absprache kostenlos ab.',
         'Gerade bei Fahrzeugen, die als Arbeitsmittel genutzt werden, entstehen sonst schnell versteckte Folgekosten: Ausfalltage, Terminverschiebungen und organisatorischer Aufwand im Team. Ein strukturierter Direktankauf kann diese indirekten Kosten deutlich reduzieren und den Wechsel auf ein neues Fahrzeug beschleunigen.',
         'Auch fur privat genutzte Ford gilt: Ein Verkauf ist oft dann am sinnvollsten, wenn das Fahrzeug noch fahrbereit ist, aber bereits eine absehbare Kostenkurve zeigt. Wer diesen Zeitpunkt aktiv steuert, vermeidet Notverkaufssituationen und erzielt haufig die stabilere Preisbasis.',
         'Unser Ziel ist ein Ford Ankauf Deutschland, der praktisch, transparent und wirtschaftlich sinnvoll ist. Sie erhalten klare Daten statt Werbeversprechen und konnen Ihren Ford mit voller Entscheidungssicherheit verkaufen.',
@@ -3813,7 +3813,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Ankauf auch bei Defekten: Ford Unfallwagen, Motorschaden, Getriebeschaden und Fahrzeuge ohne TUV sind moglich.',
         'Erfahrung mit Privat- und Nutzfahrzeugen inklusive Ford Transit und gewerblichen Einsatzprofilen.',
         'Faire Bewertung auch bei hoher Laufleistung und arbeitsbedingt starker Nutzung.',
-        'Bundesweiter Service mit optionaler kostenloser Abholung.',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache.',
         'Sichere Auszahlung und rechtssichere Vertragsdokumentation ohne versteckte Kosten.',
       ],
       processHeading: 'Ford verkaufen in 3 klaren Schritten',
@@ -3828,7 +3828,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Ubergabe und Auszahlung',
-          text: 'Nach Terminabstimmung folgt die dokumentierte Ubergabe. Die Auszahlung erfolgt schnell und nachvollziehbar, auf Wunsch mit Abholung.',
+          text: 'Nach Terminabstimmung folgt die dokumentierte Ubergabe. Die Auszahlung erfolgt schnell und nachvollziehbar, im Rhein-Main-Gebiet nach Absprache auch mit Abholung.',
         },
       ],
       buyTypesHeading: 'Welche Ford wir ankaufen',
@@ -3902,7 +3902,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Transparenter Prozess von der Anfrage bis zur Ubergabe',
         'Keine versteckten Kosten oder nachtraglichen Zusatzgebuhren',
         'Schnelle Auszahlung mit nachvollziehbarem Zahlungsnachweis',
-        'Bundesweiter Service inklusive optionaler Abholung',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache',
         'Faire Bewertung auch bei hoher Laufleistung und Defekten',
         'Erfahrung mit privaten Fahrzeugen und gewerblichen Ford-Nutzprofilen',
       ],
@@ -3950,7 +3950,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Ist Ford Ankauf Deutschland bundesweit verfugbar?',
-          a: 'Ja. Unser Ankauf ist bundesweit verfugbar, in vielen Regionen inklusive kostenloser Abholung.',
+          a: 'Ja. Verkäufer aus ganz Deutschland können ihr Fahrzeug online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir nach Absprache auch ab.',
         },
         {
           q: 'Kaufen Sie auch Ford ohne TUV?',
@@ -4279,7 +4279,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/skoda-verkaufen',
       seoTitle: 'Škoda verkaufen | Skoda Ankauf Deutschland',
       seoDescription:
-        'Škoda/Skoda verkaufen mit fairer Bewertung, schneller Auszahlung und kostenloser Abholung in Deutschland. Auch DSG, Motorschaden und hohe Laufleistung.',
+        'Škoda/Skoda verkaufen mit fairer Bewertung, schneller Auszahlung und Abholung in Rhein-Main nach Absprache. Auch DSG, Motorschaden und hohe Laufleistung.',
       canonicalPath: '/skoda-verkaufen',
       heroHeadline: 'Škoda verkaufen - fair, schnell und einfach',
       heroSubheadline:
@@ -4295,7 +4295,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Auch Fahrzeuge mit Problemen können fair angekauft werden. Das gilt für Skoda Unfallwagen, Motorschaden, DSG- oder Getriebethemen sowie Fahrzeuge ohne TUV. Besonders bei älteren Fahrzeugen mit hoher Laufleistung ist der professionelle Direktankauf oft die pragmatischste Lösung.',
         'Škoda wird im Alltag häufig als Familienauto genutzt. Dadurch spielen Innenraumzustand, Verschleiß durch tägliche Nutzung und Wartungsqualität eine wichtige Rolle in der Preisfindung. Wir berücksichtigen diese Faktoren statt nur schematisch nach Alter und Kilometer zu bewerten.',
         'Bei Modellen mit TSI- oder TDI-Motorisierung ist die technische Einordnung entscheidend. Nicht jede Auffälligkeit ist ein schwerer Defekt, aber fehlende Klarheit führt im Privatmarkt oft zu langen Verhandlungen. Unser Prozess reduziert dieses Risiko mit einer frühzeitigen, nachvollziehbaren Bewertung.',
-        'Unser Service ist bundesweit verfügbar und auf Wunsch mit kostenloser Abholung kombinierbar. Damit können Sie Ihren Skoda Verkauf effizient abschließen, auch wenn Zeit und Mobilität begrenzt sind.',
+        'Die Online-Bewertung können Sie von überall in Deutschland nutzen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir Ihren Skoda nach Absprache kostenlos ab.',
         'Für Firmenwagen und Leasingrückläufer bieten wir ebenfalls klare Abläufe. Unterlagen, Terminierung und Auszahlung werden sauber abgestimmt, damit der Verkauf auch im gewerblichen Umfeld planbar bleibt.',
         'Gerade bei Fahrzeugen mit hoher Familiennutzung oder täglichem Pendelbetrieb lohnt sich ein Blick auf die Gesamtkosten der nächsten Jahre. Wenn mehrere kleinere Themen gleichzeitig absehbar sind, kann ein früh geplanter Verkauf die wirtschaftlich bessere Lösung sein als spätes Reagieren unter Zeitdruck. Wir helfen Ihnen, diesen Zeitpunkt mit klarer Preislogik zu erkennen.',
         'So entsteht ein Verkaufsprozess, der nicht nur schnell ist, sondern auch belastbar planbar bleibt. Sie wissen früh, welche Faktoren Ihren Preis bestimmen und welche Schritte als nächstes zuverlässig folgen.',
@@ -4308,7 +4308,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Ankauf auch bei Problemen: Skoda Unfallwagen, Motorschaden, Getriebeschaden und Fahrzeuge ohne TUV sind möglich.',
         'Faire Preislogik auch bei hoher Laufleistung und familienbedingter Intensivnutzung.',
         'Erfahrung mit VW-Group-Technik für realistische Einordnung statt pauschaler Abwertung.',
-        'Bundesweiter Service mit optionaler kostenloser Abholung.',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache.',
         'Sichere Auszahlung und klare Vertragsabwicklung ohne versteckte Zusatzkosten.',
       ],
       processHeading: 'Škoda verkaufen in 3 klaren Schritten',
@@ -4323,7 +4323,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Ubergabe und Auszahlung',
-          text: 'Nach Terminabstimmung erfolgt die dokumentierte Fahrzeugübergabe. Die Auszahlung wird schnell und nachvollziehbar abgewickelt, auf Wunsch mit Abholung.',
+          text: 'Nach Terminabstimmung erfolgt die dokumentierte Fahrzeugübergabe. Die Auszahlung wird schnell und nachvollziehbar abgewickelt, im Rhein-Main-Gebiet nach Absprache auch mit Abholung.',
         },
       ],
       buyTypesHeading: 'Welche Škoda wir ankaufen',
@@ -4397,7 +4397,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Transparenter Ablauf von der Anfrage bis zur Übergabe',
         'Keine versteckten Kosten oder nachträglichen Zusatzgebühren',
         'Schnelle Auszahlung mit nachvollziehbarem Zahlungsnachweis',
-        'Bundesweiter Service inklusive optionaler Abholung',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache',
         'Faire Bewertung auch bei hoher Laufleistung und Defekten',
         'Verbindliche Kommunikation und klare Terminabstimmung',
       ],
@@ -4449,7 +4449,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Ist Skoda Ankauf Deutschland bundesweit verfügbar?',
-          a: 'Ja. Unser Ankauf ist bundesweit verfügbar, in vielen Regionen inklusive kostenloser Abholung.',
+          a: 'Ja. Verkäufer aus ganz Deutschland können ihr Fahrzeug online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir nach Absprache auch ab.',
         },
         {
           q: 'Fallen versteckte Kosten an?',
@@ -4791,7 +4791,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/mazda-verkaufen',
       seoTitle: 'Mazda verkaufen | Mazda Ankauf in Deutschland',
       seoDescription:
-        'Mazda verkaufen mit fairer Bewertung, schneller Auszahlung und kostenloser Abholung deutschlandweit. Auch Unfallwagen, Motorschaden und ohne TÜV.',
+        'Mazda verkaufen mit fairer Bewertung, schneller Auszahlung und Abholung in Rhein-Main nach Absprache. Auch Unfallwagen, Motorschaden und ohne TÜV.',
       canonicalPath: '/mazda-verkaufen',
       heroHeadline: 'Mazda verkaufen - transparent, fair und sicher',
       heroSubheadline:
@@ -4810,7 +4810,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Auch bei Familienfahrzeugen oder Pendlerautos mit intensiver Nutzung bewerten wir nicht nach Schablone. Innenraumzustand, Wartung und technische Nachweise fließen in die Bewertung ein und verhindern pauschale Abschläge.',
         'Bei SUVs wie CX-3, CX-30 und CX-5 spielt zusätzlich die Marktnachfrage eine wichtige Rolle. Ein realistischer Ankaufpreis entsteht erst aus der Kombination von Zustand, Modellprofil und aktueller Nachfrage.',
         'Wenn Sie Mazda schnell verkaufen möchten, bedeutet das bei uns: kurze Wege, klare Kommunikation und dokumentierte Auszahlung. Sie kennen jeden Schritt im Voraus und behalten die volle Entscheidungshoheit.',
-        'Der Mazda Ankauf Deutschland ist bundesweit verfügbar, auf Wunsch inklusive kostenloser Abholung. Damit funktioniert der Verkauf auch dann effizient, wenn Zeit oder Mobilität begrenzt sind.',
+        'Die Online-Bewertung können Sie von überall in Deutschland nutzen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir Ihren Mazda nach Absprache kostenlos ab.',
         'Viele Verkäufer fragen sich, ob sie vor dem Verkauf noch investieren sollen. Unsere Empfehlung ist eine klare Kosten-Nutzen-Prüfung: Wenn mehrere Verschleißthemen absehbar sind und der Mehrwert einer Reparatur unsicher bleibt, ist ein früher Verkauf oft die stabilere Lösung. So sichern Sie Restwert, vermeiden Folgekosten und behalten Flexibilität für Ihr nächstes Fahrzeug.',
         'So verbinden wir fachliche Bewertung mit einem Ablauf, der für Sie praktisch bleibt: fairer Preis, verlässlicher Termin und ein Abschluss, der ohne versteckte Kosten auskommt.',
       ],
@@ -4821,7 +4821,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Ankauf auch bei Problemen: Unfallwagen, Motorschaden, Getriebeschaden und ohne TÜV.',
         'Faire Preisfindung auch bei hoher Laufleistung und älteren Mazda Modellen.',
         'Technisches Verständnis für Skyactiv-Benziner und typische Mazda Nutzungsmuster.',
-        'Bundesweiter Service mit optionaler kostenloser Abholung.',
+        'Ankauf für Verkäufer aus ganz Deutschland, Abholung im Rhein-Main-Gebiet nach Absprache.',
         'Klare Verträge und nachvollziehbare Auszahlung ohne versteckte Gebühren.',
         'Ruhige, transparente Kommunikation statt Druckverkauf.',
       ],
@@ -4837,7 +4837,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Übergabe und Auszahlung',
-          text: 'Nach Terminabstimmung erfolgt die saubere Übergabe mit Dokumentation. Die Auszahlung wird schnell und verlässlich abgewickelt, auf Wunsch mit Abholung.',
+          text: 'Nach Terminabstimmung erfolgt die saubere Übergabe mit Dokumentation. Die Auszahlung wird schnell und verlässlich abgewickelt, im Rhein-Main-Gebiet nach Absprache auch mit Abholung.',
         },
       ],
       buyTypesHeading: 'Welche Mazda wir ankaufen',
@@ -4910,7 +4910,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       trustPoints: [
         'Transparente Preisfindung ohne versteckte Klauseln',
         'Schnelle Auszahlung mit dokumentiertem Zahlungsnachweis',
-        'Kostenlose Abholung in vielen Regionen Deutschlands',
+        'Kostenlose Abholung im Rhein-Main-Gebiet nach Absprache',
         'Ankauf auch bei älteren, hochgelaufenen oder defekten Mazda',
         'Klare Kommunikation vom Erstkontakt bis zur Übergabe',
         'Keine versteckten Kosten im gesamten Verkaufsprozess',
@@ -4967,7 +4967,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Ist der Mazda Ankauf bundesweit verfügbar?',
-          a: 'Ja. Unser Mazda Ankauf Deutschland ist bundesweit verfügbar, in vielen Regionen inklusive Abholung.',
+          a: 'Ja. Verkäufer aus ganz Deutschland können ihr Fahrzeug online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir nach Absprache auch ab.',
         },
       ],
       internalLinksHeading: 'Weiterführende Seiten',
@@ -5266,7 +5266,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
       slugPath: '/oldtimer-verkaufen',
       seoTitle: 'Oldtimer verkaufen: Ankauf vom Experten',
       seoDescription:
-        'Oldtimer verkaufen mit Expertenbewertung: fairer Preis, sichere Auszahlung, deutschlandweite Abholung. Auch Scheunenfund, Unfall und Motorschaden.',
+        'Oldtimer verkaufen mit Expertenbewertung: fairer Preis, sichere Auszahlung, Abholung in Rhein-Main nach Absprache. Auch Scheunenfund, Unfall und Motorschaden.',
       canonicalPath: '/oldtimer-verkaufen',
       heroHeadline: 'Oldtimer verkaufen mit Respekt für Geschichte und Wert',
       heroSubheadline:
@@ -5285,7 +5285,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Ankauf auch in schwierigen Fällen: Oldtimer mit Motorschaden, Unfallschaden oder Restaurationsstau sind möglich.',
         'Spezialisierung auf Scheunenfunde und Fahrzeuge ohne vollständige Papiere inklusive sauberer Vorprüfung.',
         'Youngtimer verkaufen mit klarer Marktlogik: Auch Fahrzeuge knapp unter 30 Jahren können strukturiert angekauft werden.',
-        'Deutschlandweite Abholung und optionaler Oldtimer Export Ankauf für passende Fahrzeugprofile.',
+        'Abholung im Rhein-Main-Gebiet nach Absprache und optionaler Oldtimer Export Ankauf für passende Fahrzeugprofile.',
       ],
       processHeading: 'Oldtimer verkaufen in 3 klaren Schritten',
       processSteps: [
@@ -5299,7 +5299,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           title: '3. Übergabe, Abholung und sichere Auszahlung',
-          text: 'Nach Angebot und Termin folgt die geordnete Übergabe inklusive Vertragsdokumentation. Auf Wunsch organisieren wir die Abholung deutschlandweit, bei geeigneten Fahrzeugen auch für Exportmärkte.',
+          text: 'Nach Angebot und Termin folgt die geordnete Übergabe inklusive Vertragsdokumentation. Im Rhein-Main-Gebiet organisieren wir die Abholung nach Absprache.',
         },
       ],
       buyTypesHeading: 'Welche Oldtimer und Youngtimer wir ankaufen',
@@ -5355,7 +5355,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           criterion: 'Abwicklungsgeschwindigkeit',
-          us: 'Planbarer Ablauf mit optionaler Abholung',
+          us: 'Planbarer Ablauf, Abholung nach Absprache',
           privateSale: 'Unkalkulierbar, oft mehrere Wochen',
           traditionalDealer: 'Abhängig von interner Bewertung und Einkaufspolitik',
         },
@@ -5365,7 +5365,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         'Nachvollziehbare Bewertungsfaktoren statt intransparenter Lockpreise',
         'Sichere Auszahlung und klare Zahlungsdokumentation',
         'Vertraglich saubere Übergabe mit vollständigem Protokoll',
-        'Deutschlandweite Abholung und professionelle Logistik',
+        'Abholung im Rhein-Main-Gebiet nach Absprache',
         'Erfahrung mit Sammlerfahrzeugen, Projektfahrzeugen und Youngtimern',
       ],
       ctas: [
@@ -5412,7 +5412,7 @@ export const BRAND_SEO_CONTENT: Record<string, BrandSeoContent> = {
         },
         {
           q: 'Bieten Sie Oldtimer Ankauf Deutschlandweit an?',
-          a: 'Ja. Wir organisieren den Ankauf in ganz Deutschland und bieten in vielen Fällen eine Abholung an.',
+          a: 'Ja. Verkäufer aus ganz Deutschland können ihr Fahrzeug online bewerten lassen. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt; im Rhein-Main-Gebiet holen wir nach Absprache auch ab.',
         },
         {
           q: 'Ist auch ein Oldtimer Export Ankauf möglich?',

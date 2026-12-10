@@ -36,7 +36,7 @@ const AutoankaufAschaffenburgPage: React.FC<Props> = ({ onCtaClick }) => {
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-8 max-w-3xl">
             Sie möchten Ihr Auto in Aschaffenburg verkaufen – ohne Stress und mit fairem Preis? Aschaffenburg
             liegt als Tor zu Bayern direkt an der A3 und A45, viele Pendler fahren täglich nach Frankfurt.
-            Wir kaufen Ihr Fahrzeug direkt an: Online bewerten, Termin wählen, Abholung bei Ihnen – Auszahlung
+            Wir kaufen Ihr Fahrzeug direkt an: Online bewerten, Termin wählen, Abgabe am Standort oder Abholung nach Absprache – Auszahlung
             noch am selben Tag. Kostenlose Abmeldung beim Straßenverkehrsamt Aschaffenburg inklusive.
           </p>
 
@@ -47,7 +47,7 @@ const AutoankaufAschaffenburgPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Kostenlose Online-Bewertung in 2 Minuten',
                 'Auszahlung per Banküberweisung am Tag der Übergabe',
-                'Kostenlose Abholung in Aschaffenburg & Landkreis',
+                'Kostenlose Abholung in Aschaffenburg & Landkreis nach Absprache',
                 'Abmeldung beim Straßenverkehrsamt Aschaffenburg (AB) inklusive',
                 'Ankauf aller Marken – auch Pendlerfahrzeuge und ältere Modelle',
                 'Flexible Termine, auch abends und am Wochenende',
@@ -99,7 +99,7 @@ const AutoankaufAschaffenburgPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf in allen Aschaffenburger Stadtteilen & Umland
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-6">
-            Wir holen Ihr Fahrzeug kostenlos bei Ihnen ab – im Stadtgebiet und in der Region:
+            Nach Absprache holen wir Ihr Fahrzeug kostenlos bei Ihnen ab – im Stadtgebiet und in der Region:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
@@ -153,7 +153,7 @@ const AutoankaufAschaffenburgPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin vereinbaren',
-                desc: 'Wir kommen zu Ihnen nach Aschaffenburg oder in den Landkreis. Auch Abend- und Wochenendtermine möglich.',
+                desc: 'Sie bringen Ihr Auto zu einem unserer Standorte, oder wir kommen nach Absprache zu Ihnen nach Aschaffenburg oder in den Landkreis. Auch Abend- und Wochenendtermine möglich.',
               },
               {
                 step: '03',
@@ -254,7 +254,7 @@ const AutoankaufAschaffenburgPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:hidden">
             {[
               { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-              { label: 'Aufwand', ankauf: 'Minimal – wir kommen zu Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+              { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
               { label: 'Sicherheit', ankauf: 'Vertraglich gesichert, sofortige Zahlung', privat: 'Betrugsrisiko, Zahlungsausfall möglich' },
               { label: 'Haftung nach Verkauf', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung möglich' },
               { label: 'Abmeldung', ankauf: 'Wir übernehmen (Straßenverkehrsamt Aschaffenburg)', privat: 'Selbst zuständig' },
@@ -286,7 +286,7 @@ const AutoankaufAschaffenburgPage: React.FC<Props> = ({ onCtaClick }) => {
               <tbody>
                 {[
                   { label: 'Zeit bis zum Verkauf', ankauf: '1–2 Tage', privat: '3–8 Wochen' },
-                  { label: 'Aufwand', ankauf: 'Minimal – Abholung bei Ihnen', privat: 'Inserate, Besichtigungen, Verhandlungen' },
+                  { label: 'Aufwand', ankauf: 'Minimal – Abgabe am Standort oder Abholung nach Absprache', privat: 'Inserate, Besichtigungen, Verhandlungen' },
                   { label: 'Sicherheit', ankauf: 'Vertraglich, sofortige Zahlung', privat: 'Betrugsrisiko möglich' },
                   { label: 'Haftung', ankauf: 'Keine Gewährleistung', privat: 'Mängelhaftung möglich' },
                   { label: 'Abmeldung', ankauf: 'Wir übernehmen (Straßenverkehrsamt Aschaffenburg)', privat: 'Selbst zuständig' },

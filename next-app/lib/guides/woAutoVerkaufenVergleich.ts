@@ -81,7 +81,7 @@ export const woAutoVerkaufenVergleich: GuidePageContent = {
       heading: 'Online-Ankauf: Sofortbewertung statt Inserat',
       paragraphs: [
         'Online-Ankaufportale verbinden die Bequemlichkeit eines Händlers mit einer digitalen Bewertung. Sie geben Ihre Fahrzeugdaten ein, erhalten eine Preiseinschätzung und vereinbaren einen Termin für Prüfung und Übergabe.',
-        'Bei Meinautoverkauf.de dauert die kostenlose Online-Bewertung rund zwei Minuten. Nach der Prüfung unterschreiben Sie den Kaufvertrag, die Auszahlung wird sofort veranlasst und die Abmeldung übernehmen wir. In vielen Regionen holen wir das Fahrzeug kostenlos bei Ihnen ab. Wie das im Detail abläuft, zeigt der Ratgeber zum [Online-Autoankauf in 7 Schritten](/ratgeber/online-autoankauf-ablauf-7-schritte).',
+        'Bei Meinautoverkauf.de dauert die kostenlose Online-Bewertung rund zwei Minuten. Nach der Prüfung unterschreiben Sie den Kaufvertrag, die Auszahlung wird sofort veranlasst und die Abmeldung übernehmen wir. Im Rhein-Main-Gebiet holen wir das Fahrzeug nach Absprache kostenlos bei Ihnen ab. Wie das im Detail abläuft, zeigt der Ratgeber zum [Online-Autoankauf in 7 Schritten](/ratgeber/online-autoankauf-ablauf-7-schritte).',
       ],
     },
     {

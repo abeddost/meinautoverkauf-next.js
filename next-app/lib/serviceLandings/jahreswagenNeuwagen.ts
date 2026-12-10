@@ -54,7 +54,7 @@ export const jahreswagenNeuwagen: ServiceLandingContent = {
       'Kostenlose Online-Bewertung in 2 Minuten',
       'Sofortige Auszahlung nach Vertragsabschluss',
       'Kein Inserat, keine Preisverhandlungen mit Schnäppchenjägern',
-      'Abholung in vielen Regionen und Abmeldung inklusive',
+      'Abholung im Rhein-Main-Gebiet nach Absprache, Abmeldung inklusive',
     ],
     processHeading: 'Neuwagen oder Jahreswagen verkaufen in 3 Schritten',
     processSteps: [

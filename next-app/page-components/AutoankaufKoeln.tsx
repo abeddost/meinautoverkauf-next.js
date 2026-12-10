@@ -39,9 +39,7 @@ const AutoankaufKoelnPage: React.FC<Props> = ({ onCtaClick }) => {
             Autoankauf Köln – <span className="text-brand-orange">sicher verkaufen in der Rheinmetropole</span>
           </h1>
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-8 max-w-3xl">
-            Sie möchten Ihr Auto in Köln verkaufen, ohne Inseratsstress und ohne unklare Verhandlungen? Wir bieten
-            Ihnen einen transparenten Direktankauf mit kostenloser Abholung, rechtssicherem Kaufvertrag und
-            schneller Auszahlung am Übergabetag.
+            Sie möchten Ihr Auto in Köln verkaufen, ohne Inseratsstress und ohne unklare Verhandlungen? Wir bieten Ihnen einen transparenten Direktankauf mit Online-Bewertung, rechtssicherem Kaufvertrag und schneller Auszahlung am Übergabetag. Die Übergabe findet an einem unserer Standorte im Rhein-Main-Gebiet (Bodenheim, Rüsselsheim oder Wiesbaden) statt.
           </p>
 
           <div className="bg-gradient-to-br from-slate-50 to-white border border-slate-100 rounded-3xl p-8 shadow-sm">
@@ -50,8 +48,8 @@ const AutoankaufKoelnPage: React.FC<Props> = ({ onCtaClick }) => {
               {[
                 'Online-Bewertung in ca. 2 Minuten',
                 'Schnelle Auszahlung per Überweisung',
-                'Kostenlose Abholung in allen Kölner Stadtteilen',
-                'Abmeldung bei der Zulassungsstelle Stadt Köln inklusive',
+                'Übergabe an unseren Standorten im Rhein-Main-Gebiet',
+                'Abmeldung Ihres Kölner Kennzeichens inklusive',
                 'Ankauf auch bei Motorschaden, Unfall oder ohne TÜV',
                 'Planbare Termine für Berufstätige und Pendler',
               ].map((point, index) => (
@@ -93,7 +91,7 @@ const AutoankaufKoelnPage: React.FC<Props> = ({ onCtaClick }) => {
 
         <section className="mb-16 max-w-4xl mx-auto">
           <h2 className="text-xl lg:text-2xl font-black text-brand-dark mb-6">
-            Autoankauf in allen Kölner Stadtteilen und im Umland
+            Online-Bewertung für alle Kölner Stadtteile und das Umland
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
@@ -155,7 +153,7 @@ const AutoankaufKoelnPage: React.FC<Props> = ({ onCtaClick }) => {
               {
                 step: '02',
                 title: 'Termin vereinbaren',
-                desc: 'Wir stimmen einen Vor-Ort-Termin in Köln oder im Umland ab.',
+                desc: 'Wir stimmen einen Übergabetermin an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden ab.',
               },
               {
                 step: '03',
@@ -234,31 +232,27 @@ const AutoankaufKoelnPage: React.FC<Props> = ({ onCtaClick }) => {
           <div className="absolute -top-10 -right-10 w-64 h-64 bg-brand-orange/10 rounded-full blur-3xl pointer-events-none"></div>
           <div className="relative z-10">
             <h2 className="text-lg lg:text-xl font-black mb-4">
-              Zulassungsstelle Stadt Köln: Abmeldung ohne zusätzlichen Behördentermin
+              Abmeldung ohne eigenen Termin bei der Zulassungsstelle Stadt Köln
             </h2>
             <p className="text-slate-300 font-medium leading-relaxed mb-4">
-              Für Fahrzeuge mit Kölner Kennzeichen übernehmen wir die Abmeldung bei der zuständigen
-              Zulassungsbehörde der Stadt Köln. Sie erhalten den Nachweis strukturiert und müssen keine eigene
-              Terminlogistik mehr planen.
+              Für Fahrzeuge mit Kölner Kennzeichen übernehmen wir nach der Übergabe die Abmeldung. Eine Außerbetriebsetzung ist bundesweit bei jeder Zulassungsstelle möglich, ein eigener Termin bei der Zulassungsbehörde der Stadt Köln ist dafür nicht nötig. Den Nachweis erhalten Sie von uns.
             </p>
             <p className="text-slate-300 font-medium leading-relaxed">
-              Bei Fahrzeugen aus dem Umland klären wir die jeweilige Zuständigkeit vorab, damit der Ablauf auch
-              über Kreisgrenzen hinweg sauber bleibt.
+              Das gilt genauso für Fahrzeuge aus dem Kölner Umland, unabhängig vom Kennzeichen.
             </p>
           </div>
         </section>
 
         <section className="mb-16 max-w-4xl mx-auto">
           <h2 className="text-xl lg:text-2xl font-black text-brand-dark mb-6">
-            Übergabeszenarien in Köln: so bleibt der Termin realistisch
+            Übergabe planen: von Köln ins Rhein-Main-Gebiet
           </h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">
             In der Praxis entstehen Verzögerungen selten beim Preis, sondern bei Terminlogistik und Unterlagen.
-            Gerade in Köln mit dichtem Verkehr und begrenzten Parkflächen ist ein sauber geplanter Übergabepunkt
-            entscheidend für einen schnellen Abschluss.
+            Einen Standort in Köln haben wir nicht: Die Übergabe erfolgt an unseren Standorten in Bodenheim, Rüsselsheim oder Wiesbaden, von Köln aus rund 180 km entfernt. Umso wichtiger ist es, dass ein einziger Termin genügt.
           </p>
           <p className="text-slate-600 font-medium leading-relaxed mb-5">
-            Bewährt hat sich ein klarer Ablauf: Unterlagen vorab prüfen, Erreichbarkeit des Standorts abstimmen,
+            Bewährt hat sich ein klarer Ablauf: Unterlagen vorab prüfen, Standort und Anfahrt abstimmen,
             Schlüssel und Nachweise vollständig bereitlegen und offene Mängelpunkte bereits vor dem Termin
             transparent benennen. Dadurch sinkt die Wahrscheinlichkeit von Nachverhandlungen deutlich.
           </p>
@@ -267,7 +261,7 @@ const AutoankaufKoelnPage: React.FC<Props> = ({ onCtaClick }) => {
               'Terminfenster außerhalb der Hauptverkehrszeit wählen',
               'Fahrzeugdokumente und Schlüssel am Vortag komplett prüfen',
               'Bekannte Schäden vorab mit kurzen Fotos dokumentieren',
-              'Zahlungs- und Abmeldeablauf vor Ort eindeutig bestätigen',
+              'Zahlungs- und Abmeldeablauf bei der Übergabe eindeutig bestätigen',
             ].map((point) => (
               <li key={point} className="text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-100 rounded-xl px-4 py-3">
                 {point}

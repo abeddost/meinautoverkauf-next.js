@@ -15,7 +15,7 @@ const CONTENT: CityPageContent = {
   advantages: [
     'Kostenlose Online-Bewertung in 2 Minuten',
     'Geld noch am Tag der Übergabe',
-    'Kostenlose Abholung in Groß-Gerau und allen Stadtteilen',
+    'Kostenlose Abholung in Groß-Gerau und allen Stadtteilen nach Absprache',
     'Abmeldung des GG-Kennzeichens inklusive',
     'Filiale im benachbarten Rüsselsheim',
     'Termine auch abends oder am Wochenende',
@@ -30,7 +30,7 @@ const CONTENT: CityPageContent = {
   },
   areaSection: {
     heading: 'Autoankauf in allen Groß-Gerauer Stadtteilen',
-    intro: 'Wir kommen zu Ihnen, in der Kernstadt ebenso wie in den Stadtteilen und Nachbargemeinden:',
+    intro: 'Nach Absprache kommen wir zu Ihnen, in der Kernstadt ebenso wie in den Stadtteilen und Nachbargemeinden:',
     groups: [
       { title: 'Groß-Gerau', items: ['Kernstadt', 'Dornheim', 'Wallerstädten', 'Berkach', 'Auf Esch'] },
       { title: 'Nachbargemeinden', items: ['Büttelborn', 'Nauheim', 'Trebur', 'Riedstadt'] },
@@ -45,7 +45,7 @@ const CONTENT: CityPageContent = {
     },
     {
       title: 'Abholen oder abgeben',
-      text: 'Wir kommen zu Ihnen nach Groß-Gerau, oder Sie bringen das Auto nach Terminbuchung zu unserer Filiale in Rüsselsheim.',
+      text: 'Nach Absprache kommen wir zu Ihnen nach Groß-Gerau, oder Sie bringen das Auto nach Terminbuchung zu unserer Filiale in Rüsselsheim.',
     },
     {
       title: 'Auszahlung',

@@ -35,8 +35,7 @@ const AutoankaufBonnPage: React.FC<Props> = ({ onCtaClick }) => {
           <p className="text-lg text-slate-600 font-medium leading-relaxed mb-5">
             Genau deshalb ist ein transparenter Prozess beim Autoankauf in Bonn entscheidend. Unser Ablauf startet mit
             einer kostenlosen Online-Bewertung und einer nachvollziehbaren Ersteinschätzung. Im Anschluss wählen Sie
-            in Ruhe, ob ein Verkauf für Sie aktuell sinnvoll ist. Bei Interesse koordinieren wir einen festen Termin, prüfen Fahrzeugzustand
-            und Unterlagen strukturiert und schließen den Verkauf rechtssicher ab. Für viele Halter ist diese
+            in Ruhe, ob ein Verkauf für Sie aktuell sinnvoll ist. Bei Interesse vereinbaren wir einen festen Übergabetermin an einem unserer Standorte im Rhein-Main-Gebiet (Bodenheim, Rüsselsheim oder Wiesbaden), prüfen dort Fahrzeugzustand und Unterlagen strukturiert und schließen den Verkauf rechtssicher ab. Für viele Halter ist diese
             Planbarkeit der größte Vorteil, weil sie den Verkauf ohne lange Inseratsphase in den laufenden Alltag
             integrieren können.
           </p>
@@ -91,8 +90,8 @@ const AutoankaufBonnPage: React.FC<Props> = ({ onCtaClick }) => {
               },
               {
                 step: '02',
-                title: 'Termin in Bonn abstimmen',
-                text: 'Wir definieren ein passendes Zeitfenster, prüfen Unterlagen und Fahrzeug transparent und klären Rückfragen direkt.',
+                title: 'Übergabetermin abstimmen',
+                text: 'Wir definieren ein passendes Zeitfenster. Die Übergabe findet an einem unserer Standorte in Bodenheim, Rüsselsheim oder Wiesbaden statt, dort prüfen wir Unterlagen und Fahrzeug transparent und klären Rückfragen direkt.',
               },
               {
                 step: '03',
@@ -149,8 +148,7 @@ const AutoankaufBonnPage: React.FC<Props> = ({ onCtaClick }) => {
           <p className="text-slate-300 font-medium leading-relaxed mb-4">
             Bonn ist durch den UN-Campus, das Regierungsviertel und das dichte Pendlernetz stark geprägt. Rund um Bonn
             Hbf, die Rheinuferachsen und die Zufahrten zu A565 und A555 entstehen je nach Tageszeit deutliche
-            Verkehrsfenster. Deshalb planen wir Termine so, dass sie mit Ihrem Alltag zusammenpassen und zusätzliche
-            Wege möglichst vermeiden.
+            Verkehrsfenster. Wichtig für Ihre Planung: Einen Standort in Bonn haben wir nicht. Die Übergabe erfolgt an unseren Standorten im Rhein-Main-Gebiet, von Bonn aus rund 170 km entfernt. Preisrahmen und Unterlagen klären wir deshalb vorab online und telefonisch, damit ein einziger Termin genügt.
           </p>
           <p className="text-slate-300 font-medium leading-relaxed">
             Diese lokale Dynamik fließt in die Bewertung ein: Fahrzeuge mit regelmäßigem Pendelprofil werden anders
