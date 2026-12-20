@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import AutoVerkaufenWrapper from '@/components/AutoVerkaufenWrapper';
-import RouteHero from '@/components/RouteHero';
+import AutoVerkaufenContent from '@/page-components/AutoVerkaufen';
+import { SellIntro } from '@/components/MarketingIntros';
 
 export const metadata: Metadata = {
   title: {
@@ -15,13 +15,8 @@ export const metadata: Metadata = {
 export default function AutoVerkaufenRoute() {
   return (
     <>
-      <RouteHero
-        headline="Auto verkaufen online – Schnell, fair & sicher"
-        subheadline="Kostenlose Bewertung und stressfreier Verkauf in ganz Deutschland"
-        accent="verkaufen"
-        headlineTag="h2"
-      />
-      <AutoVerkaufenWrapper />
+      <SellIntro />
+      <AutoVerkaufenContent />
     </>
   );
 }

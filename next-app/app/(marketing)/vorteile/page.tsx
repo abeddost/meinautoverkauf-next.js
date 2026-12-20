@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import VorteileWrapper from '@/components/VorteileWrapper';
-import RouteHero from '@/components/RouteHero';
+import VorteilePageContent from '@/page-components/VorteilePage';
+import { BenefitsIntro } from '@/components/MarketingIntros';
 
 export const metadata: Metadata = {
   title: 'Ihre Vorteile – Warum Meinautoverkauf.de?',
@@ -12,13 +12,8 @@ export const metadata: Metadata = {
 export default function VorteileRoute() {
   return (
     <>
-      <RouteHero
-        headline="Ihre Vorteile beim Autoankauf – Transparent & zuverlässig"
-        subheadline="So einfach war Auto verkaufen noch nie"
-        accent="vorteile"
-        headlineTag="h2"
-      />
-      <VorteileWrapper />
+      <BenefitsIntro />
+      <VorteilePageContent />
     </>
   );
 }

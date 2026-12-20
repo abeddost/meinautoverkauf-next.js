@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 
@@ -10,7 +8,6 @@ import { GUIDE_CONTENT_BY_SLUG, getGuideBySlug, getGuidePath } from '@/lib/guide
 
 interface Props {
   slug: string;
-  onCtaClick: () => void;
 }
 
 const CORE_LINK_COPY: Record<'/auto-bewerten' | '/auto-verkaufen', { label: string; hint: string }> = {
@@ -187,7 +184,6 @@ const TOPIC_CONTEXT_MAP: Record<string, { title: string; paragraphs: string[]; b
 
 const RatgeberGuidePage: React.FC<Props> = ({
   slug,
-  onCtaClick,
 }) => {
   const guide = getGuideBySlug(slug);
 
@@ -244,15 +240,10 @@ const RatgeberGuidePage: React.FC<Props> = ({
   return (
     <div className="animate-in fade-in duration-1000">
 
-      <div className="bg-white relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none z-0">
-          <div className="absolute -top-32 -right-24 w-[460px] h-[460px] bg-gradient-to-br from-orange-200/50 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute top-[25%] -left-36 w-[460px] h-[460px] bg-gradient-to-tr from-blue-200/40 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 right-[14%] w-64 h-64 bg-orange-300/20 rounded-full blur-2xl"></div>
-        </div>
-
-        <div className="container mx-auto px-4 py-16 lg:py-24 max-w-5xl relative z-10">
+      <div className="page-content">
+        <div className="astra-wrap max-w-5xl py-10 lg:py-16">
           <div className="max-w-4xl mx-auto mb-14">
+            <Link href="/ratgeber" className="inline-block text-brand-orange-contrast font-semibold mb-6 hover:underline">← Ratgeber</Link>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark mb-6 leading-tight tracking-tight">
               {guide.h1}
             </h1>
@@ -433,12 +424,7 @@ const RatgeberGuidePage: React.FC<Props> = ({
                 <p className="text-slate-300 font-medium mb-7 max-w-2xl mx-auto">
                   Starten Sie mit einer unverbindlichen Bewertung und entscheiden Sie danach in Ruhe über den Verkauf.
                 </p>
-                <button
-                  onClick={onCtaClick}
-                  className="bg-brand-orange text-white px-10 py-4 rounded-2xl font-bold text-base hover:bg-orange-600 transition-all shadow-2xl transform hover:scale-105 duration-200"
-                >
-                  Jetzt Auto bewerten
-                </button>
+                <Link href="/auto-bewerten" className="astra-button">Jetzt Auto bewerten</Link>
               </div>
             </div>
           </div>

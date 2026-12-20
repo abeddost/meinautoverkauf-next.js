@@ -44,7 +44,6 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
   tomorrow.setDate(tomorrow.getDate() + 1);
   const minDate = tomorrow.toISOString().split('T')[0];
 
-  const selectedLocation = dropOffLocations.find((location) => location.id === dropOffLocation) ?? null;
   const isSubmitDisabled = !dropOffLocation || !date || !time || bookingLoading;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -94,17 +93,10 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
         Zurück zur Bewertung
       </button>
 
-      <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-4 sm:p-5 lg:p-6">
-        <div className="mb-4 pb-4 border-b border-slate-100">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-dark text-white text-[11px] font-bold uppercase tracking-wider">
-            Schritt 3 von 3
-          </div>
-          <h2 className="text-lg sm:text-xl font-black text-brand-dark leading-tight mt-3">
-            Wählen Sie Ihren Termin zur Fahrzeugprüfung
-          </h2>
-          <p className="text-slate-600 mt-1.5 text-sm leading-relaxed">
-            Erst Filiale wählen, dann Datum und Uhrzeit festlegen.
-          </p>
+      <div className="funnel-panel">
+        <div className="mb-6">
+          <h1>Termin zur Fahrzeugprüfung</h1>
+          <p className="text-slate-600 mt-3">Wählen Sie den Standort und Ihren Wunschtermin.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
@@ -115,7 +107,7 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
           )}
 
           <fieldset className="space-y-2.5">
-            <legend className="block text-xs sm:text-sm font-bold text-brand-dark uppercase tracking-wider ml-0.5">
+            <legend className="block text-[15px] font-semibold text-brand-dark ml-0.5">
               Filiale auswählen
             </legend>
             <div className="grid grid-cols-1 gap-2">
@@ -136,7 +128,7 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
                       <div className="text-sm sm:text-base font-black text-brand-dark leading-tight">{location.name}</div>
                       <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 leading-relaxed">{location.address}</div>
                     </div>
-                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${dropOffLocation === location.id ? 'border-brand-orange bg-brand-orange text-white' : 'border-slate-300'}`}>
+                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${dropOffLocation === location.id ? 'border-brand-orange bg-brand-orange text-white' : 'border-slate-300 text-transparent'}`}>
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
                       </svg>
@@ -146,39 +138,32 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
               ))}
             </div>
 
-            {selectedLocation && (
-              <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3">
-                <div className="text-[11px] uppercase tracking-wider font-bold text-slate-500 mb-1">Ausgewählte Filiale</div>
-                <div className="text-sm sm:text-base font-bold text-brand-dark">{selectedLocation.name}</div>
-                <div className="text-xs sm:text-sm text-slate-600">{selectedLocation.address}</div>
-              </div>
-            )}
           </fieldset>
 
-          <fieldset className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4">
-            <legend className="px-1 text-xs sm:text-sm font-bold text-brand-dark uppercase tracking-wider">
+          <fieldset className="border-t border-slate-200 pt-4">
+            <legend className="sr-only">
               Termin
             </legend>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-2">
-                <label className="block text-xs sm:text-sm font-bold text-brand-dark uppercase tracking-wider ml-0.5">Wunschdatum</label>
+                <label htmlFor="booking-date" className="block text-[15px] font-semibold">Wunschdatum</label>
                 <input
                   required
-                  type="date"
+                  id="booking-date" type="date"
                   value={date}
                   min={minDate}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/30 transition-all bg-white"
+                  className="astra-field"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs sm:text-sm font-bold text-brand-dark uppercase tracking-wider ml-0.5">Uhrzeit</label>
-                <select
+                <label htmlFor="booking-time" className="block text-[15px] font-semibold">Uhrzeit</label>
+                <select id="booking-time"
                   required
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/30 transition-all appearance-none bg-white"
+                  className="astra-field"
                 >
                   <option value="">Bitte Zeit auswählen</option>
                   {timeSlots.map((slot) => (
@@ -196,11 +181,7 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
             <button
               type="submit"
               disabled={isSubmitDisabled}
-              className={`w-full sm:w-auto px-5 sm:px-7 py-3 rounded-xl font-black text-sm sm:text-base transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40 ${
-                isSubmitDisabled
-                  ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
-                  : 'bg-brand-orange text-white shadow-lg hover:bg-orange-600 active:scale-95'
-              }`}
+              className="astra-button shrink-0"
             >
               {bookingLoading ? 'Wird gebucht…' : 'Termin verbindlich buchen'}
             </button>

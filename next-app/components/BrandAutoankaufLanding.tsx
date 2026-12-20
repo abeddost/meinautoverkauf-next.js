@@ -29,13 +29,7 @@ export default function BrandAutoankaufLanding({ brandSlug, content }: Props) {
   const { displayName, landing } = brand;
 
   return (
-    <div className="bg-white relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute -top-28 -right-24 w-[480px] h-[480px] bg-gradient-to-br from-orange-200/60 to-transparent rounded-full blur-3xl" />
-        <div className="absolute top-[22%] -left-32 w-[460px] h-[460px] bg-gradient-to-tr from-blue-200/50 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-[12%] right-[10%] w-72 h-72 bg-orange-300/25 rounded-full blur-2xl" />
-      </div>
-
+    <div className="page-content">
       <div className="container mx-auto px-4 py-16 lg:py-24 max-w-6xl relative z-10">
         <section className="max-w-5xl mx-auto mb-14">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark mb-6 leading-tight tracking-tight">

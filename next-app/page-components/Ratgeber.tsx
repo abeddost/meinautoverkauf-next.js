@@ -1,15 +1,8 @@
-'use client';
-
-
 import React from 'react';
 import Link from 'next/link';
 import FAQSection from '@/components/FAQSection';
 import { RATGEBER_FAQS } from '@/lib/faqContent';
 import { GUIDE_CONTENT, getGuidePath } from '@/lib/guideContent';
-
-interface Props {
-  onCtaClick: () => void;
-}
 
 const TOC_LINKS = [
   { href: '#werterhalt', label: 'Werterhalt und Pflege' },
@@ -19,32 +12,10 @@ const TOC_LINKS = [
   { href: '#abmeldung-ummeldung', label: 'Abmeldung und Ummeldung' },
 ];
 
-const RatgeberPage: React.FC<Props> = ({ onCtaClick }) => {
+const RatgeberPage: React.FC = () => {
   return (
-    <div className="bg-white relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute -top-32 -right-28 w-[520px] h-[520px] bg-gradient-to-br from-orange-200/60 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute top-[18%] -left-40 w-[520px] h-[520px] bg-gradient-to-tr from-blue-200/60 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute bottom-[12%] right-[12%] w-80 h-80 bg-orange-300/40 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-24 left-[10%] w-24 h-24 bg-blue-200/50 rounded-full blur-xl"></div>
-        <div className="absolute top-32 right-[18%] w-72 h-72 border-4 border-orange-200/40 rounded-full"></div>
-        <div className="absolute top-[55%] left-[6%] w-40 h-40 border-2 border-blue-200/40 rounded-full"></div>
-        <div className="absolute top-24 left-20 w-4 h-4 bg-orange-300 rounded-full"></div>
-        <div className="absolute top-[40%] right-[32%] w-3 h-3 bg-blue-200 rounded-full"></div>
-        <div className="absolute bottom-16 right-16 w-5 h-5 bg-orange-200 rounded-full"></div>
-      </div>
-      <div className="container mx-auto px-4 py-16 lg:py-24 max-w-5xl relative z-10">
-        {/* Hero Section */}
-        <div className="max-w-4xl mx-auto mb-16">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark mb-8 leading-tight tracking-tight">
-            Ratgeber: Verkauf Gebrauchtwagen – Alles was Sie wissen müssen
-        </h1>
-        
-          <p className="text-lg text-slate-600 leading-relaxed mb-6 font-medium">
-            In diesem Ratgeber erhalten Sie die wichtigsten Tipps für den <strong>Verkauf Gebrauchtwagen</strong>: von Werterhalt und Unterlagen bis zu rechtlichen Pflichten bei <strong>motorschaden auto verkaufen</strong> oder <strong>defektes auto verkaufen</strong>.
-          </p>
-        </div>
-
+    <div className="page-content">
+      <div className="astra-wrap py-12 max-w-5xl">
         <section className="max-w-4xl mx-auto mb-12 rounded-3xl border border-slate-200 bg-white/90 p-6 sm:p-8">
           <h2 className="text-lg md:text-xl font-black text-brand-dark mb-4">Kurzfassung in 5 Punkten</h2>
           <ul className="list-disc pl-5 space-y-2 text-slate-700 font-medium">
@@ -100,33 +71,26 @@ const RatgeberPage: React.FC<Props> = ({ onCtaClick }) => {
               title: "Werterhalt durch richtige Pflege",
               content: "Regelmäßige Wartung, professionelle Lackpflege und der konsequente Verzicht auf Rauchen im Auto sind entscheidend für einen hohen Wiederverkaufswert. Ein gepflegtes Fahrzeug erzielt bis zu 20% höhere Preise.",
               tag: "Wartung",
-              icon: "🔧"
             },
             {
               title: "Rechtssicherer Verkauf",
               content: "Ein wasserdichter Kaufvertrag schützt Sie vor späteren Haftungsansprüchen. Erfahren Sie, welche Klauseln unverzichtbar sind und wie Sie sich beim Verkauf Gebrauchtwagen optimal absichern.",
               tag: "Recht",
-              icon: "⚖️"
             },
             {
               title: "Defekte Fahrzeuge verkaufen",
               content: "Auch ein motorschaden auto verkaufen oder defektes auto verkaufen ist möglich und oft lukrativer als gedacht. Der Restwert durch Ersatzteile, Export oder Recycling kann erheblich sein.",
               tag: "Motorschaden",
-              icon: "🔩"
             },
             {
               title: "TÜV & Hauptuntersuchung",
               content: "Ein frischer TÜV wirkt wie ein Qualitätssiegel und kann den Verkaufspreis um 5-10% steigern. Wir klären auf, wann sich die HU vor dem Verkauf lohnt und wann nicht.",
               tag: "Service",
-              icon: "✓"
             }
           ].map((item, i) => (
-            <div key={i} className="bg-gradient-to-br from-slate-50 to-white rounded-[2.5rem] p-10 border-2 border-slate-100 hover:border-brand-orange/30 hover:shadow-xl transition-all group">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl">{item.icon}</span>
-                <span className="text-[10px] font-black text-brand-orange uppercase tracking-widest bg-orange-50 px-3 py-1 rounded-full">{item.tag}</span>
-              </div>
-              <h3 className="text-lg md:text-xl font-black text-brand-dark mb-4 group-hover:text-brand-orange transition-colors">{item.title}</h3>
+            <div key={i} className="border-t border-slate-200 pt-6">
+              <span className="text-sm font-semibold text-brand-orange-contrast">{item.tag}</span>
+              <h3 className="text-xl font-semibold tracking-tight mt-2 mb-4">{item.title}</h3>
               <p className="text-slate-600 font-medium leading-relaxed">{item.content}</p>
             </div>
           ))}
@@ -367,12 +331,9 @@ const RatgeberPage: React.FC<Props> = ({ onCtaClick }) => {
               <p className="text-slate-300 mb-12 max-w-2xl mx-auto font-semibold text-lg">
                 Nutzen Sie unser Wissen für Ihren Verkaufserfolg. Ob perfekter Zustand oder <strong>motorschaden auto verkaufen</strong> – wir machen Ihnen ein faires Angebot.
               </p>
-          <button 
-            onClick={onCtaClick}
-                className="bg-brand-orange text-white px-12 py-5 rounded-2xl font-bold text-base lg:text-lg hover:bg-orange-600 transition-all shadow-2xl transform hover:scale-105 duration-200"
-          >
+          <Link href="/auto-bewerten" className="astra-button">
                 Jetzt kostenlos Auto bewerten
-          </button>
+          </Link>
         </div>
           </div>
 

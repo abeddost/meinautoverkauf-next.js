@@ -13,8 +13,8 @@ export default function AutoBewertenRoute() {
   return (
     <>
       <RouteHero
-        headline="Auto bewerten online – Kostenlos & präzise Wertermittlung"
-        subheadline="In 2 Minuten den realistischen Marktwert Ihres Fahrzeugs erhalten"
+        headline="Was ist Ihr Auto wert?"
+        subheadline="Ihre kostenlose Preisspanne in fünf Schritten."
         accent="bewerten"
         headlineTag="h2"
       />

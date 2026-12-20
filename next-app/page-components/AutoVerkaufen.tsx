@@ -1,73 +1,12 @@
-'use client';
-
-
 import React from 'react';
 import Link from 'next/link';
 import FAQSection from '@/components/FAQSection';
 import { AUTO_VERKAUFEN_FAQS } from '@/lib/faqContent';
 
-interface Props {
-  onCtaClick: () => void;
-}
-
-const AutoVerkaufenPage: React.FC<Props> = ({ onCtaClick }) => {
+const AutoVerkaufenPage: React.FC = () => {
   return (
-    <div className="bg-white relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute -top-36 -right-28 w-[560px] h-[560px] bg-gradient-to-br from-orange-200/60 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute top-[22%] -left-44 w-[560px] h-[560px] bg-gradient-to-tr from-blue-200/60 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute bottom-[12%] right-[12%] w-80 h-80 bg-orange-300/40 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-24 left-[10%] w-24 h-24 bg-blue-200/50 rounded-full blur-xl"></div>
-        <div className="absolute top-32 right-[18%] w-72 h-72 border-4 border-orange-200/40 rounded-full"></div>
-        <div className="absolute top-[52%] left-[6%] w-40 h-40 border-2 border-blue-200/40 rounded-full"></div>
-        <div className="absolute top-24 left-20 w-4 h-4 bg-orange-300 rounded-full"></div>
-        <div className="absolute top-[38%] right-[32%] w-3 h-3 bg-blue-200 rounded-full"></div>
-        <div className="absolute bottom-16 right-16 w-5 h-5 bg-orange-200 rounded-full"></div>
-      </div>
-      <div className="container mx-auto px-4 py-16 lg:py-24 max-w-6xl relative z-10">
-        {/* Hero Section with Background Image */}
-        <section className="relative mb-16 max-w-5xl mx-auto">
-          <div className="absolute inset-0 flex items-center justify-end pr-2 sm:pr-6 lg:pr-10 pointer-events-none">
-            <img
-              src="/elements/auto-schnell-verkaufen.webp"
-              alt=""
-              width={520}
-              height={347}
-              className="w-full max-w-[520px] opacity-[0.24]"
-              loading="lazy"
-              decoding="async"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-          </div>
-          <div className="relative z-10 text-left">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark mb-6 leading-tight tracking-tight text-center lg:text-left">
-              Auto verkaufen online – Schnell, transparent und zum fairen Preis
-            </h1>
-            <p className="text-lg text-slate-600 leading-relaxed mb-6 font-medium">
-              Sie möchten Ihr <strong>Auto verkaufen</strong> und suchen nach einer stressfreien Lösung? Wir kaufen dein Auto – egal ob <strong>Gebrauchtwagen verkaufen in Deutschland</strong>, <strong>Auto mit Motorschaden verkaufen</strong> oder <strong>defektes Auto verkaufen</strong>. Bei Meinautoverkauf.de können Sie Ihr Auto <strong>sicher online verkaufen</strong> und von einem innovativen Service profitieren, der den gesamten Verkaufsprozess vereinfacht.
-            </p>
-            <p className="text-base text-slate-600 leading-relaxed mb-6 font-medium">
-              Ob Sie Ihr <strong>Auto schnell verkaufen</strong> möchten, ein <strong>Auto für Export verkaufen</strong> wollen oder einen marktgerechten Preis anstreben – wir bieten Ihnen eine faire <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">KI-gestützte Bewertung</Link> und einen reibungslosen Ablauf.
-            </p>
-            <div className="flex flex-wrap gap-3 mt-8 justify-start">
-              <div className="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full">
-                <span className="text-green-600 font-black text-xl">✓</span>
-                <span className="text-sm font-bold text-slate-700">Kostenlose Bewertung</span>
-              </div>
-              <div className="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full">
-                <span className="text-green-600 font-black text-xl">✓</span>
-                <span className="text-sm font-bold text-slate-700">Sofortige Auszahlung</span>
-              </div>
-              <div className="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full">
-                <span className="text-green-600 font-black text-xl">✓</span>
-                <span className="text-sm font-bold text-slate-700">Keine Haftung</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
+    <div className="page-content">
+      <div className="astra-wrap py-12 max-w-5xl">
         {/* Main Content */}
         <div id="auto-verkaufen-content" className="max-w-4xl mx-auto">
           <p className="text-lg text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-brand-orange pl-6">
@@ -113,17 +52,6 @@ const AutoVerkaufenPage: React.FC<Props> = ({ onCtaClick }) => {
 
             {/* Document Checklist with Visual Element */}
             <div className="relative bg-gradient-to-br from-slate-50 to-white p-8 lg:p-12 rounded-[2.5rem] border border-slate-100 my-12">
-              {/* Decorative element */}
-              <img 
-                src="/elements/car-details.webp" 
-                alt="" 
-                width={176}
-                height={176}
-                className="absolute top-4 right-4 w-28 h-28 sm:w-32 sm:h-32 lg:w-44 lg:h-44 opacity-[0.12] pointer-events-none"
-                loading="lazy"
-                decoding="async"
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
-              />
               <h3 className="text-lg md:text-xl font-black text-brand-dark mb-6">Wichtige Dokumente zum Auto verkaufen</h3>
               <p className="font-medium text-slate-600 mb-6">
                 Bevor Sie Ihr <strong>Auto verkaufen</strong>, sollten Sie diese Unterlagen bereithalten. Eine vollständige Dokumentation erleichtert den Verkauf und erhöht das Vertrauen potenzieller Käufer:
@@ -275,12 +203,9 @@ const AutoVerkaufenPage: React.FC<Props> = ({ onCtaClick }) => {
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-3">
-              <button
-                onClick={onCtaClick}
-                className="w-full lg:w-auto bg-brand-dark text-white px-8 py-4 rounded-2xl font-bold text-base hover:bg-slate-800 transition-all shadow-xl hover:shadow-2xl hover:scale-[1.02] transform duration-200"
-              >
+              <Link href="/auto-bewerten" className="astra-button">
                 Jetzt kostenlos Auto bewerten & verkaufen
-              </button>
+              </Link>
               <div className="flex flex-wrap gap-2 text-xs text-slate-600">
                 <span className="bg-orange-100 px-3 py-1 rounded-full">2 Minuten</span>
                 <span className="bg-orange-100 px-3 py-1 rounded-full">Sofort-Ergebnis</span>

@@ -12,36 +12,8 @@ interface Props {
 
 const AutoBewertenPage: React.FC<Props> = ({ onCtaClick }) => {
   return (
-    <div className="bg-white relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute -top-32 -right-24 w-[520px] h-[520px] bg-gradient-to-br from-orange-200/60 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute top-[18%] -left-40 w-[520px] h-[520px] bg-gradient-to-tr from-blue-200/60 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute bottom-[10%] right-[12%] w-72 h-72 bg-orange-300/40 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-24 left-[12%] w-24 h-24 bg-blue-200/50 rounded-full blur-xl"></div>
-        <div className="absolute top-32 right-[20%] w-64 h-64 border-4 border-orange-200/40 rounded-full"></div>
-        <div className="absolute top-[55%] left-[8%] w-40 h-40 border-2 border-blue-200/40 rounded-full"></div>
-        <div className="absolute top-24 left-24 w-4 h-4 bg-orange-300 rounded-full"></div>
-        <div className="absolute top-[40%] right-[35%] w-3 h-3 bg-blue-200 rounded-full"></div>
-        <div className="absolute bottom-16 right-16 w-5 h-5 bg-orange-200 rounded-full"></div>
-      </div>
-      <div className="relative container mx-auto px-4 py-16 lg:py-24 max-w-4xl z-10">
-        <div className="absolute inset-0 pointer-events-none z-0">
-          <div className="absolute -top-20 -right-10 w-64 h-64 bg-brand-orange/50 rounded-full blur-3xl"></div>
-          <div className="absolute top-40 -left-16 w-72 h-72 bg-blue-500/50 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 right-8 w-56 h-56 bg-slate-200/70 rounded-full blur-3xl"></div>
-          <img
-            src="/elements/auto-wert-ermitteln.webp"
-            alt=""
-            width={256}
-            height={256}
-            className="absolute top-6 right-0 w-40 h-40 sm:w-48 sm:h-48 lg:w-64 lg:h-64 opacity-[0.12]"
-            loading="lazy"
-            decoding="async"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-          />
-        </div>
+    <div className="page-content">
+      <div className="astra-wrap py-14 max-w-4xl">
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark mb-8 leading-tight tracking-tight">
             Auto bewerten: Was ist mein Auto wert?
@@ -52,18 +24,6 @@ const AutoBewertenPage: React.FC<Props> = ({ onCtaClick }) => {
           </p>
 
           <section id="auto-bewerten-content" className="prose max-w-none text-slate-700 space-y-8 relative">
-          <img
-            src="/elements/auto-bewerten.webp"
-            alt=""
-            width={240}
-            height={240}
-            className="absolute -top-8 right-6 w-36 h-36 sm:w-44 sm:h-44 lg:w-60 lg:h-60 opacity-[0.12] pointer-events-none"
-            loading="lazy"
-            decoding="async"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-          />
           <h2 className="text-xl lg:text-2xl font-black text-brand-dark mt-12 mb-6">Auto bewerten lassen – warum ist das so wichtig?</h2>
           <p className="font-medium leading-relaxed">
             Bevor Sie Ihr <Link href="/auto-verkaufen" className="text-brand-orange-contrast font-bold hover:underline">Auto verkaufen</Link>, sollten Sie den aktuellen Marktwert kennen. Ein zu hoher Preis schreckt Käufer ab, ein zu niedriger Preis kostet Sie bares Geld. Wenn Sie Ihr <strong>Auto bewerten</strong> lassen möchten, stehen Ihnen verschiedene Wege offen – von klassischen Gutachtern bis hin zu modernen Online-Tools. Bei Meinautoverkauf.de kombinieren wir jahrelange Expertise mit künstlicher Intelligenz, um Ihnen eine verlässliche Einschätzung zu liefern.
@@ -264,18 +224,6 @@ const AutoBewertenPage: React.FC<Props> = ({ onCtaClick }) => {
         </section>
 
         <section className="mt-16 bg-gradient-to-br from-slate-50 to-white rounded-3xl p-10 border border-slate-100 relative overflow-hidden">
-          <img
-            src="/elements/auto-wert-ermitteln.webp"
-            alt=""
-            width={256}
-            height={256}
-            className="absolute -bottom-6 -right-6 w-40 h-40 sm:w-48 sm:h-48 lg:w-64 lg:h-64 opacity-[0.08] pointer-events-none"
-            loading="lazy"
-            decoding="async"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-          />
           <h2 className="text-xl lg:text-2xl font-black text-brand-dark mb-6 text-center">Fazit: Auto wert ermitteln leicht gemacht</h2>
           <p className="text-slate-700 font-medium leading-relaxed mb-4">
             Die Frage "<strong>Was ist mein Auto wert?</strong>" oder "<strong>Wie viel ist mein Auto wert?</strong>" lässt sich heute dank moderner Technologie schnell und präzise beantworten. Mit unserem kostenlosen KI-gestützten Bewertungstool erhalten Sie in wenigen Minuten eine transparente, faire Einschätzung – ganz ohne Verpflichtungen.

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import Header from '@/components/Header';
 import { useRouter } from 'next/navigation';
 import ValuationResults from '@/components/ValuationResults';
 import { CarDetails, ValuationResult } from '@/types';
@@ -126,7 +126,7 @@ const ValuationResultPage: React.FC = () => {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-[#f7f5f0] flex items-center justify-center">
         <div className="w-8 h-8 rounded-full border-4 border-brand-orange border-t-transparent animate-spin" />
       </div>
     );
@@ -139,32 +139,8 @@ const ValuationResultPage: React.FC = () => {
   const effectiveEstimationId = estimationId;
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Logo area: matches homepage Header */}
-      <header className="hidden sm:block flex-shrink-0 border-b border-slate-200 bg-white shadow-sm">
-        <div className="container mx-auto px-4 h-16 lg:h-20 flex items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-2 hover:opacity-90 transition-opacity focus:outline-none"
-            aria-label="Meinautoverkauf Startseite"
-          >
-            <img
-              src="/logo.webp"
-              srcSet="/logo-295.webp 295w, /logo.webp 700w"
-              sizes="(max-width: 1023px) 220px, 295px"
-              alt="MeinAutoVerkauf.de"
-              className="h-20 lg:h-24 w-auto"
-              width={1260}
-              height={410}
-              loading="eager"
-              decoding="async"
-              onError={(e) => { e.currentTarget.style.display = 'none'; }}
-            />
-            <span className="sr-only">Zur Startseite</span>
-          </Link>
-        </div>
-      </header>
-
+    <div className="astra funnel min-h-screen text-brand-dark flex flex-col">
+      <Header />
       <main className="flex-grow py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           {submitError && (

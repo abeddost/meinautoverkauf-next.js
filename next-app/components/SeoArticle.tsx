@@ -60,7 +60,7 @@ const Paragraphs = ({ items, keyPrefix }: { items: string[]; keyPrefix: string }
 
 export default function SeoArticle({ content }: { content: SeoArticleContent }) {
   return (
-    <div className="bg-white relative overflow-hidden">
+    <div className="page-content">
       <div className="container mx-auto px-4 py-16 lg:py-24 max-w-5xl">
         <article className="max-w-4xl mx-auto">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark mb-6 leading-tight tracking-tight">

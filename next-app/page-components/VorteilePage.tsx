@@ -1,109 +1,17 @@
-'use client';
-
-
 import React from 'react';
 import Link from 'next/link';
 import FAQSection from '@/components/FAQSection';
 import { VORTEILE_FAQS } from '@/lib/faqContent';
 
-interface Props {
-  onCtaClick: () => void;
-}
-
-const VorteilePage: React.FC<Props> = ({ onCtaClick }) => {
+const VorteilePage: React.FC = () => {
   return (
-    <div className="bg-white relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute -top-32 -right-24 w-[520px] h-[520px] bg-gradient-to-br from-orange-200/60 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute top-[20%] -left-40 w-[520px] h-[520px] bg-gradient-to-tr from-blue-200/60 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute bottom-[10%] right-[10%] w-80 h-80 bg-orange-300/40 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-24 left-[12%] w-24 h-24 bg-blue-200/50 rounded-full blur-xl"></div>
-        <div className="absolute top-28 right-[18%] w-72 h-72 border-4 border-orange-200/40 rounded-full"></div>
-        <div className="absolute top-[55%] left-[6%] w-40 h-40 border-2 border-blue-200/40 rounded-full"></div>
-        <div className="absolute top-24 left-20 w-4 h-4 bg-orange-300 rounded-full"></div>
-        <div className="absolute top-[42%] right-[32%] w-3 h-3 bg-blue-200 rounded-full"></div>
-        <div className="absolute bottom-16 right-16 w-5 h-5 bg-orange-200 rounded-full"></div>
-      </div>
-      <div className="container mx-auto px-4 py-16 lg:py-24 max-w-6xl relative z-10">
-        {/* Hero Section */}
-        <div className="text-center mb-16 max-w-4xl mx-auto">
-          <span className="text-brand-orange font-black uppercase tracking-[0.3em] text-sm mb-4 block">Ihre Vorteile</span>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark leading-tight tracking-tight mb-6">
-            Autoankauf mit Meinautoverkauf.de – <br className="hidden lg:block"/> Ihre Vorteile auf einen Blick
-          </h1>
-          <p className="text-lg text-slate-600 font-medium leading-relaxed">
-            Wenn Sie sich fragen "Wir kaufen dein Auto – was macht den Unterschied?", finden Sie hier alle Gründe, warum tausende Kunden sich für unseren <strong>Autoankauf</strong>-Service entscheiden. Schnell, sicher und zum fairen Preis – <strong>Gebrauchtwagen verkaufen</strong> war noch nie so einfach.
-          </p>
-        </div>
-
-        {/* Main Benefits Grid */}
-        <div id="vorteile-content" className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20 scale-[0.85] origin-top">
-          {/* Security & Trust */}
-          <div className="p-10 bg-brand-dark bg-gradient-to-br from-brand-dark to-slate-800 text-white rounded-[3rem] shadow-2xl relative overflow-hidden group border border-slate-800/40">
-            <div className="relative z-10">
-              <h2 className="text-xl font-black mb-6 text-brand-orange">Sicherheit & Vertrauen – Auto verkaufen ohne Risiko</h2>
-              <p className="text-slate-100 font-semibold leading-relaxed mb-6">
-                Beim <strong>Autoankauf</strong> mit Meinautoverkauf.de verkaufen Sie Ihr Fahrzeug mit maximaler Sicherheit. Kein Verkauf an dubiose Händler, keine versteckten Klauseln – nur ein rechtssicherer Vertrag nach deutschem Recht. <strong>Auto verkaufen ohne Risiko</strong> bedeutet bei uns:
-              </p>
-              <ul className="mt-8 space-y-4 text-slate-100">
-                <li className="flex items-start gap-3 text-sm font-bold"><span className="text-brand-orange text-lg flex-shrink-0">✓</span> <span>Ausschluss jeglicher Sachmängelhaftung – Sie verkaufen "wie gesehen"</span></li>
-                <li className="flex items-start gap-3 text-sm font-bold"><span className="text-brand-orange text-lg flex-shrink-0">✓</span> <span>Offizielle Abmeldung bei der Zulassungsstelle inklusive</span></li>
-                <li className="flex items-start gap-3 text-sm font-bold"><span className="text-brand-orange text-lg flex-shrink-0">✓</span> <span>Geprüfte Vertragsvorlagen – rechtlich wasserdicht</span></li>
-                <li className="flex items-start gap-3 text-sm font-bold"><span className="text-brand-orange text-lg flex-shrink-0">✓</span> <span>Keine späteren Reklamationen oder Haftungsansprüche</span></li>
-                <li className="flex items-start gap-3 text-sm font-bold"><span className="text-brand-orange text-lg flex-shrink-0">✓</span> <span>Sichere Banküberweisung – keine unsicheren Zahlungsmethoden</span></li>
-              </ul>
-            </div>
-            <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
-            <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-brand-orange/5 rounded-full"></div>
-          </div>
-
-          {/* Speed */}
-          <div className="p-10 bg-gradient-to-br from-slate-50 to-white border-2 border-slate-100 rounded-[3rem] group relative overflow-hidden">
-            <h2 className="text-xl font-black mb-6 text-brand-dark">Geschwindigkeit – Auto verkaufen schnell</h2>
-            <p className="text-slate-700 font-semibold leading-relaxed mb-6">
-              Zeit ist Geld. Während ein Privatverkauf durchschnittlich 4-6 Wochen dauert, können Sie bei uns Ihr <strong>Auto verkaufen schnell</strong> – oft noch am selben Tag. <strong>Auto verkaufen sofort Geld</strong> erhalten:
-            </p>
-            <ul className="space-y-3 mb-8">
-              <li className="flex items-start gap-3 text-sm font-bold text-slate-700"><span className="text-brand-orange text-lg flex-shrink-0">⚡</span> <span>Bewertung in 2 Minuten online</span></li>
-              <li className="flex items-start gap-3 text-sm font-bold text-slate-700"><span className="text-brand-orange text-lg flex-shrink-0">⚡</span> <span>Termin innerhalb von 24-48 Stunden möglich</span></li>
-              <li className="flex items-start gap-3 text-sm font-bold text-slate-700"><span className="text-brand-orange text-lg flex-shrink-0">⚡</span> <span>Fahrzeugprüfung dauert nur 45-60 Minuten</span></li>
-              <li className="flex items-start gap-3 text-sm font-bold text-slate-700"><span className="text-brand-orange text-lg flex-shrink-0">⚡</span> <span>Auszahlung am Tag der Übergabe</span></li>
-            </ul>
-            <div className="mt-6 flex items-end gap-8 justify-center scale-[0.95]">
-              <div className="flex flex-col items-center">
-                <div className="relative w-24 h-64 rounded-t-3xl bg-gradient-to-t from-slate-200 to-slate-50 ring-1 ring-slate-200 shadow-sm bar-rise">
-                  <span className="absolute top-3 left-1/2 -translate-x-1/2 text-xs font-black text-slate-500">LANGSAM</span>
-                </div>
-                <span className="text-xs font-black text-slate-600 uppercase mt-2">Privat</span>
-                <span className="text-xs text-slate-600 font-bold">4–6 Wochen</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="relative w-24 h-24 rounded-t-3xl bg-gradient-to-t from-brand-orange to-brand-orange/85 ring-1 ring-orange-300/70 shadow-lg bar-rise bar-delay-200">
-                  <span className="absolute top-2 left-1/2 -translate-x-1/2 text-[12px] font-black text-slate-500">
-                    SCHNELL
-                  </span>
-                </div>
-                <span className="text-xs font-black text-brand-orange uppercase mt-2">BEI UNS</span>
-                <span className="text-xs text-brand-orange font-bold">24–48h</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <style>{`
-          @keyframes barRise {
-            0% { transform: scaleY(0.05); opacity: 0; }
-            100% { transform: scaleY(1); opacity: 1; }
-          }
-          .bar-rise {
-            transform-origin: bottom;
-            will-change: transform, opacity;
-            animation: barRise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-          }
-          .bar-delay-200 {
-            animation-delay: 200ms;
-          }
-        `}</style>
+    <div className="page-content">
+      <div className="astra-wrap py-12 max-w-5xl">
+        <section id="vorteile-content" className="max-w-4xl mx-auto">
+          <h2 className="text-3xl tracking-tight font-semibold">Was passiert beim Termin?</h2>
+          <p className="mt-4 font-medium text-slate-700">Planen Sie für die Fahrzeugprüfung etwa 45 bis 60 Minuten ein. Wir sehen uns den Zustand und die Unterlagen gemeinsam mit Ihnen an. Dann erhalten Sie ein konkretes Angebot.</p>
+          <p className="mt-4 font-medium text-slate-700">Wenn Sie verkaufen möchten, bereiten wir den Kaufvertrag vor. Sie erhalten eine Kopie für Ihre Unterlagen und wir kümmern uns um die Abmeldung.</p>
+        </section>
 
         {/* Main Content */}
         <div className="max-w-4xl mx-auto">
@@ -185,7 +93,7 @@ const VorteilePage: React.FC<Props> = ({ onCtaClick }) => {
           {/* Key Benefits Grid */}
           <div className="mt-20 mb-20">
             <h2 className="text-xl lg:text-2xl font-black text-brand-dark text-center mb-12">Alle Vorteile auf einen Blick</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="divide-y divide-slate-200 border-y border-slate-200">
               {[
                 { 
                   num: "01",
@@ -233,10 +141,9 @@ const VorteilePage: React.FC<Props> = ({ onCtaClick }) => {
                   desc: "Wir kaufen Fahrzeuge in jedem Zustand – auch mit Motorschaden oder Unfallschaden." 
                 }
               ].map((benefit, i) => (
-                <div key={i} className="text-center p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-brand-orange/30 hover:shadow-lg transition-all duration-200">
-                  <div className="text-brand-orange text-4xl mb-4 font-black">#{benefit.num}</div>
-                  <h3 className="font-black text-brand-dark mb-3 text-base uppercase tracking-tight">{benefit.title}</h3>
-                  <p className="text-sm text-slate-600 font-medium leading-relaxed">{benefit.desc}</p>
+                <div key={i} className="py-5 grid sm:grid-cols-3 gap-2 sm:gap-6">
+                  <h3 className="font-semibold text-brand-dark text-lg">{benefit.title}</h3>
+                  <p className="text-slate-600 sm:col-span-2">{benefit.desc}</p>
                 </div>
               ))}
             </div>
@@ -251,12 +158,9 @@ const VorteilePage: React.FC<Props> = ({ onCtaClick }) => {
               <p className="text-slate-100 mb-12 max-w-2xl mx-auto font-semibold text-lg">
                 Viele Kunden nutzen unseren Service, um ihren <strong>Gebrauchtwagen zu verkaufen</strong>. Starten Sie jetzt Ihre kostenlose Bewertung – unverbindlich und in nur 2 Minuten.
               </p>
-              <button 
-                onClick={onCtaClick}
-                className="bg-brand-orange text-white px-12 py-5 rounded-2xl font-bold text-base lg:text-lg hover:bg-orange-600 transition-all shadow-2xl transform hover:scale-105 duration-200"
-              >
+              <Link href="/auto-bewerten" className="astra-button">
                 Jetzt kostenlos Auto bewerten
-              </button>
+              </Link>
             </div>
           </div>
         </div>

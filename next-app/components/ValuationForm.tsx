@@ -1,6 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import React, { useState, useEffect, useRef, useLayoutEffect, useCallback } from 'react';
+import { Arrow } from './Arrow';
+import VehiclePicker, { BrandMark, QuickBrands, CarProfile } from './VehiclePicker';
 import { CarDetails, ValuationResult } from '@/types';
 import { getCarValuation, getValuationErrorMessage } from '@/geminiService';
 import { setPendingPhotoPromise } from '@/lib/pendingPhotoUpload';
@@ -12,6 +15,8 @@ const OTHER_BRAND = '__other_brand__';
 const OTHER_MODEL = '__other_model__';
 
 interface ValuationFormProps {
+  active: boolean;
+  setActive: (active: boolean) => void;
   onValuationComplete: (details: CarDetails, result: ValuationResult) => void;
   /** If provided, form will navigate to analyzing page with formData instead of calling API inline. */
   onValuationSubmit?: (formData: CarDetails) => void;
@@ -37,7 +42,12 @@ const loadValuationOptions = async (): Promise<ValuationOptionsData> => {
   return valuationOptionsPromise;
 };
 
-const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onValuationSubmit }) => {
+const ValuationForm: React.FC<ValuationFormProps> = ({
+  active,
+  setActive,
+  onValuationComplete,
+  onValuationSubmit,
+}) => {
   const [loading, setLoading] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState('Berechnung läuft …');
   const [currentPage, setCurrentPage] = useState<FormPage>(1);
@@ -62,26 +72,38 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
     postalCode: '',
     color: '',
     knownDamages: '',
-    images: []
+    images: [],
   });
-  const [uploadedImages, setUploadedImages] = useState<string[]>([]);
+  const [picker, setPicker] = useState<'brand' | 'body' | null>(null);
+  const [optionError, setOptionError] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const wasActive = useRef(false);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!active && !wasActive.current) return;
+    wasActive.current = active;
+    const target = panel.current;
+    if (!target) return;
+    target.querySelector('h2')?.focus({ preventScroll: true });
+    const bounds = target.getBoundingClientRect();
+    if (bounds.top < 88 || bounds.bottom > window.innerHeight || !active) {
+      const hero = target.closest('.courtyard');
+      const fits = hero && hero.clientHeight + 88 <= window.innerHeight;
+      (active && !fits ? target : hero)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [active, currentPage]);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [photoPreviewUrls, setPhotoPreviewUrls] = useState<string[]>([]);
-  const [fileError, setFileError] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [touchedFields, setTouchedFields] = useState<Record<string, boolean>>({});
   const [dirtyFields, setDirtyFields] = useState<Record<string, boolean>>({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [contactValidationEnabled, setContactValidationEnabled] = useState(false);
-  const [activeTooltip, setActiveTooltip] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState('');
   const [optionsData, setOptionsData] = useState<ValuationOptionsData | null>(null);
   const [optionsLoading, setOptionsLoading] = useState(false);
   const [brandIsOther, setBrandIsOther] = useState(false);
   const [modelIsOther, setModelIsOther] = useState(false);
-  const brandTypeaheadRef = useRef('');
-  const brandTypeaheadTimeRef = useRef(0);
-  const brandTypeaheadTimerRef = useRef<number | null>(null);
   const submitInFlightRef = useRef(false);
   const journeyRequestIdRef = useRef<string | null>(null);
 
@@ -119,6 +141,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
   const ensureOptionsLoaded = useCallback(async (): Promise<ValuationOptionsData> => {
     if (optionsData) return optionsData;
     setOptionsLoading(true);
+    setOptionError(false);
     try {
       const loaded = await loadValuationOptions();
       setOptionsData(loaded);
@@ -130,7 +153,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
 
   const handleOptionsIntent = useCallback(() => {
     if (optionsData || optionsLoading) return;
-    void ensureOptionsLoaded();
+    void ensureOptionsLoaded().catch(() => setOptionError(true));
   }, [ensureOptionsLoaded, optionsData, optionsLoading]);
 
   // Object URLs for photo preview thumbnails (revoke on cleanup)
@@ -146,7 +169,6 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
     }
     setSubmitAttempted(false);
     setContactValidationEnabled(false);
-    setActiveTooltip(null);
     setTouchedFields((prev) => {
       const next = { ...prev };
       CONTACT_FIELDS.forEach((field) => {
@@ -184,18 +206,21 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
     const w = window as Window & {
       requestIdleCallback?: (
         callback: (deadline: { didTimeout: boolean; timeRemaining: () => number }) => void,
-        options?: { timeout: number }
+        options?: { timeout: number },
       ) => number;
       cancelIdleCallback?: (id: number) => void;
     };
 
     if (typeof w.requestIdleCallback === 'function') {
-      idleId = w.requestIdleCallback(() => {
-        void ensureOptionsLoaded();
-      }, { timeout: 1500 });
+      idleId = w.requestIdleCallback(
+        () => {
+          void ensureOptionsLoaded().catch(() => setOptionError(true));
+        },
+        { timeout: 1500 },
+      );
     } else {
       timeoutId = window.setTimeout(() => {
-        void ensureOptionsLoaded();
+        void ensureOptionsLoaded().catch(() => setOptionError(true));
       }, 600);
     }
 
@@ -209,8 +234,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
     };
   }, [ensureOptionsLoaded, optionsData]);
 
-  const isContactField = (field: string): field is ContactField =>
-    CONTACT_FIELDS.includes(field as ContactField);
+  const isContactField = (field: string): field is ContactField => CONTACT_FIELDS.includes(field as ContactField);
 
   const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => {
     const { name } = e.target;
@@ -218,24 +242,16 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
     const fromSelect = e.target.tagName === 'SELECT';
     let switchedToOther = false;
 
-    if (fromSelect && name === 'brand') {
-      // "Andere Marke" switches brand and model to free text; a listed brand switches both back.
-      switchedToOther = value === OTHER_BRAND;
-      setBrandIsOther(switchedToOther);
-      setModelIsOther(switchedToOther);
-    } else if (fromSelect && name === 'model') {
+    if (fromSelect && name === 'model') {
       switchedToOther = value === OTHER_MODEL;
       setModelIsOther(switchedToOther);
     }
     if (switchedToOther) value = '';
 
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
-      // A new brand invalidates the model; a new model invalidates the variant. Typing into the
-      // free-text brand field keeps the typed model, since both are entered by hand.
-      ...(name === 'brand' && fromSelect ? { model: '', variant: '' } : {}),
-      ...(name === 'model' && fromSelect ? { variant: '' } : {})
+      ...(name === 'model' && fromSelect ? { variant: '' } : {}),
     }));
 
     if (switchedToOther) {
@@ -243,7 +259,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
       setFieldError(name, '');
       return;
     }
-    setDirtyFields(prev => ({ ...prev, [name]: true }));
+    setDirtyFields((prev) => ({ ...prev, [name]: true }));
     const shouldValidateLive = submitAttempted || touchedFields[name] || dirtyFields[name];
     if (shouldValidateLive || fieldErrors[name]) {
       setFieldError(name, validateField(name, value));
@@ -251,14 +267,12 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
   };
 
   const isFieldValid = (field: string, value?: string) => {
-    const fieldValue = value ?? ((formData as any)[field] as string | undefined) ?? '';
+    const fieldValue = value ?? String(formData[field as keyof CarDetails] ?? '');
     switch (field) {
       case 'postalCode':
         return !!fieldValue && fieldValue.length === 5;
       case 'condition':
         return !!fieldValue;
-      case 'images':
-        return !fileError;
       case 'brand':
       case 'model':
         // These can be typed by hand ("Andere Marke" / "Anderes Modell"), so ignore whitespace.
@@ -324,7 +338,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
   };
 
   const setFieldError = (field: string, message: string) => {
-    setFieldErrors(prev => {
+    setFieldErrors((prev) => {
       const next = { ...prev };
       if (message) {
         next[field] = message;
@@ -333,67 +347,35 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
       }
       return next;
     });
-    if (!message && activeTooltip === field) {
-      setActiveTooltip(null);
-    }
   };
 
   const handleBlur = (field: string) => {
-    setTouchedFields(prev => ({ ...prev, [field]: true }));
-    setDirtyFields(prev => ({ ...prev, [field]: true }));
+    setTouchedFields((prev) => ({ ...prev, [field]: true }));
+    setDirtyFields((prev) => ({ ...prev, [field]: true }));
     if (isContactField(field)) {
       setContactValidationEnabled(true);
     }
     setFieldError(field, validateField(field));
   };
 
-  const resetBrandTypeahead = () => {
-    brandTypeaheadRef.current = '';
-    brandTypeaheadTimeRef.current = 0;
-    if (brandTypeaheadTimerRef.current) {
-      window.clearTimeout(brandTypeaheadTimerRef.current);
-      brandTypeaheadTimerRef.current = null;
+  const selectBrand = (brand: string) => {
+    handleOptionsIntent();
+    if (brand !== formData.brand || brandIsOther) {
+      const other = brand === OTHER_BRAND;
+      setBrandIsOther(other);
+      setModelIsOther(other);
+      setFormData((prev) => ({ ...prev, brand: other ? '' : brand, model: '', variant: '' }));
+      setFieldError('brand', '');
+      setFieldError('model', '');
     }
+    setPicker(null);
+    setActive(true);
   };
 
-  const handleBrandKeyDown = (e: React.KeyboardEvent<HTMLSelectElement>) => {
-    if (!optionsData) {
-      handleOptionsIntent();
-      return;
-    }
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const { key } = e;
-    if (key.length !== 1) return;
-    if (!/[a-z0-9]/i.test(key)) return;
-
-    const now = Date.now();
-    const isSequential = now - brandTypeaheadTimeRef.current < 650;
-    const nextQuery = `${isSequential ? brandTypeaheadRef.current : ''}${key}`.toLowerCase();
-    brandTypeaheadRef.current = nextQuery;
-    brandTypeaheadTimeRef.current = now;
-
-    if (brandTypeaheadTimerRef.current) {
-      window.clearTimeout(brandTypeaheadTimerRef.current);
-    }
-    brandTypeaheadTimerRef.current = window.setTimeout(() => {
-      brandTypeaheadRef.current = '';
-    }, 700);
-
-    const match = optionsData.sortedBrands.find((brand) => brand.toLowerCase().startsWith(nextQuery));
-    if (match) {
-      e.preventDefault();
-      setBrandIsOther(false);
-      setModelIsOther(false);
-      setFormData(prev => ({
-        ...prev,
-        brand: match,
-        model: '',
-        variant: ''
-      }));
-      if (fieldErrors.brand) {
-        setFieldError('brand', '');
-      }
-    }
+  const updatePhotos = (files: File[], error = '') => {
+    setSelectedFiles(files);
+    setFormData((prev) => ({ ...prev, images: files.map((file) => file.name) }));
+    setFieldError('images', error);
   };
 
   const requiredByPage: Record<number, string[]> = {
@@ -404,6 +386,15 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
     5: [...CONTACT_FIELDS],
   };
 
+  const focusFirstError = (errors: Record<string, string>) => {
+    const first = Object.keys(errors)[0];
+    if (!first) return false;
+    const id = first === 'brand' && brandIsOther ? 'brand-custom' : first;
+    // The fields are already mounted. Deferring focus can interrupt the next edit.
+    document.getElementById('form-' + id)?.focus();
+    return true;
+  };
+
   const nextPage = () => {
     const required = requiredByPage[currentPage] ?? [];
     const movingToPage5 = currentPage === 4;
@@ -411,10 +402,8 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
     if (movingToPage5) {
       setContactValidationEnabled(false);
     }
-    if (movingToPage5) {
-      setActiveTooltip(null);
-    }
-    setTouchedFields(prev => {
+
+    setTouchedFields((prev) => {
       const next = { ...prev };
       required.forEach((field) => {
         next[field] = true;
@@ -426,7 +415,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
       }
       return next;
     });
-    setDirtyFields(prev => {
+    setDirtyFields((prev) => {
       const next = { ...prev };
       if (movingToPage5) {
         CONTACT_FIELDS.forEach((field) => {
@@ -440,7 +429,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
       const message = validateField(field);
       if (message) errors[field] = message;
     });
-    setFieldErrors(prev => {
+    setFieldErrors((prev) => {
       const next = { ...prev };
       required.forEach((field) => {
         if (errors[field]) {
@@ -456,20 +445,16 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
       }
       return next;
     });
-    if (Object.keys(errors).length > 0) {
-      return;
-    }
+    if (focusFirstError(errors)) return;
     setSubmitError('');
-    setActiveTooltip(null);
-    setCurrentPage(prev => (prev < 5 ? (prev + 1) as FormPage : prev));
+    setCurrentPage((prev) => (prev < 5 ? ((prev + 1) as FormPage) : prev));
   };
 
   const prevPage = () => {
-    setActiveTooltip(null);
     setSubmitError('');
     setSubmitAttempted(false);
     setContactValidationEnabled(false);
-    setCurrentPage(prev => (prev > 1 ? (prev - 1) as FormPage : prev));
+    setCurrentPage((prev) => (prev > 1 ? ((prev - 1) as FormPage) : prev));
   };
 
   const submitFinalStep = async () => {
@@ -479,7 +464,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
     const required = [...requiredByPage[5], 'postalCode'];
     setSubmitAttempted(true);
     setContactValidationEnabled(true);
-    setTouchedFields(prev => {
+    setTouchedFields((prev) => {
       const next = { ...prev };
       required.forEach((field) => {
         next[field] = true;
@@ -491,7 +476,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
       const message = validateField(field);
       if (message) errors[field] = message;
     });
-    setFieldErrors(prev => {
+    setFieldErrors((prev) => {
       const next = { ...prev };
       required.forEach((field) => {
         if (errors[field]) {
@@ -502,9 +487,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
       });
       return next;
     });
-    if (Object.keys(errors).length > 0) {
-      return;
-    }
+    if (focusFirstError(errors)) return;
 
     if (submitInFlightRef.current) return;
     submitInFlightRef.current = true;
@@ -515,7 +498,9 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
         const uuid = createSafeId();
         const bucket = 'car-photos';
         const filesSnapshot = [...selectedFiles];
-        const uploadPromise: Promise<{ storagePath: string; originalFilename?: string; contentType?: string; sizeBytes?: number }[]> = (async () => {
+        const uploadPromise: Promise<
+          { storagePath: string; originalFilename?: string; contentType?: string; sizeBytes?: number }[]
+        > = (async () => {
           const [{ supabase }, { optimizeImageFile }] = await Promise.all([
             import('@/lib/supabase'),
             import('@/lib/imageOptimization'),
@@ -523,14 +508,24 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
           const optimizedFiles = await Promise.all(filesSnapshot.map((f) => optimizeImageFile(f)));
           const results = await Promise.all(
             optimizedFiles.map((optimized, i) => {
-              const safeName = `${Date.now()}_${i}_${filesSnapshot[i].name.replace(/[^a-zA-Z0-9.-]/g, '_')}`.slice(0, 120);
+              const safeName = `${Date.now()}_${i}_${filesSnapshot[i].name.replace(/[^a-zA-Z0-9.-]/g, '_')}`.slice(
+                0,
+                120,
+              );
               const storagePath = `pending/${uuid}/${safeName}`;
-              return supabase.storage.from(bucket).upload(storagePath, optimized, { contentType: optimized.type, upsert: false })
+              return supabase.storage
+                .from(bucket)
+                .upload(storagePath, optimized, { contentType: optimized.type, upsert: false })
                 .then(({ error: uploadError }) => {
                   if (uploadError) throw new Error(`Upload fehlgeschlagen: ${uploadError.message}`);
-                  return { storagePath, originalFilename: filesSnapshot[i].name, contentType: optimized.type, sizeBytes: optimized.size };
+                  return {
+                    storagePath,
+                    originalFilename: filesSnapshot[i].name,
+                    contentType: optimized.type,
+                    sizeBytes: optimized.size,
+                  };
                 });
-            })
+            }),
           );
           return results;
         })().catch((err) => {
@@ -540,10 +535,13 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
         setPendingPhotoPromise(uploadPromise);
       }
       try {
+        setLoadingMessage('Bewertung wird gestartet …');
+        setLoading(true);
         onValuationSubmit(formData);
-      } catch (error) {
+      } catch {
         submitInFlightRef.current = false;
-        throw error;
+        setLoading(false);
+        setSubmitError('Die Bewertung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.');
       }
       return;
     }
@@ -570,35 +568,29 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
 
   if (loading) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 lg:p-12 min-h-[280px] flex flex-col items-center justify-center text-center">
-        <div className="w-12 h-12 border-4 border-slate-200 border-t-brand-orange rounded-full animate-spin mb-4" aria-hidden="true" />
+      <div
+        className="valuation-card min-h-[280px] flex flex-col items-center justify-center text-center"
+        role="status"
+      >
+        <div
+          className="w-12 h-12 border-4 border-slate-200 border-t-brand-orange rounded-full animate-spin mb-4"
+          aria-hidden="true"
+        />
         <p className="text-slate-600 font-medium">{loadingMessage}</p>
       </div>
     );
   }
 
-  const StepLabel = ({ label, required, optional, htmlFor }: { label: string; required?: boolean; optional?: boolean; htmlFor?: string }) => (
-    <label htmlFor={htmlFor} className="text-xs lg:text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1 lg:mb-1.5 block ml-1">
-      {label}
-      {required && <span className="text-brand-orange ml-1 align-middle">*</span>}
-      {optional && <span className="ml-2 text-xs lg:text-[11px] font-semibold text-slate-500 normal-case tracking-normal">(optional)</span>}
-    </label>
-  );
-
-  const formElementsBase = '/form-elements';
   const steps = [
-    { label: 'Fahrzeugwahl', iconSrc: `${formElementsBase}/fahrzeug.webp` },
-    { label: 'Technik', iconSrc: `${formElementsBase}/technik.webp` },
-    { label: 'Zustand', iconSrc: `${formElementsBase}/zustand.webp` },
-    { label: 'Details', iconSrc: `${formElementsBase}/details.webp` },
-    { label: 'Kontakt', iconSrc: `${formElementsBase}/details.webp` }
+    { label: 'Ihr Fahrzeug', icon: '/form-elements/fahrzeug.webp' },
+    { label: 'Technische Daten', icon: '/form-elements/technik.webp' },
+    { label: 'Zustand', icon: '/form-elements/zustand.webp' },
+    { label: 'Fahrzeugdetails', icon: '/form-elements/details.webp' },
+    { label: 'Ihre Kontaktdaten', icon: '/elements/car-valuation.webp' },
   ];
-
-  const baseFieldClass = "w-full bg-white/90 border border-slate-200/80 rounded-xl px-3.5 py-2.5 lg:py-3 font-semibold text-[#004d7c] outline-none focus:border-brand-orange focus:ring-2 focus:ring-orange-200/70 focus:bg-white transition-all shadow-[0_6px_16px_-12px_rgba(15,23,42,0.35)] text-[15px] lg:text-sm placeholder:text-slate-400 placeholder:font-normal placeholder:text-[13px] disabled:opacity-50 disabled:cursor-not-allowed";
-  const selectClass = `${baseFieldClass} appearance-none cursor-pointer`;
-  const inputClass = `${baseFieldClass} cursor-text`;
-  const fileInputClass = "w-full bg-white/80 border border-slate-200/80 rounded-xl px-4 py-2.5 lg:py-3 text-[#004d7c] outline-none focus:border-brand-orange focus:ring-2 focus:ring-orange-200/70 transition-all text-[15px] lg:text-base placeholder:text-slate-400 placeholder:font-normal placeholder:text-[13px] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gradient-to-r file:from-[#ffb347] file:to-[#ff7a1a] file:text-white hover:file:brightness-105";
-  const invalidFieldClass = "ring-1 ring-amber-300/60";
+  const step = steps[currentPage - 1];
+  const selectClass = 'astra-field dropdown';
+  const inputClass = 'astra-field';
   const shouldShowError = (field: string) => {
     const base = Boolean(fieldErrors[field] && (submitAttempted || touchedFields[field]));
     if (!base) return false;
@@ -606,93 +598,22 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
     return contactValidationEnabled;
   };
 
-  const renderErrorIcon = (field: string, message: string, positionClass = "right-3 top-1/2 -translate-y-1/2 mt-1") => {
-    if (!shouldShowError(field)) return null;
-    const errorMessage = fieldErrors[field] || message;
-    const tooltipId = `err-${field}`;
-    const isOpen = activeTooltip === field;
-    return (
-      <span className={`absolute ${positionClass} z-20`}>
-        <button
-          type="button"
-          aria-label={errorMessage}
-          aria-describedby={isOpen ? tooltipId : undefined}
-          onMouseEnter={() => setActiveTooltip(field)}
-          onMouseLeave={() => setActiveTooltip(null)}
-          onFocus={() => setActiveTooltip(field)}
-          onBlur={() => setActiveTooltip(null)}
-          onClick={() => setActiveTooltip(isOpen ? null : field)}
-          className="h-12 w-12 rounded-full text-red-500 flex items-center justify-center bg-white/80 shadow-sm"
-        >
-          <svg className="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 3l9.5 16.5a1 1 0 0 1-.86 1.5H3.36a1 1 0 0 1-.86-1.5L12 3z"
-              fill="currentColor"
-            />
-            <path d="M11 9h2v6h-2z" fill="#fff" />
-            <path d="M11 17h2v2h-2z" fill="#fff" />
-          </svg>
-        </button>
-        {isOpen && (
-          <div
-            id={tooltipId}
-            role="tooltip"
-            className="absolute right-0 mt-2 w-max max-w-[220px] rounded-xl bg-slate-900 text-white text-xs px-3 py-2 shadow-lg"
-          >
-            {errorMessage}
-          </div>
-        )}
-      </span>
+  const renderError = (field: string) =>
+    shouldShowError(field) && (
+      <p id={`err-${field}`} role="alert" className="field-error">
+        {fieldErrors[field]}
+      </p>
     );
-  };
-
-  const renderSubmitErrorIcon = () => {
-    if (!submitError) return null;
-    const tooltipId = 'err-submit';
-    const isOpen = activeTooltip === 'submit';
-    return (
-      <span className="relative">
-        <button
-          type="button"
-          aria-label={submitError}
-          aria-describedby={isOpen ? tooltipId : undefined}
-          onMouseEnter={() => setActiveTooltip('submit')}
-          onMouseLeave={() => setActiveTooltip(null)}
-          onFocus={() => setActiveTooltip('submit')}
-          onBlur={() => setActiveTooltip(null)}
-          onClick={() => setActiveTooltip(isOpen ? null : 'submit')}
-          className="h-12 w-12 rounded-full text-red-500 flex items-center justify-center bg-white/80 shadow-sm"
-        >
-          <svg className="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 3l9.5 16.5a1 1 0 0 1-.86 1.5H3.36a1 1 0 0 1-.86-1.5L12 3z"
-              fill="currentColor"
-            />
-            <path d="M11 9h2v6h-2z" fill="#fff" />
-            <path d="M11 17h2v2h-2z" fill="#fff" />
-          </svg>
-        </button>
-        {isOpen && (
-          <div
-            id={tooltipId}
-            role="tooltip"
-            className="absolute right-0 mt-2 w-max max-w-[240px] rounded-xl bg-slate-900 text-white text-xs px-3 py-2 shadow-lg"
-          >
-            {submitError}
-          </div>
-        )}
-      </span>
-    );
-  };
 
   const optionsReady = optionsData !== null;
   const sortedBrands = optionsData?.sortedBrands ?? [];
-  const availableModels = formData.brand ? optionsData?.brandData[formData.brand] ?? [] : [];
-  const variantSuggestions = formData.brand && formData.model
-    ? optionsData?.variantSuggestions[formData.brand]?.[formData.model] ?? []
-    : [];
+  const availableModels = formData.brand && !brandIsOther ? (optionsData?.brandData[formData.brand] ?? []) : [];
+  const variantSuggestions =
+    !modelIsOther && formData.brand && formData.model
+      ? (optionsData?.variantSuggestions[formData.brand]?.[formData.model] ?? [])
+      : [];
   const trimFieldOnBlur = (field: 'brand' | 'model' | 'variant') => {
-    setFormData(prev => ({ ...prev, [field]: prev[field].trim() }));
+    setFormData((prev) => ({ ...prev, [field]: prev[field].trim() }));
   };
   const years = optionsData?.years ?? [];
   const powerRanges = optionsData?.powerRanges ?? [];
@@ -702,487 +623,536 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
   const fuels = optionsData?.fuels ?? [];
   const conditions = optionsData?.conditions ?? [];
 
-  return (
-    <div className="relative bg-white rounded-[1.5rem] lg:rounded-[2rem] shadow-[0_30px_60px_-20px_rgba(15,23,42,0.45)] overflow-hidden text-brand-dark flex flex-col w-full border border-white/60">
-      <div className="absolute inset-0 bg-gradient-to-br from-white/70 via-white/40 to-orange-50/50 pointer-events-none"></div>
-      <div className="relative z-10 flex flex-col h-full">
-        {/* Form Header - Step indicator */}
-        <div className="px-4 py-4 lg:px-6 lg:py-5 border-b border-slate-100 bg-gradient-to-b from-slate-50/80 to-white/60">
-          <div className="flex flex-col gap-4 w-full">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-slate-600">
-                Schritt <span className="text-brand-orange">{currentPage}</span> von 5
-              </span>
-              <span className="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full">
-                {steps[currentPage - 1].label}
-              </span>
-            </div>
-            {/* Progress bar */}
-            <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#ffb347] to-[#ff7a1a] transition-all duration-500 ease-out"
-                style={{ width: `${(currentPage / 5) * 100}%` }}
-              />
-            </div>
-            {/* Step circles with labels */}
-            <div className="grid grid-cols-5 gap-2 lg:gap-3">
-              {steps.map((step, index) => {
-                const stepNumber = index + 1;
-                const isCompleted = currentPage > stepNumber;
-                const isCurrent = currentPage === stepNumber;
-                return (
-                  <div key={step.label} className="flex flex-col items-center gap-1.5">
-                    <div
-                      className={`
-                        w-10 h-10 lg:w-11 lg:h-11 rounded-full flex items-center justify-center overflow-hidden
-                        transition-all duration-300 ease-out
-                        ${isCurrent
-                          ? 'bg-white shadow-lg shadow-orange-200/60 ring-2 ring-[#ff7a1a] scale-105'
-                          : isCompleted
-                            ? 'bg-emerald-500'
-                            : 'bg-slate-100'
-                        }
-                      `}
-                    >
-                      {isCompleted ? (
-                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-                        </svg>
-                      ) : (
-                        <img
-                          src={step.iconSrc}
-                          alt={step.label}
-                          width={32}
-                          height={32}
-                          className={`w-full h-full object-contain ${isCurrent ? '' : 'opacity-80 saturate-75'}`}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      )}
-                    </div>
-                    <span className={`text-xs lg:text-[11px] font-semibold text-center leading-tight max-w-[72px] sm:max-w-[80px] ${isCurrent ? 'text-slate-800' : isCompleted ? 'text-emerald-600' : 'text-slate-500'}`}>
-                      {step.label}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+  const modal = picker && (
+    <VehiclePicker
+      mode={picker}
+      options={picker === 'brand' ? sortedBrands : bodyTypes}
+      value={picker === 'brand' ? formData.brand : formData.bodyType}
+      otherBrand={OTHER_BRAND}
+      dismiss={() => setPicker(null)}
+      pick={(value) => {
+        if (picker === 'brand') selectBrand(value);
+        else {
+          setFormData((prev) => ({ ...prev, bodyType: value }));
+          setFieldError('bodyType', '');
+          setPicker(null);
+        }
+      }}
+    />
+  );
 
-        <form onSubmit={handleSubmit} noValidate className="p-5 lg:p-7 space-y-5 lg:space-y-6 flex-grow flex flex-col justify-between">
-        <div className="space-y-4 lg:space-y-5">
-          {currentPage === 1 && (
-            <div className="grid grid-cols-1 gap-3 lg:gap-4 animate-in fade-in slide-in-from-right-2 duration-300">
-              <div className="relative">
-                <StepLabel label="Automarke" required htmlFor="form-brand" />
-                <select
-                  id="form-brand"
-                  name="brand"
-                  value={brandIsOther ? OTHER_BRAND : formData.brand}
-                  onChange={handleSelectChange}
-                  onBlur={() => {
-                    handleBlur('brand');
-                    resetBrandTypeahead();
-                  }}
-                  onFocus={() => {
-                    resetBrandTypeahead();
-                    handleOptionsIntent();
-                  }}
-                  onClick={() => {
-                    resetBrandTypeahead();
-                    handleOptionsIntent();
-                  }}
-                  onTouchStart={handleOptionsIntent}
-                  onKeyDown={handleBrandKeyDown}
-                  required
-                  aria-busy={!optionsReady}
-                  className={`${selectClass} ${!brandIsOther && shouldShowError('brand') ? `${invalidFieldClass} pr-14` : ''}`}
-                >
-                  <option value="">{optionsReady ? 'Bitte wählen…' : 'Optionen werden geladen…'}</option>
-                  {sortedBrands.map((b) => <option key={b} value={b}>{b}</option>)}
-                  {optionsReady && <option value={OTHER_BRAND}>Andere Marke</option>}
-                </select>
-                {!brandIsOther && renderErrorIcon('brand', 'Bitte Marke wählen.')}
-              </div>
-              {brandIsOther && (
+  return (
+    <div
+      id="bewerten"
+      ref={panel}
+      className={active ? 'valuation-card' : 'brand-card'}
+      onPointerEnter={handleOptionsIntent}
+      onFocus={handleOptionsIntent}
+    >
+      {modal}
+      {optionError && (
+        <p role="alert" className="field-error">
+          Optionen konnten nicht geladen werden.{' '}
+          <button type="button" className="underline" onClick={handleOptionsIntent}>
+            Erneut versuchen
+          </button>
+        </p>
+      )}
+      {!active ? (
+        <>
+          <h2 tabIndex={-1}>Marke auswählen</h2>
+          <QuickBrands pick={selectBrand} />
+          <button
+            type="button"
+            className="astra-button"
+            aria-haspopup="dialog"
+            onClick={() => {
+              handleOptionsIntent();
+              setPicker('brand');
+            }}
+          >
+            Alle Marken <Arrow />
+          </button>
+        </>
+      ) : (
+        <>
+          <div className="step-nav">
+            <button type="button" onClick={() => (currentPage === 1 ? setActive(false) : prevPage())}>
+              <Arrow /> Zurück
+            </button>
+            <span>
+              Schritt {currentPage} von {steps.length}
+            </span>
+          </div>
+          <div className="step-track" aria-hidden="true">
+            {steps.map(({ label }, i) => (
+              <span key={label} data-filled={i < currentPage} />
+            ))}
+          </div>
+          <div className="step-title">
+            <h2 tabIndex={-1} aria-live="polite">
+              {step.label}
+            </h2>
+            <Image unoptimized key={step.icon} src={step.icon} alt="" width="68" height="68" />
+          </div>
+          <form onSubmit={handleSubmit} noValidate>
+            {currentPage === 1 && (
+              <div className="valuation-fields" key={currentPage}>
                 <div className="relative">
-                  <StepLabel label="Marke eingeben" required htmlFor="form-brand-custom" />
-                  <input
-                    id="form-brand-custom"
-                    name="brand"
-                    type="text"
-                    value={formData.brand}
-                    onChange={handleSelectChange}
-                    onBlur={() => {
-                      trimFieldOnBlur('brand');
-                      handleBlur('brand');
-                    }}
-                    maxLength={40}
-                    autoComplete="off"
-                    autoFocus
-                    required
-                    placeholder="z. B. Trabant, NSU, Borgward"
-                    className={`${inputClass} ${shouldShowError('brand') ? `${invalidFieldClass} pr-14` : ''}`}
-                  />
-                  {renderErrorIcon('brand', 'Bitte Marke eingeben.')}
+                  <StepLabel label="Automarke" htmlFor="form-brand" />
+                  <button
+                    id="form-brand"
+                    type="button"
+                    className="astra-field dropdown"
+                    aria-haspopup="dialog"
+                    onClick={() => setPicker('brand')}
+                  >
+                    <BrandMark brand={formData.brand} />
+                    {brandIsOther ? 'Andere Marke' : formData.brand}
+                  </button>
+                  {!brandIsOther && renderError('brand')}
                 </div>
-              )}
-              <div className="relative">
-                <StepLabel label={modelIsOther ? 'Modell eingeben' : 'Modellreihe'} required htmlFor="form-model" />
-                {modelIsOther ? (
-                  <input
-                    id="form-model"
-                    name="model"
-                    type="text"
-                    value={formData.model}
-                    onChange={handleSelectChange}
-                    onBlur={() => {
-                      trimFieldOnBlur('model');
-                      handleBlur('model');
+                {brandIsOther && (
+                  <div className="relative">
+                    <StepLabel label="Marke eingeben" htmlFor="form-brand-custom" />
+                    <input
+                      id="form-brand-custom"
+                      name="brand"
+                      aria-invalid={shouldShowError('brand')}
+                      aria-describedby={shouldShowError('brand') ? 'err-brand' : undefined}
+                      type="text"
+                      value={formData.brand}
+                      onChange={handleSelectChange}
+                      onBlur={() => {
+                        trimFieldOnBlur('brand');
+                        handleBlur('brand');
+                      }}
+                      maxLength={40}
+                      autoComplete="off"
+                      autoFocus
+                      required
+                      placeholder="z. B. Trabant, NSU, Borgward"
+                      className={inputClass}
+                    />
+                    {renderError('brand')}
+                  </div>
+                )}
+                <div className="relative">
+                  <StepLabel label={modelIsOther ? 'Modell eingeben' : 'Modellreihe'} htmlFor="form-model" />
+                  {modelIsOther ? (
+                    <input
+                      id="form-model"
+                      name="model"
+                      aria-invalid={shouldShowError('model')}
+                      aria-describedby={shouldShowError('model') ? 'err-model' : undefined}
+                      type="text"
+                      value={formData.model}
+                      onChange={handleSelectChange}
+                      onBlur={() => {
+                        trimFieldOnBlur('model');
+                        handleBlur('model');
+                      }}
+                      maxLength={40}
+                      autoComplete="off"
+                      autoFocus={!brandIsOther}
+                      required
+                      placeholder="z. B. Prinz 4, Isabella"
+                      className={inputClass}
+                    />
+                  ) : (
+                    <select
+                      id="form-model"
+                      name="model"
+                      aria-invalid={shouldShowError('model')}
+                      aria-describedby={shouldShowError('model') ? 'err-model' : undefined}
+                      value={formData.model}
+                      onChange={handleSelectChange}
+                      onBlur={() => handleBlur('model')}
+                      onFocus={handleOptionsIntent}
+                      onTouchStart={handleOptionsIntent}
+                      disabled={!formData.brand || !optionsReady}
+                      required
+                      className={selectClass}
+                    >
+                      <option value="">
+                        {!optionsReady
+                          ? 'Optionen werden geladen…'
+                          : formData.brand
+                            ? 'Modell wählen…'
+                            : 'Wähle zuerst die Marke'}
+                      </option>
+                      {formData.brand &&
+                        availableModels.map((m) => (
+                          <option key={m} value={m}>
+                            {m}
+                          </option>
+                        ))}
+                      {formData.brand && optionsReady && <option value={OTHER_MODEL}>Anderes Modell</option>}
+                    </select>
+                  )}
+                  {renderError('model')}
+                </div>
+                {modelIsOther && !brandIsOther && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setModelIsOther(false);
+                      setFormData((prev) => ({ ...prev, model: '', variant: '' }));
+                      setFieldError('model', '');
                     }}
+                    className="-mt-1 ml-1 justify-self-start text-xs font-semibold text-[#004d7c] underline underline-offset-2 hover:text-brand-orange"
+                  >
+                    Zurück zur Modellliste
+                  </button>
+                )}
+                <div className="relative">
+                  <StepLabel label="Variante / Motor" optional htmlFor="form-variant" />
+                  <input
+                    id="form-variant"
+                    name="variant"
+                    type="text"
+                    value={formData.variant}
+                    onChange={handleSelectChange}
+                    onBlur={() => trimFieldOnBlur('variant')}
+                    list={variantSuggestions.length > 0 ? 'form-variant-options' : undefined}
+                    disabled={!formData.model.trim()}
                     maxLength={40}
                     autoComplete="off"
-                    autoFocus={!brandIsOther}
-                    required
-                    placeholder="z. B. Prinz 4, Isabella"
-                    className={`${inputClass} ${shouldShowError('model') ? `${invalidFieldClass} pr-14` : ''}`}
+                    placeholder={
+                      !formData.model
+                        ? 'Zuerst Modell wählen'
+                        : variantSuggestions.length > 0
+                          ? `z. B. ${variantSuggestions.slice(0, 2).join(', ')}`
+                          : 'z. B. 320d, 1.6 TDI'
+                    }
+                    className={inputClass}
                   />
-                ) : (
+                  {variantSuggestions.length > 0 && (
+                    <datalist id="form-variant-options">
+                      {variantSuggestions.map((v) => (
+                        <option key={v} value={v} />
+                      ))}
+                    </datalist>
+                  )}
+                </div>
+                <div className="relative">
+                  <StepLabel label="Erstzulassung" htmlFor="form-year" />
                   <select
-                    id="form-model"
-                    name="model"
-                    value={formData.model}
+                    id="form-year"
+                    name="year"
+                    aria-invalid={shouldShowError('year')}
+                    aria-describedby={shouldShowError('year') ? 'err-year' : undefined}
+                    value={formData.year}
                     onChange={handleSelectChange}
-                    onBlur={() => handleBlur('model')}
+                    onBlur={() => handleBlur('year')}
                     onFocus={handleOptionsIntent}
                     onTouchStart={handleOptionsIntent}
-                    disabled={!formData.brand || !optionsReady}
                     required
-                    className={`${selectClass} ${shouldShowError('model') ? `${invalidFieldClass} pr-14` : ''}`}
+                    className={selectClass}
                   >
-                    <option value="">{!optionsReady ? 'Optionen werden geladen…' : formData.brand ? 'Modell wählen…' : 'Wähle zuerst die Marke'}</option>
-                    {formData.brand && availableModels.map((m) => <option key={m} value={m}>{m}</option>)}
-                    {formData.brand && optionsReady && <option value={OTHER_MODEL}>Anderes Modell</option>}
+                    <option value="">{optionsReady ? 'Jahr wählen…' : 'Optionen werden geladen…'}</option>
+                    {years.map((y) => (
+                      <option key={y} value={y}>
+                        {y}
+                      </option>
+                    ))}
                   </select>
-                )}
-                {renderErrorIcon('model', modelIsOther ? 'Bitte Modell eingeben.' : 'Bitte Modell wählen.')}
-              </div>
-              {modelIsOther && !brandIsOther && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setModelIsOther(false);
-                    setFormData(prev => ({ ...prev, model: '', variant: '' }));
-                    setFieldError('model', '');
-                  }}
-                  className="-mt-1 ml-1 justify-self-start text-xs font-semibold text-[#004d7c] underline underline-offset-2 hover:text-brand-orange"
-                >
-                  Zurück zur Modellliste
-                </button>
-              )}
-              <div className="relative">
-                <StepLabel label="Variante / Motor" optional htmlFor="form-variant" />
-                <input
-                  id="form-variant"
-                  name="variant"
-                  type="text"
-                  value={formData.variant}
-                  onChange={handleSelectChange}
-                  onBlur={() => trimFieldOnBlur('variant')}
-                  list={variantSuggestions.length > 0 ? 'form-variant-options' : undefined}
-                  disabled={!formData.model.trim()}
-                  maxLength={40}
-                  autoComplete="off"
-                  placeholder={variantSuggestions.length > 0 ? `z. B. ${variantSuggestions.slice(0, 2).join(', ')}` : 'z. B. 320d, 1.6 TDI'}
-                  className={inputClass}
-                />
-                {variantSuggestions.length > 0 && (
-                  <datalist id="form-variant-options">
-                    {variantSuggestions.map((v) => <option key={v} value={v} />)}
-                  </datalist>
-                )}
-              </div>
-              <div className="relative">
-                <StepLabel label="Erstzulassung" required htmlFor="form-year" />
-                <select
-                  id="form-year"
-                  name="year"
-                  value={formData.year}
-                  onChange={handleSelectChange}
-                  onBlur={() => handleBlur('year')}
-                  onFocus={handleOptionsIntent}
-                  onTouchStart={handleOptionsIntent}
-                  required
-                  className={`${selectClass} ${shouldShowError('year') ? `${invalidFieldClass} pr-14` : ''}`}
-                >
-                  <option value="">{optionsReady ? 'Jahr wählen…' : 'Optionen werden geladen…'}</option>
-                  {years.map((y) => <option key={y} value={y}>{y}</option>)}
-                </select>
-                {renderErrorIcon('year', 'Bitte Erstzulassung wählen.')}
-              </div>
-            </div>
-          )}
-
-          {currentPage === 2 && (
-            <div className="grid grid-cols-1 gap-3 lg:gap-4 animate-in fade-in slide-in-from-right-2 duration-300">
-              <div className="relative">
-                <StepLabel label="Motorleistung" required htmlFor="form-power" />
-                <select
-                  id="form-power"
-                  name="power"
-                  value={formData.power}
-                  onChange={handleSelectChange}
-                  onBlur={() => handleBlur('power')}
-                  onFocus={handleOptionsIntent}
-                  onTouchStart={handleOptionsIntent}
-                  required
-                  className={`${selectClass} ${shouldShowError('power') ? `${invalidFieldClass} pr-14` : ''}`}
-                >
-                  <option value="">{optionsReady ? 'Leistung wählen…' : 'Optionen werden geladen…'}</option>
-                  {powerRanges.map((p) => <option key={p.val} value={p.val}>{p.label}</option>)}
-                </select>
-                {renderErrorIcon('power', 'Bitte Motorleistung wählen.')}
-              </div>
-              <div className="relative">
-                <StepLabel label="Karosserieform" required htmlFor="form-bodyType" />
-                <select
-                  id="form-bodyType"
-                  name="bodyType"
-                  value={formData.bodyType}
-                  onChange={handleSelectChange}
-                  onBlur={() => handleBlur('bodyType')}
-                  onFocus={handleOptionsIntent}
-                  onTouchStart={handleOptionsIntent}
-                  required
-                  className={`${selectClass} ${shouldShowError('bodyType') ? `${invalidFieldClass} pr-14` : ''}`}
-                >
-                  <option value="">{optionsReady ? 'Karosserieform wählen…' : 'Optionen werden geladen…'}</option>
-                  {bodyTypes.map((t) => <option key={t} value={t}>{t}</option>)}
-                </select>
-                {renderErrorIcon('bodyType', 'Bitte Karosserieform wählen.')}
-              </div>
-              <div className="relative">
-                <StepLabel label="Anzahl der Türen" required htmlFor="form-doors" />
-                <select
-                  id="form-doors"
-                  name="doors"
-                  value={formData.doors || ''}
-                  onChange={handleSelectChange}
-                  onBlur={() => handleBlur('doors')}
-                  required
-                  className={`${selectClass} ${shouldShowError('doors') ? `${invalidFieldClass} pr-14` : ''}`}
-                >
-                  <option value="">Anzahl wählen…</option>
-                  <option value="2/3">2/3 Türen</option>
-                  <option value="4/5">4/5 Türen</option>
-                  <option value="6/7">6/7 Türen (Van/Bus)</option>
-                </select>
-                {renderErrorIcon('doors', 'Bitte Türenanzahl wählen.')}
-              </div>
-              <div className="relative">
-                <StepLabel label="Getriebeart" required htmlFor="form-transmission" />
-                <select
-                  id="form-transmission"
-                  name="transmission"
-                  value={formData.transmission}
-                  onChange={handleSelectChange}
-                  onBlur={() => handleBlur('transmission')}
-                  onFocus={handleOptionsIntent}
-                  onTouchStart={handleOptionsIntent}
-                  required
-                  className={`${selectClass} ${shouldShowError('transmission') ? `${invalidFieldClass} pr-14` : ''}`}
-                >
-                  <option value="">{optionsReady ? 'Getriebeart wählen…' : 'Optionen werden geladen…'}</option>
-                  {transmissions.map((t) => <option key={t} value={t}>{t}</option>)}
-                </select>
-                {renderErrorIcon('transmission', 'Bitte Getriebeart wählen.')}
-              </div>
-            </div>
-          )}
-
-          {currentPage === 3 && (
-            <div className="grid grid-cols-1 gap-3 lg:gap-4 animate-in fade-in slide-in-from-right-2 duration-300">
-              <div className="relative">
-                <StepLabel label="Laufleistung" required htmlFor="form-mileage" />
-                <select
-                  id="form-mileage"
-                  name="mileage"
-                  value={formData.mileage}
-                  onChange={handleSelectChange}
-                  onBlur={() => handleBlur('mileage')}
-                  onFocus={handleOptionsIntent}
-                  onTouchStart={handleOptionsIntent}
-                  className={`${selectClass} ${shouldShowError('mileage') ? `${invalidFieldClass} pr-14` : ''}`}
-                  required
-                >
-                  <option value="">{optionsReady ? 'Laufleistung wählen…' : 'Optionen werden geladen…'}</option>
-                  {mileageRanges.map((range) => (
-                    <option key={range.val} value={range.val}>
-                      {range.label}
-                    </option>
-                  ))}
-                </select>
-                {renderErrorIcon('mileage', 'Bitte Laufleistung wählen.')}
-              </div>
-              <div className="relative">
-                <StepLabel label="Antrieb / Kraftstoff" required htmlFor="form-fuelType" />
-                <select
-                  id="form-fuelType"
-                  name="fuelType"
-                  value={formData.fuelType}
-                  onChange={handleSelectChange}
-                  onBlur={() => handleBlur('fuelType')}
-                  onFocus={handleOptionsIntent}
-                  onTouchStart={handleOptionsIntent}
-                  required
-                  className={`${selectClass} ${shouldShowError('fuelType') ? `${invalidFieldClass} pr-14` : ''}`}
-                >
-                  <option value="">{optionsReady ? 'Kraftstoff wählen…' : 'Optionen werden geladen…'}</option>
-                  {fuels.map((f) => <option key={f} value={f}>{f}</option>)}
-                </select>
-                {renderErrorIcon('fuelType', 'Bitte Kraftstoff wählen.')}
-              </div>
-              <div className="relative">
-                <StepLabel label="Fahrzeugzustand" required />
-                {!optionsReady && (
-                  <p className="text-xs text-slate-500 ml-1">Optionen werden geladen…</p>
-                )}
-                <div className="grid grid-cols-2 gap-2.5 lg:gap-3">
-                  {conditions.map((c) => (
-                    <button
-                      key={c.val}
-                      type="button"
-                      aria-pressed={formData.condition === c.val}
-                      onClick={() => {
-                        setDirtyFields(prev => ({ ...prev, condition: true }));
-                        const shouldValidateLive = submitAttempted || touchedFields.condition || dirtyFields.condition;
-                        if (shouldValidateLive || fieldErrors.condition) {
-                          setFieldError('condition', validateField('condition', c.val));
-                        } else {
-                          setFieldError('condition', '');
-                        }
-                        setFormData(p => ({ ...p, condition: c.val as any }));
-                      }}
-                      className={`py-2.5 lg:py-3.5 rounded-xl font-bold text-xs lg:text-sm transition-all border-2 ${formData.condition === c.val ? 'bg-white border-brand-orange text-brand-orange shadow-[0_10px_20px_-14px_rgba(255,122,26,0.7)]' : 'bg-white/60 border-white/70 text-slate-500 hover:border-orange-200/70'}`}
-                    >
-                      {c.label}
-                    </button>
-                  ))}
+                  {renderError('year')}
                 </div>
-                {renderErrorIcon('condition', 'Bitte Zustand auswählen.', 'right-2 top-2')}
               </div>
-              <div>
-                <StepLabel label="Bekannte Schäden oder Mängel" optional htmlFor="form-knownDamages" />
-                <textarea
-                  id="form-knownDamages"
-                  name="knownDamages"
-                  value={formData.knownDamages || ''}
-                  onChange={(e) => setFormData(prev => ({ ...prev, knownDamages: e.target.value }))}
-                  placeholder="z.B. Kratzer, Delle, Klimaanlage defekt …"
-                  rows={3}
-                  className={`${inputClass} resize-none`}
-                />
-              </div>
-            </div>
-          )}
+            )}
 
-          {currentPage === 4 && (
-            <div className="grid grid-cols-1 gap-3 lg:gap-4 animate-in fade-in slide-in-from-right-2 duration-300">
-              <div className="relative">
-                <StepLabel label="Postleitzahl (Standort)" required htmlFor="form-postalCode" />
-                <input
-                  id="form-postalCode"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="postal-code"
-                  name="postalCode"
-                  value={formData.postalCode || ''}
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/\D/g, '').slice(0, 5);
-                    setFormData(prev => ({ ...prev, postalCode: value }));
-                    setDirtyFields(prev => ({ ...prev, postalCode: true }));
-                    const shouldValidateLive = submitAttempted || touchedFields.postalCode || dirtyFields.postalCode;
-                    if (shouldValidateLive || fieldErrors.postalCode) {
-                      setFieldError('postalCode', validateField('postalCode', value));
-                    }
-                  }}
-                  onBlur={() => handleBlur('postalCode')}
-                  placeholder="5-stellige PLZ"
-                  maxLength={5}
-                  className={`${inputClass} ${shouldShowError('postalCode') ? `${invalidFieldClass} pr-14` : ''}`}
-                  required
-                />
-                {renderErrorIcon('postalCode', 'Bitte 5-stellige PLZ eingeben.')}
+            {currentPage === 2 && (
+              <div className="valuation-fields" key={currentPage}>
+                <div className="relative">
+                  <StepLabel label="Motorleistung" htmlFor="form-power" />
+                  <select
+                    id="form-power"
+                    name="power"
+                    aria-invalid={shouldShowError('power')}
+                    aria-describedby={shouldShowError('power') ? 'err-power' : undefined}
+                    value={formData.power}
+                    onChange={handleSelectChange}
+                    onBlur={() => handleBlur('power')}
+                    onFocus={handleOptionsIntent}
+                    onTouchStart={handleOptionsIntent}
+                    required
+                    className={selectClass}
+                  >
+                    <option value="">{optionsReady ? 'Leistung wählen…' : 'Optionen werden geladen…'}</option>
+                    {powerRanges.map((p) => (
+                      <option key={p.val} value={p.val}>
+                        {p.label}
+                      </option>
+                    ))}
+                  </select>
+                  {renderError('power')}
+                </div>
+                <div className="relative">
+                  <StepLabel label="Karosserieform" htmlFor="form-bodyType" />
+                  <button
+                    type="button"
+                    id="form-bodyType"
+                    aria-haspopup="dialog"
+                    data-invalid={shouldShowError('bodyType')}
+                    aria-describedby={shouldShowError('bodyType') ? 'err-bodyType' : undefined}
+                    className="astra-field dropdown"
+                    onClick={() => setPicker('body')}
+                  >
+                    <CarProfile name={formData.bodyType} />
+                    {formData.bodyType || 'Karosserieform wählen…'}
+                  </button>
+                  {renderError('bodyType')}
+                </div>
+                {(['doors', 'transmission'] as const).map((field) => (
+                  <fieldset
+                    key={field}
+                    id={`form-${field}`}
+                    tabIndex={-1}
+                    aria-describedby={shouldShowError(field) ? `err-${field}` : undefined}
+                  >
+                    <legend className="field-label">
+                      {field === 'doors' ? 'Anzahl der Türen' : 'Getriebeart'}
+                    </legend>
+                    <div className="option-row">
+                      {(field === 'doors' ? ['2/3', '4/5', '6/7'] : transmissions).map((option) => (
+                        <label key={option}>
+                          <input
+                            type="radio"
+                            name={field}
+                            value={option}
+                            checked={formData[field] === option}
+                            required
+                            onChange={handleSelectChange}
+                            className="sr-only"
+                          />
+                          {option}
+                        </label>
+                      ))}
+                    </div>
+                    {renderError(field)}
+                  </fieldset>
+                ))}
               </div>
-              <div>
-                <StepLabel label="Fahrzeug-Identifizierungsnummer (FIN/VIN)" optional htmlFor="form-vin" />
-                <input
-                  id="form-vin"
-                  autoComplete="off"
-                  spellCheck={false}
-                  type="text"
-                  name="vin"
-                  value={formData.vin || ''}
-                  onChange={handleSelectChange}
-                  placeholder="17-stellige FIN / VIN"
-                  maxLength={17}
-                  className={`${inputClass} uppercase`}
-                />
+            )}
+
+            {currentPage === 3 && (
+              <div className="valuation-fields" key={currentPage}>
+                <div className="relative">
+                  <StepLabel label="Laufleistung" htmlFor="form-mileage" />
+                  <select
+                    id="form-mileage"
+                    name="mileage"
+                    aria-invalid={shouldShowError('mileage')}
+                    aria-describedby={shouldShowError('mileage') ? 'err-mileage' : undefined}
+                    value={formData.mileage}
+                    onChange={handleSelectChange}
+                    onBlur={() => handleBlur('mileage')}
+                    onFocus={handleOptionsIntent}
+                    onTouchStart={handleOptionsIntent}
+                    className={selectClass}
+                    required
+                  >
+                    <option value="">{optionsReady ? 'Laufleistung wählen…' : 'Optionen werden geladen…'}</option>
+                    {mileageRanges.map((range) => (
+                      <option key={range.val} value={range.val}>
+                        {range.label} km
+                      </option>
+                    ))}
+                  </select>
+                  {renderError('mileage')}
+                </div>
+                <div className="relative">
+                  <StepLabel label="Antrieb / Kraftstoff" htmlFor="form-fuelType" />
+                  <select
+                    id="form-fuelType"
+                    name="fuelType"
+                    aria-invalid={shouldShowError('fuelType')}
+                    aria-describedby={shouldShowError('fuelType') ? 'err-fuelType' : undefined}
+                    value={formData.fuelType}
+                    onChange={handleSelectChange}
+                    onBlur={() => handleBlur('fuelType')}
+                    onFocus={handleOptionsIntent}
+                    onTouchStart={handleOptionsIntent}
+                    required
+                    className={selectClass}
+                  >
+                    <option value="">{optionsReady ? 'Kraftstoff wählen…' : 'Optionen werden geladen…'}</option>
+                    {fuels.map((f) => (
+                      <option key={f} value={f}>
+                        {f}
+                      </option>
+                    ))}
+                  </select>
+                  {renderError('fuelType')}
+                </div>
+                <div className="relative">
+                  <StepLabel label="Fahrzeugzustand" />
+                  {!optionsReady && <p className="text-xs text-slate-500 ml-1">Optionen werden geladen…</p>}
+                  <div
+                    className="condition-choices"
+                    id="form-condition"
+                    tabIndex={-1}
+                    aria-describedby={shouldShowError('condition') ? 'err-condition' : undefined}
+                    role="group"
+                    aria-label="Fahrzeugzustand"
+                  >
+                    {conditions.map((c) => (
+                      <button
+                        key={c.val}
+                        type="button"
+                        aria-pressed={formData.condition === c.val}
+                        onClick={() => {
+                          setDirtyFields((prev) => ({ ...prev, condition: true }));
+                          const shouldValidateLive =
+                            submitAttempted || touchedFields.condition || dirtyFields.condition;
+                          if (shouldValidateLive || fieldErrors.condition) {
+                            setFieldError('condition', validateField('condition', c.val));
+                          } else {
+                            setFieldError('condition', '');
+                          }
+                          setFormData((p) => ({ ...p, condition: c.val as CarDetails['condition'] }));
+                        }}
+                      >
+                        {c.label}
+                      </button>
+                    ))}
+                  </div>
+                  {renderError('condition')}
+                </div>
+                <div>
+                  <StepLabel label="Bekannte Schäden oder Mängel" optional htmlFor="form-knownDamages" />
+                  <textarea
+                    id="form-knownDamages"
+                    name="knownDamages"
+                    value={formData.knownDamages || ''}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, knownDamages: e.target.value }))}
+                    placeholder="z.B. Kratzer, Delle, Klimaanlage defekt …"
+                    rows={2}
+                    className={`${inputClass} resize-none`}
+                  />
+                </div>
               </div>
-              <div>
-                <StepLabel label="Farbe" optional htmlFor="form-color" />
-                <input
-                  id="form-color"
-                  type="text"
-                  name="color"
-                  value={formData.color || ''}
-                  onChange={handleSelectChange}
-                  placeholder="z.B. Schwarz, Silber"
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <StepLabel label="TÜV" optional htmlFor="form-tuv" />
-                <input
-                  id="form-tuv"
-                  type="text"
-                  name="tuv"
-                  value={formData.tuv || ''}
-                  onChange={handleSelectChange}
-                  placeholder="z.B. 03/2026"
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <StepLabel label="Vorbesitzer" optional htmlFor="form-vorbesitzer" />
-                <input
-                  id="form-vorbesitzer"
-                  inputMode="numeric"
-                  type="text"
-                  name="vorbesitzer"
-                  value={formData.vorbesitzer || ''}
-                  onChange={handleSelectChange}
-                  placeholder="Anzahl Vorbesitzer"
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <StepLabel label="Letzte Inspektion" optional htmlFor="form-letzteInspektion" />
-                <input
-                  id="form-letzteInspektion"
-                  type="text"
-                  name="letzteInspektion"
-                  value={formData.letzteInspektion || ''}
-                  onChange={handleSelectChange}
-                  placeholder="z.B. 06/2025"
-                  className={inputClass}
-                />
-              </div>
-              <div className="relative">
-                <StepLabel label="Fotos hochladen" optional htmlFor="form-images" />
-                <div className="space-y-2">
-                  <div className="relative">
+            )}
+
+            {currentPage === 4 && (
+              <div className="valuation-fields" key={currentPage}>
+                <div className="relative">
+                  <StepLabel label="Postleitzahl (Standort)" htmlFor="form-postalCode" />
+                  <input
+                    id="form-postalCode"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="postal-code"
+                    name="postalCode"
+                    aria-invalid={shouldShowError('postalCode')}
+                    aria-describedby={shouldShowError('postalCode') ? 'err-postalCode' : undefined}
+                    value={formData.postalCode || ''}
+                    onChange={(e) => {
+                      const value = e.target.value.replace(/\D/g, '').slice(0, 5);
+                      setFormData((prev) => ({ ...prev, postalCode: value }));
+                      setDirtyFields((prev) => ({ ...prev, postalCode: true }));
+                      const shouldValidateLive =
+                        submitAttempted || touchedFields.postalCode || dirtyFields.postalCode;
+                      if (shouldValidateLive || fieldErrors.postalCode) {
+                        setFieldError('postalCode', validateField('postalCode', value));
+                      }
+                    }}
+                    onBlur={() => handleBlur('postalCode')}
+                    placeholder="5-stellige PLZ"
+                    maxLength={5}
+                    className={inputClass}
+                    required
+                  />
+                  {renderError('postalCode')}
+                </div>
+                <div>
+                  <StepLabel label="Fahrgestellnummer (FIN)" optional htmlFor="form-vin" />
+                  <input
+                    id="form-vin"
+                    autoComplete="off"
+                    spellCheck={false}
+                    type="text"
+                    name="vin"
+                    value={formData.vin || ''}
+                    onChange={handleSelectChange}
+                    placeholder="17-stellige FIN / VIN"
+                    maxLength={17}
+                    className={`${inputClass} uppercase`}
+                  />
+                </div>
+                <details className="extra-fields">
+                  <summary>
+                    Weitere Angaben <small>(optional)</small>
+                    <span>Farbe, TÜV, Vorbesitzer und Inspektion</span>
+                  </summary>
+                  <div className="paired-fields">
+                    <div>
+                      <StepLabel label="Farbe" optional htmlFor="form-color" />
+                      <input
+                        id="form-color"
+                        type="text"
+                        name="color"
+                        value={formData.color || ''}
+                        onChange={handleSelectChange}
+                        placeholder="z.B. Schwarz, Silber"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <StepLabel label="TÜV" optional htmlFor="form-tuv" />
+                      <input
+                        id="form-tuv"
+                        type="text"
+                        name="tuv"
+                        value={formData.tuv || ''}
+                        onChange={handleSelectChange}
+                        placeholder="z.B. 03/2026"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <StepLabel label="Vorbesitzer" optional htmlFor="form-vorbesitzer" />
+                      <input
+                        id="form-vorbesitzer"
+                        inputMode="numeric"
+                        type="text"
+                        name="vorbesitzer"
+                        value={formData.vorbesitzer || ''}
+                        onChange={handleSelectChange}
+                        placeholder="Anzahl Vorbesitzer"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <StepLabel label="Letzte Inspektion" optional htmlFor="form-letzteInspektion" />
+                      <input
+                        id="form-letzteInspektion"
+                        type="text"
+                        name="letzteInspektion"
+                        value={formData.letzteInspektion || ''}
+                        onChange={handleSelectChange}
+                        placeholder="z.B. 06/2025"
+                        className={inputClass}
+                      />
+                    </div>
+                  </div>
+                </details>
+                <div>
+                  <label className="photo-upload">
+                    <svg
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 16v5h18v-5M12 16V3m-6 6 6-6 6 6" />
+                    </svg>
+                    Fotos hochladen (optional)
+                    <small>Bis zu 5 Fotos à 5 MB · JPG, PNG, WebP</small>
                     <input
                       id="form-images"
                       type="file"
@@ -1195,225 +1165,180 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                         const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
                         const invalid = newFiles.filter((f) => !validTypes.includes(f.type));
                         if (invalid.length > 0) {
-                          setFileError(true);
                           setTouchedFields((prev) => ({ ...prev, images: true }));
                           setFieldError('images', 'Nur JPEG, PNG oder WebP erlaubt.');
                           return;
                         }
                         const oversized = newFiles.filter((f) => f.size > 5 * 1024 * 1024);
                         if (oversized.length > 0) {
-                          setFileError(true);
                           setTouchedFields((prev) => ({ ...prev, images: true }));
                           setFieldError('images', 'Max. 5 MB pro Foto.');
                           return;
                         }
-                        setSelectedFiles((prev) => {
-                          const combined = [...prev, ...newFiles];
-                          const seen = new Set<string>();
-                          const deduped = combined.filter((f) => {
-                            const key = `${f.name}_${f.size}`;
-                            if (seen.has(key)) return false;
-                            seen.add(key);
-                            return true;
-                          });
-                          const merged = deduped.slice(0, 5);
-                          if (deduped.length > 5) {
-                            setFileError(true);
-                            setTouchedFields((prevTouched) => ({ ...prevTouched, images: true }));
-                            setFieldError('images', 'Maximal 5 Bilder erlaubt. Es wurden nur die ersten 5 übernommen.');
-                          } else {
-                            setFileError(false);
-                            setFieldError('images', '');
-                          }
-                          const fileNames = merged.map((f) => f.name);
-                          setUploadedImages(fileNames);
-                          setFormData((fd) => ({ ...fd, images: fileNames }));
-                          return merged;
-                        });
+                        const combined = [...selectedFiles, ...newFiles];
+                        const unique = combined.filter(
+                          (file, i) =>
+                            combined.findIndex((other) => other.name === file.name && other.size === file.size) ===
+                            i,
+                        );
+                        updatePhotos(
+                          unique.slice(0, 5),
+                          unique.length > 5 ? 'Maximal 5 Bilder erlaubt. Die ersten 5 wurden übernommen.' : '',
+                        );
                       }}
-                    className={`${fileInputClass} ${shouldShowError('images') ? `${invalidFieldClass} pr-14` : ''}`}
+                      className="sr-only"
+                      aria-label="Fotos hochladen"
                     />
-                    {renderErrorIcon('images', 'Maximal 5 Bilder erlaubt.')}
-                  </div>
-                  {shouldShowError('images') && fieldErrors.images && (
-                    <p className="text-sm text-amber-600 font-medium mt-1 ml-1" role="alert">
-                      {fieldErrors.images}
-                    </p>
-                  )}
+                  </label>
+                  {renderError('images')}
                   {selectedFiles.length > 0 && (
-                    <div className="mt-2">
-                      <p className="text-xs text-slate-500 font-medium mb-2">
-                        {selectedFiles.length} Bild(er) ausgewählt
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {photoPreviewUrls.map((url, idx) => (
-                          <div
-                            key={`preview-${idx}`}
-                            className="w-12 h-12 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 flex-shrink-0"
-                            title={selectedFiles[idx]?.name}
-                          >
-                            <img
-                              src={url}
-                              alt=""
-                              width={48}
-                              height={48}
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </div>
-                        ))}
-                      </div>
+                    <div className="flex flex-wrap gap-3 mt-3">
+                      {photoPreviewUrls.map((url, idx) => (
+                        <button
+                          key={url}
+                          type="button"
+                          className="photo-preview"
+                          aria-label={`Foto ${idx + 1} entfernen`}
+                          onClick={() => updatePhotos(selectedFiles.filter((_, i) => i !== idx))}
+                        >
+                          <Image unoptimized src={url} alt="" width={54} height={54} />
+                          <span aria-hidden="true">×</span>
+                        </button>
+                      ))}
                     </div>
                   )}
-                  <p className="text-xs text-slate-500 mt-1 ml-1">Optional - max. 5 Bilder</p>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {currentPage === 5 && (
-            <div className="grid grid-cols-1 gap-3 lg:gap-4 animate-in fade-in slide-in-from-right-2 duration-300">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
+            {currentPage === 5 && (
+              <div className="valuation-fields" key={currentPage}>
+                <div className="paired-fields">
+                  <div className="relative">
+                    <StepLabel label="Vorname" htmlFor="form-firstName" />
+                    <input
+                      id="form-firstName"
+                      autoComplete="given-name"
+                      type="text"
+                      name="firstName"
+                      aria-invalid={shouldShowError('firstName')}
+                      aria-describedby={shouldShowError('firstName') ? 'err-firstName' : undefined}
+                      value={formData.firstName}
+                      onChange={handleSelectChange}
+                      onBlur={() => handleBlur('firstName')}
+                      placeholder="Vorname"
+                      className={inputClass}
+                      required
+                    />
+                    {renderError('firstName')}
+                  </div>
+                  <div className="relative">
+                    <StepLabel label="Nachname" htmlFor="form-lastName" />
+                    <input
+                      id="form-lastName"
+                      autoComplete="family-name"
+                      type="text"
+                      name="lastName"
+                      aria-invalid={shouldShowError('lastName')}
+                      aria-describedby={shouldShowError('lastName') ? 'err-lastName' : undefined}
+                      value={formData.lastName}
+                      onChange={handleSelectChange}
+                      onBlur={() => handleBlur('lastName')}
+                      placeholder="Nachname"
+                      className={inputClass}
+                      required
+                    />
+                    {renderError('lastName')}
+                  </div>
+                </div>
                 <div className="relative">
-                  <StepLabel label="Vorname" required htmlFor="form-firstName" />
+                  <StepLabel label="Ihre E-Mail-Adresse" htmlFor="form-email" />
                   <input
-                    id="form-firstName"
-                    autoComplete="given-name"
-                    type="text"
-                    name="firstName"
-                    value={formData.firstName}
+                    id="form-email"
+                    autoComplete="email"
+                    spellCheck={false}
+                    type="email"
+                    name="email"
+                    aria-invalid={shouldShowError('email')}
+                    aria-describedby={shouldShowError('email') ? 'err-email' : undefined}
+                    value={formData.email}
                     onChange={handleSelectChange}
-                    onBlur={() => handleBlur('firstName')}
-                    placeholder="Vorname"
-                    className={`${inputClass} ${shouldShowError('firstName') ? `${invalidFieldClass} pr-14` : ''}`}
+                    onBlur={() => handleBlur('email')}
+                    placeholder="E-Mail-Adresse"
+                    className={inputClass}
                     required
                   />
-                  {renderErrorIcon('firstName', 'Bitte Vorname eingeben.')}
+                  {renderError('email')}
                 </div>
                 <div className="relative">
-                  <StepLabel label="Nachname" required htmlFor="form-lastName" />
+                  <StepLabel label="Ihre Handynummer" htmlFor="form-phone" />
                   <input
-                    id="form-lastName"
-                    autoComplete="family-name"
-                    type="text"
-                    name="lastName"
-                    value={formData.lastName}
+                    id="form-phone"
+                    autoComplete="tel"
+                    type="tel"
+                    name="phone"
+                    aria-invalid={shouldShowError('phone')}
+                    aria-describedby={shouldShowError('phone') ? 'err-phone' : undefined}
+                    value={formData.phone}
                     onChange={handleSelectChange}
-                    onBlur={() => handleBlur('lastName')}
-                    placeholder="Nachname"
-                    className={`${inputClass} ${shouldShowError('lastName') ? `${invalidFieldClass} pr-14` : ''}`}
+                    onBlur={() => handleBlur('phone')}
+                    placeholder="Handynummer"
+                    className={inputClass}
                     required
                   />
-                  {renderErrorIcon('lastName', 'Bitte Nachname eingeben.')}
+                  {renderError('phone')}
+                </div>
+                <div className="relative">
+                  <StepLabel label="Preisvorstellung (€)" htmlFor="form-desiredPrice" />
+                  <input
+                    id="form-desiredPrice"
+                    inputMode="numeric"
+                    type="number"
+                    name="desiredPrice"
+                    aria-invalid={shouldShowError('desiredPrice')}
+                    aria-describedby={shouldShowError('desiredPrice') ? 'err-desiredPrice' : undefined}
+                    value={formData.desiredPrice}
+                    onChange={(e) => {
+                      const value = e.target.value.replace(/[^\d]/g, '');
+                      setFormData((prev) => ({ ...prev, desiredPrice: value }));
+                      setDirtyFields((prev) => ({ ...prev, desiredPrice: true }));
+                      const shouldValidateLive =
+                        submitAttempted || touchedFields.desiredPrice || dirtyFields.desiredPrice;
+                      if (shouldValidateLive || fieldErrors.desiredPrice) {
+                        setFieldError('desiredPrice', validateField('desiredPrice', value));
+                      }
+                    }}
+                    onBlur={() => handleBlur('desiredPrice')}
+                    placeholder="Betrag in €"
+                    min={0}
+                    className={inputClass}
+                  />
+                  {renderError('desiredPrice')}
                 </div>
               </div>
-              <div className="relative">
-                <StepLabel label="Ihre E-Mail-Adresse" required htmlFor="form-email" />
-                <input
-                  id="form-email"
-                  autoComplete="email"
-                  spellCheck={false}
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleSelectChange}
-                  onBlur={() => handleBlur('email')}
-                  placeholder="E-Mail-Adresse"
-                  className={`${inputClass} ${shouldShowError('email') ? `${invalidFieldClass} pr-14` : ''}`}
-                  required
-                />
-                {renderErrorIcon('email', 'Bitte E-Mail eingeben.')}
-              </div>
-              <div className="relative">
-                <StepLabel label="Ihre Handynummer" required htmlFor="form-phone" />
-                <input
-                  id="form-phone"
-                  autoComplete="tel"
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleSelectChange}
-                  onBlur={() => handleBlur('phone')}
-                  placeholder="Handynummer"
-                  className={`${inputClass} ${shouldShowError('phone') ? `${invalidFieldClass} pr-14` : ''}`}
-                  required
-                />
-                {renderErrorIcon('phone', 'Bitte Handynummer eingeben.')}
-              </div>
-              <div className="relative">
-                <StepLabel label="Preisvorstellung (€)" required htmlFor="form-desiredPrice" />
-                <input
-                  id="form-desiredPrice"
-                  inputMode="numeric"
-                  type="number"
-                  name="desiredPrice"
-                  value={formData.desiredPrice}
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/[^\d]/g, '');
-                    setFormData(prev => ({ ...prev, desiredPrice: value }));
-                    setDirtyFields(prev => ({ ...prev, desiredPrice: true }));
-                    const shouldValidateLive = submitAttempted || touchedFields.desiredPrice || dirtyFields.desiredPrice;
-                    if (shouldValidateLive || fieldErrors.desiredPrice) {
-                      setFieldError('desiredPrice', validateField('desiredPrice', value));
-                    }
-                  }}
-                  onBlur={() => handleBlur('desiredPrice')}
-                  placeholder="Betrag in €"
-                  min={0}
-                  className={`${inputClass} ${shouldShowError('desiredPrice') ? `${invalidFieldClass} pr-14` : ''}`}
-                />
-                {renderErrorIcon('desiredPrice', 'Bitte Preisvorstellung eingeben.')}
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div className="pt-3 lg:pt-4 flex flex-col gap-2 lg:gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              if (currentPage === 5) {
-                void submitFinalStep();
-                return;
-              }
-              nextPage();
-            }}
-            disabled={currentPage === 1 && (!formData.brand || !formData.model || !formData.year)}
-            className="group w-full bg-gradient-to-r from-[#ffb347] via-[#ff8f2d] to-[#ff7a1a] text-white py-3.5 lg:py-4 rounded-2xl font-black text-sm lg:text-base shadow-[0_14px_30px_-14px_rgba(255,130,50,0.7)] hover:shadow-[0_20px_40px_-16px_rgba(255,130,50,0.9)] hover:brightness-105 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <span className="flex items-center justify-center gap-3">
-              <span>{currentPage === 5 ? "Kostenlose Preiseinschätzung erhalten" : "Kostenlos bewerten"}</span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-white transition-transform duration-300 group-hover:translate-x-1">
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
-            </span>
-          </button>
-          {submitError && (
-            <div className="flex justify-end pr-1">
-              {renderSubmitErrorIcon()}
-            </div>
-          )}
-          
-          {currentPage > 1 && (
-            <button 
-              type="button" 
-              onClick={prevPage}
-              className="w-full text-slate-500 font-bold text-xs lg:text-sm hover:text-slate-700 transition-colors flex items-center justify-center gap-2"
-            >
-              <svg className="w-3.5 h-3.5 lg:w-4 lg:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" />
-              </svg>
-              Zurück
+            )}
+            <button type="submit" className="astra-button">
+              {currentPage === 5 ? 'Preisspanne erhalten' : 'Weiter'} <Arrow />
             </button>
-          )}
-        </div>
-      </form>
-      </div>
+            {submitError && (
+              <p className="field-error" role="alert">
+                {submitError}
+              </p>
+            )}
+          </form>
+        </>
+      )}
     </div>
   );
 };
+
+function StepLabel({ label, optional, htmlFor }: { label: string; optional?: boolean; htmlFor?: string }) {
+  return (
+    <label htmlFor={htmlFor} className="field-label">
+      {label}
+      {optional && <small> (optional)</small>}
+    </label>
+  );
+}
 
 export default ValuationForm;

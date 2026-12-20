@@ -24,9 +24,9 @@ const Footer: React.FC<FooterProps> = ({ showBrandLinks = true }) => {
   const locationLinks = CITY_PAGES.slice(0, 3);
   const brandLinks = [...BRAND_LINKS].sort((a, b) => a.order - b.order);
 
-  const headingClass = 'text-white font-black uppercase text-sm tracking-widest mb-4';
+  const headingClass = 'text-white font-semibold text-lg tracking-tight mb-4';
   const linkClass =
-    'inline-flex min-h-[36px] items-center gap-2 text-sm font-bold transition-all hover:text-brand-orange hover:translate-x-1';
+    'inline-flex min-h-[36px] items-center gap-2 text-sm font-medium transition-all hover:text-brand-orange hover:translate-x-1';
   const moreLinkClass =
     'mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-500/50 bg-white/5 px-3 text-xs font-semibold text-slate-300 transition-all hover:border-brand-orange hover:bg-white/10 hover:text-brand-orange';
   const Arrow = () => (
@@ -36,10 +36,10 @@ const Footer: React.FC<FooterProps> = ({ showBrandLinks = true }) => {
   );
 
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-b from-[#0b1328] via-[#0f172a] to-[#0b1328] text-slate-300">
+    <footer className="relative overflow-hidden bg-brand-dark text-slate-300">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-      <div className="relative container mx-auto px-4 py-14 lg:py-16">
+      <div className="relative mx-auto max-w-[1328px] px-5 lg:px-10 py-14 lg:py-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="sm:col-span-2 lg:col-span-3">
             <Link

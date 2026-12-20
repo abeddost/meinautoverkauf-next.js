@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import RatgeberWrapper from '@/components/RatgeberWrapper';
-import RouteHero from '@/components/RouteHero';
+import RatgeberContent from '@/page-components/Ratgeber';
+import { GuideIntro } from '@/components/MarketingIntros';
 
 export const metadata: Metadata = {
   title: 'Ratgeber: Gebrauchtwagen verkaufen – Alles was Sie wissen müssen',
@@ -12,13 +12,8 @@ export const metadata: Metadata = {
 export default function RatgeberRoute() {
   return (
     <>
-      <RouteHero
-        headline="Auto Ratgeber – Tipps, Checklisten & Wissen"
-        subheadline="Alles rund um Bewertung, Verkauf und Marktpreise"
-        accent="ratgeber"
-        headlineTag="h2"
-      />
-      <RatgeberWrapper />
+      <GuideIntro />
+      <RatgeberContent />
     </>
   );
 }

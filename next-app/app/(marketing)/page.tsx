@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import HomePageClient from '@/components/HomePageClient';
+import HomePageContent from '@/components/HomePage';
 import { HOME_FAQS } from '@/lib/faqContent';
 import { buildFaqPageSchema } from '@/lib/structuredData';
 
@@ -36,7 +36,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <HomePageClient />
+      <HomePageContent />
     </>
   );
 }

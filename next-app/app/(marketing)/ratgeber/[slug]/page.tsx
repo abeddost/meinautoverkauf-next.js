@@ -3,8 +3,7 @@ import { notFound } from 'next/navigation';
 import { GUIDE_CONTENT, getGuideBySlug, getGuidePath } from '@/lib/guideContent';
 import { buildFaqPageSchema } from '@/lib/structuredData';
 import { stripRichText } from '@/components/RichText';
-import RatgeberGuideWrapper from '@/components/RatgeberGuideWrapper';
-import RouteHero from '@/components/RouteHero';
+import RatgeberGuide from '@/page-components/RatgeberGuide';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.meinautoverkauf.de';
 
@@ -56,13 +55,7 @@ export default async function RatgeberGuideRoute({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <RouteHero
-        headline={guide.h1}
-        subheadline="Praxisleitfaden mit Checklisten, Preisfaktoren und klaren nächsten Schritten"
-        accent="ratgeber"
-        headlineTag="h2"
-      />
-      <RatgeberGuideWrapper slug={slug} />
+      <RatgeberGuide slug={slug} />
     </>
   );
 }

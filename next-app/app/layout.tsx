@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import './astra.css';
 import { buildLocalBusinessSchema, buildWebsiteSchema } from '@/lib/structuredData';
 
 // Switzer (Fontshare, ITF Free Font License, self-hosted). See app/fonts/Switzer-LICENSE.txt.
