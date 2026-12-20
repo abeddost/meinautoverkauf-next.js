@@ -36,8 +36,7 @@ const buildTextSvg = () => `
   <text class="headline" x="64" y="214">Auto online</text>
   <text class="headline" x="64" y="282">verkaufen –</text>
   <text class="headline" x="64" y="350">ohne Inserat</text>
-  <text class="subline" x="64" y="418">Kostenlos online bewerten,</text>
-  <text class="subline" x="64" y="456">Abmeldung inklusive.</text>
+  <text class="subline" x="64" y="420">Kostenlos online bewerten.</text>
   <text class="brand" x="64" y="566">MEINAUTOVERKAUF.DE</text>
 </svg>
 `;
