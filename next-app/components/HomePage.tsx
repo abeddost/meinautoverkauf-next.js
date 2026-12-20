@@ -57,7 +57,7 @@ export default function HomePage() {
         headlineTag="h1"
         subheadline="Autoankauf in Deutschland – Wir kaufen Ihr Auto zum fairen Preis"
         actions={[
-          { label: 'Auto bewerten', href: '/bewertung-starten' },
+          { label: 'Auto bewerten', opensBrandPicker: true },
           { label: 'Wie es funktioniert', href: '#evaluate' },
         ]}
         accent="home"

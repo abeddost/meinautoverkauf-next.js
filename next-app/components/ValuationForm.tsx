@@ -20,8 +20,8 @@ interface ValuationFormProps {
   onValuationComplete: (details: CarDetails, result: ValuationResult) => void;
   /** If provided, form will navigate to analyzing page with formData instead of calling API inline. */
   onValuationSubmit?: (formData: CarDetails) => void;
-  /** Open the "Alle Marken" list as soon as the form appears. */
-  openBrandPicker?: boolean;
+  /** Each time this number goes up, the "Alle Marken" list opens. */
+  brandPickerRequest?: number;
 }
 
 type FormPage = 1 | 2 | 3 | 4 | 5;
@@ -49,7 +49,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
   setActive,
   onValuationComplete,
   onValuationSubmit,
-  openBrandPicker = false,
+  brandPickerRequest = 0,
 }) => {
   const [loading, setLoading] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState('Berechnung läuft …');
@@ -160,12 +160,12 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
   }, [ensureOptionsLoaded, optionsData, optionsLoading]);
 
   useEffect(() => {
-    if (!openBrandPicker) return;
+    if (!brandPickerRequest) return;
     handleOptionsIntent();
     setPicker('brand');
-    // Only on first mount: the visitor came here to pick a brand.
+    // Runs only when a hero button asks for the list, not when options load.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [brandPickerRequest]);
 
   // Object URLs for photo preview thumbnails (revoke on cleanup)
   useEffect(() => {
