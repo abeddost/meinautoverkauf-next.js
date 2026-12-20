@@ -3,6 +3,7 @@
 import React from 'react';
 import DesignerCredit from '@/components/DesignerCredit';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { COOKIE_SETTINGS_OPEN_EVENT } from '@/lib/consent';
 import { CITY_PAGES } from '@/lib/cityPages';
 import { BRAND_LINKS, MARKEN_OVERVIEW_PATH } from '@/lib/brandLinks';
@@ -12,6 +13,7 @@ interface FooterProps {
 }
 
 const Footer: React.FC<FooterProps> = ({ showBrandLinks = true }) => {
+  const isHomepage = usePathname() === '/';
   const currentYear = new Date().getFullYear();
 
   const serviceLinks = [
@@ -66,11 +68,13 @@ const Footer: React.FC<FooterProps> = ({ showBrandLinks = true }) => {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               Wir vereinfachen den Autoverkauf für Privatpersonen – transparent, nachvollziehbar und mit marktgerechten Preisen.
             </p>
-            <address className="mt-5 not-italic text-sm leading-relaxed text-slate-300">
-              Autohaus HF – Inhaber Idris Sarwari
-              <br />
-              Am Kümmerling 41a, 55294 Bodenheim
-            </address>
+            {!isHomepage && (
+              <address className="mt-5 not-italic text-sm leading-relaxed text-slate-300">
+                Autohaus HF – Inhaber Idris Sarwari
+                <br />
+                Am Kümmerling 41a, 55294 Bodenheim
+              </address>
+            )}
             <p className="mt-4 text-sm">
               <a href="tel:+491782415897" className="tnum text-base font-black text-white hover:text-brand-orange transition-colors">
                 0178 2415897
