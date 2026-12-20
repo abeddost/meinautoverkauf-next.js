@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 
 import FAQSection from '@/components/FAQSection';
+import ValuationBand from '@/components/ValuationBand';
 import { renderRichText } from '@/components/RichText';
 import { GUIDE_CONTENT_BY_SLUG, getGuideBySlug, getGuidePath } from '@/lib/guideContent';
 
@@ -248,6 +249,8 @@ const RatgeberGuidePage: React.FC<Props> = ({
               {guide.h1}
             </h1>
             <p className="text-lg text-slate-600 font-medium leading-relaxed mb-8">{guide.intro}</p>
+
+            <ValuationBand layout="inline" align="start" />
 
             <div className="bg-gradient-to-br from-slate-50 to-white border border-slate-100 rounded-3xl p-8 shadow-sm">
               <h2 className="text-lg font-black text-brand-dark mb-5">Kurzüberblick</h2>

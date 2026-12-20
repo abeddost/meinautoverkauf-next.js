@@ -206,6 +206,31 @@
   font-weight: 450;
   letter-spacing: -0.01em;
 }
+/* The valuation form on pages without the photo hero (components/ValuationBand). */
+.valuation-band {
+  background: var(--warm);
+  padding-block: clamp(32px, 5vw, 56px);
+}
+.valuation-band-inner,
+.valuation-inline {
+  --selector: min(520px, 100%);
+  display: flex;
+  justify-content: center;
+}
+:is(.valuation-band-inner, .valuation-inline)[data-align='start'] {
+  justify-content: flex-start;
+}
+.valuation-inline {
+  margin-block: 32px 40px;
+}
+:is(.valuation-band, .valuation-inline) :is(.brand-card, .valuation-card) {
+  width: min(520px, 100%);
+  margin-top: 0;
+}
+.valuation-inline .brand-card {
+  border: 1px solid var(--rule);
+  box-shadow: none;
+}
 .courtyard:not([data-page='home']) .pitch :is(h1, h2) {
   font-size: clamp(34px, 3vw, 46px);
   line-height: 1.08;
@@ -752,7 +777,7 @@ html:has(.vehicle-picker[open]) {
 
 /* Editorial sections */
 .astra-home section:not(.courtyard) h2,
-.page-intro h2,
+.page-intro h2:not(:where(.valuation-band, .valuation-inline) *),
 .page-content h1 {
   text-wrap: balance;
   font-size: clamp(32px, 3.05vw, 44px);
@@ -761,7 +786,7 @@ html:has(.vehicle-picker[open]) {
   line-height: 1.1;
 }
 .astra-home section:not(.courtyard, .faq) p,
-.page-intro p {
+.page-intro p:not(:where(.valuation-band, .valuation-inline) *) {
   margin-top: 20px;
   font-size: clamp(16px, 1.3vw, 18px);
   line-height: 1.5;
@@ -851,16 +876,16 @@ html:has(.vehicle-picker[open]) {
 .sell-intro h1 {
   text-wrap: balance;
 }
-.sell-intro .astra-button {
+.sell-intro .astra-button:not(:where(.valuation-band, .valuation-inline) *) {
   margin-top: 28px;
 }
-.sell-intro li {
+.sell-intro li:not(:where(.valuation-band, .valuation-inline) *) {
   display: flex;
   gap: 20px;
   padding-block: 22px;
   border-top: 1px solid var(--rule);
 }
-.sell-intro li:last-child {
+.sell-intro li:last-child:not(:where(.valuation-band, .valuation-inline) *) {
   border-bottom: 1px solid var(--rule);
 }
 .intro-photo {
@@ -909,18 +934,18 @@ html:has(.vehicle-picker[open]) {
   border-top: 1px solid var(--rule);
   padding-top: 24px;
 }
-.sell-intro li > span,
+.sell-intro li > span:not(:where(.valuation-band, .valuation-inline) *),
 .guide-feature div > span:first-child {
   color: #ae4100;
   font-weight: 585;
 }
-.sell-intro li h2 {
+.sell-intro li h2:not(:where(.valuation-band, .valuation-inline) *) {
   font-size: 22px;
   line-height: 1.2;
   letter-spacing: -0.03em;
   font-weight: 600;
 }
-.sell-intro li p {
+.sell-intro li p:not(:where(.valuation-band, .valuation-inline) *) {
   margin-top: 8px;
 }
 .intro-below table {
@@ -1019,11 +1044,11 @@ html:has(.vehicle-picker[open]) {
     gap: 32px;
     padding-block: 38px;
   }
-  .sell-intro .astra-button {
+  .sell-intro .astra-button:not(:where(.valuation-band, .valuation-inline) *) {
     width: 100%;
     margin-top: 24px;
   }
-  .sell-intro li {
+  .sell-intro li:not(:where(.valuation-band, .valuation-inline) *) {
     padding-block: 18px;
     gap: 14px;
   }

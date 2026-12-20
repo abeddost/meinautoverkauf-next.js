@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MODEL_OVERVIEW_PATH, MODEL_SEO_PAGES } from '@/lib/modelSeoPages';
+import ValuationBand from '@/components/ValuationBand';
 
 const ORDERED_MODEL_LINKS = [...MODEL_SEO_PAGES].sort((a, b) => a.order - b.order);
 
@@ -24,6 +25,8 @@ export default function ModelleRoute() {
             Hier finden Sie unsere vertieften Modellseiten mit konkreten Schwachstellen, Verkaufszeitpunkten und Preislogik für den Autoankauf.
           </p>
         </div>
+
+        <ValuationBand layout="inline" />
 
         <nav aria-label="Modellseiten" className="max-w-4xl mx-auto mb-10">
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">

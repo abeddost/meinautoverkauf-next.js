@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BRAND_LINKS, MARKEN_OVERVIEW_PATH } from '@/lib/brandLinks';
 import { SERVICE_LANDINGS } from '@/lib/serviceLandingContent';
+import ValuationBand from '@/components/ValuationBand';
 
 const ORDERED_BRAND_LINKS = [...BRAND_LINKS].sort((a, b) => a.order - b.order);
 
@@ -25,6 +26,8 @@ export default function MarkenRoute() {
             Nutzen Sie unsere markenspezifischen Ankaufseiten für eine schnelle und passende Verkaufsorientierung.
           </p>
         </div>
+
+        <ValuationBand layout="inline" />
 
         <nav aria-label="Markenseiten" className="max-w-4xl mx-auto">
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

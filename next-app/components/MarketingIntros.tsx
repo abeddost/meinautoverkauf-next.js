@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow } from './Arrow';
+import ValuationBand from './ValuationBand';
 
 const steps = [
   ['Online bewerten', 'Sie geben Ihre Fahrzeugdaten ein und sehen eine erste Preisspanne.'],
@@ -25,9 +26,7 @@ export function SellIntro() {
         <div>
           <h1>Auto verkaufen in ganz Deutschland.</h1>
           <p>Erfahren Sie kostenlos, was Ihr Auto wert ist. Ob Sie verkaufen, entscheiden Sie nach der Prüfung vor Ort.</p>
-          <Link className="astra-button" href="/auto-bewerten">
-            Auto bewerten <Arrow />
-          </Link>
+          <ValuationBand layout="inline" align="start" />
         </div>
         <ol aria-label="Ablauf des Verkaufs">
           {steps.map(([title, copy], i) => (
@@ -104,6 +103,7 @@ export function GuideIntro() {
     <section className="page-intro astra-wrap intro-below guide-intro">
       <h1>Ratgeber</h1>
       <p>Tipps und Checklisten für Ihren Autoverkauf.</p>
+      <ValuationBand layout="inline" align="start" />
       <Link href="/ratgeber/unterlagen-autoverkauf-checkliste" className="guide-feature">
         <Image
           src="/hero/courtyard.webp"
