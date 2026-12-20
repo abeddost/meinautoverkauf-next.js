@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import Hero, { type HeroAction } from '@/components/Hero';
+import Hero from '@/components/Hero';
 import type { CarDetails, ValuationResult } from '@/types';
 import { savePartialLead } from '@/lib/supabaseFunctions';
 import { consumePendingPhotoPromise } from '@/lib/pendingPhotoUpload';
@@ -12,8 +12,6 @@ interface RouteHeroProps {
   subheadline: string;
   accent: 'home' | 'bewerten' | 'verkaufen' | 'vorteile' | 'ratgeber';
   headlineTag?: 'h1' | 'h2';
-  /** Links shown as buttons under the subheadline; the first is the main one. */
-  actions?: HeroAction[];
 }
 
 export default function RouteHero({
@@ -21,7 +19,6 @@ export default function RouteHero({
   subheadline,
   accent,
   headlineTag = 'h2',
-  actions,
 }: RouteHeroProps) {
   const router = useRouter();
 
@@ -86,7 +83,6 @@ export default function RouteHero({
       subheadline={subheadline}
       accent={accent}
       headlineTag={headlineTag}
-      actions={actions}
     />
   );
 }

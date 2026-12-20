@@ -147,7 +147,7 @@ export default function VehiclePicker({ mode, options, value, otherBrand, pick, 
     >
       <div>
         <div className="picker-heading">
-          <h2 id="picker-title">{brand ? 'Alle Marken' : 'Karosserieform'}</h2>
+          <h2 id="picker-title">{brand ? 'Ihre Fahrzeugmarke wählen' : 'Karosserieform'}</h2>
           <button type="button" aria-label="Schließen" onClick={dismiss}>
             <svg
               width="22"

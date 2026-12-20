@@ -4,7 +4,8 @@ import { Arrow } from './Arrow';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { requestBrandPicker } from '@/lib/brandPicker';
 
 const links = [
   ['/auto-bewerten', 'Bewertung'],
@@ -17,6 +18,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const router = useRouter();
   const close = () => setOpen(false);
   useEffect(close, [pathname]);
 
@@ -27,6 +29,12 @@ export default function Header() {
   ));
 
   const valuationHref = pathname === '/' || pathname === '/auto-bewerten' ? '#bewerten' : '/#bewerten';
+  // Opens the form's brand list; without JavaScript the link still leads to the form.
+  const openBrandPicker = (event: React.MouseEvent) => {
+    event.preventDefault();
+    close();
+    requestBrandPicker(() => router.push('/#bewerten'));
+  };
 
   return (
     <header
@@ -63,7 +71,7 @@ export default function Header() {
           </svg>
           <span>0178 2415897</span>
         </a>
-        <Link className="astra-button header-cta" href={valuationHref}>
+        <Link className="astra-button header-cta" href={valuationHref} onClick={openBrandPicker}>
           Auto verkaufen
         </Link>
         <button
@@ -90,7 +98,7 @@ export default function Header() {
       {open && <div className="mobile-shade" onClick={close} />}
       <nav id="mobile-nav" aria-label="Mobile Navigation" hidden={!open}>
         {navigation}
-        <Link className="astra-button" onClick={close} href={valuationHref}>
+        <Link className="astra-button" onClick={openBrandPicker} href={valuationHref}>
           JETZT BEWERTEN
         </Link>
       </nav>

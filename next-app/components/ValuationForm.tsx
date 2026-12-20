@@ -4,6 +4,7 @@ import Image from 'next/image';
 import React, { useState, useEffect, useRef, useLayoutEffect, useCallback } from 'react';
 import { Arrow } from './Arrow';
 import VehiclePicker, { BrandMark, QuickBrands, CarProfile } from './VehiclePicker';
+import { OPEN_BRAND_PICKER_EVENT, takePendingBrandPicker } from '@/lib/brandPicker';
 import { CarDetails, ValuationResult } from '@/types';
 import { getCarValuation, getValuationErrorMessage } from '@/geminiService';
 import { setPendingPhotoPromise } from '@/lib/pendingPhotoUpload';
@@ -20,8 +21,6 @@ interface ValuationFormProps {
   onValuationComplete: (details: CarDetails, result: ValuationResult) => void;
   /** If provided, form will navigate to analyzing page with formData instead of calling API inline. */
   onValuationSubmit?: (formData: CarDetails) => void;
-  /** Each time this number goes up, the "Alle Marken" list opens. */
-  brandPickerRequest?: number;
 }
 
 type FormPage = 1 | 2 | 3 | 4 | 5;
@@ -49,7 +48,6 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
   setActive,
   onValuationComplete,
   onValuationSubmit,
-  brandPickerRequest = 0,
 }) => {
   const [loading, setLoading] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState('Berechnung läuft …');
@@ -159,13 +157,18 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
     void ensureOptionsLoaded().catch(() => setOptionError(true));
   }, [ensureOptionsLoaded, optionsData, optionsLoading]);
 
+  // The header's "Auto verkaufen" button opens the brand list (see lib/brandPicker).
+  const handleOptionsIntentRef = useRef(handleOptionsIntent);
+  handleOptionsIntentRef.current = handleOptionsIntent;
   useEffect(() => {
-    if (!brandPickerRequest) return;
-    handleOptionsIntent();
-    setPicker('brand');
-    // Runs only when a hero button asks for the list, not when options load.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [brandPickerRequest]);
+    const openBrandPicker = () => {
+      handleOptionsIntentRef.current();
+      setPicker('brand');
+    };
+    if (takePendingBrandPicker()) openBrandPicker();
+    window.addEventListener(OPEN_BRAND_PICKER_EVENT, openBrandPicker);
+    return () => window.removeEventListener(OPEN_BRAND_PICKER_EVENT, openBrandPicker);
+  }, []);
 
   // Object URLs for photo preview thumbnails (revoke on cleanup)
   useEffect(() => {
@@ -682,7 +685,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
               setPicker('brand');
             }}
           >
-            Alle Marken <Arrow />
+            Auto bewerten <Arrow />
           </button>
         </>
       ) : (
