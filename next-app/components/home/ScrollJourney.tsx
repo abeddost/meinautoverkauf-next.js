@@ -4,10 +4,22 @@ import { useEffect, useRef } from 'react';
 import { Arrow } from '../Arrow';
 
 const steps = [
-  ['Fahrzeugdaten eingeben', 'Wählen Sie Marke und Modell aus. Ergänzen Sie Erstzulassung, Kilometerstand und Zustand. Fotos sind optional.'],
-  ['Preisspanne sehen', 'Sie erhalten direkt eine kostenlose, unverbindliche Einschätzung. So wissen Sie schon vor dem Termin, mit welchem Preis Sie rechnen können.'],
-  ['Termin auswählen', 'Buchen Sie online einen Termin zur Prüfung. Im Rhein-Main-Gebiet holen wir Ihr Auto nach Absprache auch bei Ihnen ab.'],
-  ['Angebot prüfen und verkaufen', 'Nach der gemeinsamen Prüfung nennen wir Ihnen den verbindlichen Preis. Nehmen Sie das Angebot an, unterschreiben Sie den Kaufvertrag und erhalten Ihr Geld.'],
+  [
+    'Fahrzeugdaten eingeben',
+    'Wählen Sie Marke und Modell aus. Ergänzen Sie Erstzulassung, Kilometerstand und Zustand. Fotos sind optional.',
+  ],
+  [
+    'Preisspanne sehen',
+    'Sie erhalten direkt eine kostenlose, unverbindliche Einschätzung. So wissen Sie schon vor dem Termin, mit welchem Preis Sie rechnen können.',
+  ],
+  [
+    'Termin auswählen',
+    'Buchen Sie online einen Termin zur Prüfung. Im Rhein-Main-Gebiet holen wir Ihr Auto nach Absprache auch bei Ihnen ab.',
+  ],
+  [
+    'Angebot prüfen und verkaufen',
+    'Nach der gemeinsamen Prüfung nennen wir Ihnen den verbindlichen Preis. Nehmen Sie das Angebot an, unterschreiben Sie den Kaufvertrag und erhalten Ihr Geld.',
+  ],
 ];
 
 // Each cubic has a linear y coordinate. The car follows the same curve as the lane markings.
@@ -15,7 +27,7 @@ const bends = [158, 91, 169, 102];
 const segment = 270;
 const route = bends.slice(1).reduce((path, x, i) => {
   const y = segment * i;
-  return path + ` C${bends[i]} ${y + segment / 3} ${x} ${y + segment * 2 / 3} ${x} ${y + segment}`;
+  return path + ` C${bends[i]} ${y + segment / 3} ${x} ${y + (segment * 2) / 3} ${x} ${y + segment}`;
 }, `M${bends[0]} 0`);
 
 function Road() {
@@ -36,8 +48,15 @@ function Road() {
           </radialGradient>
           <g id="tree">
             <circle cx="7" cy="10" r="20" fill="#3c4531" opacity=".13" />
-            <path d="M-20 1Q-23-8-16-11Q-16-19-7-19Q-1-24 6-19Q16-20 18-11Q24-6 20 2Q23 10 15 14Q13 23 3 20Q-5 25-12 18Q-22 16-19 9Q-25 5-20 1" fill="url(#canopy)" />
-            <path d="M-15-6Q-15-14-6-14L-9-10Q-6-14 3-13L-3-7L5-9L-3-3L-9-6L-16 0Z" fill="#fff" opacity=".18" />
+            <path
+              d="M-20 1Q-23-8-16-11Q-16-19-7-19Q-1-24 6-19Q16-20 18-11Q24-6 20 2Q23 10 15 14Q13 23 3 20Q-5 25-12 18Q-22 16-19 9Q-25 5-20 1"
+              fill="url(#canopy)"
+            />
+            <path
+              d="M-15-6Q-15-14-6-14L-9-10Q-6-14 3-13L-3-7L5-9L-3-3L-9-6L-16 0Z"
+              fill="#fff"
+              opacity=".18"
+            />
           </g>
         </defs>
         <use href="#drive-path" stroke="#edece7" strokeWidth="120" />
@@ -54,8 +73,8 @@ function Road() {
           <use href="#tree" transform="translate(178 270) scale(.56)" />
           <use href="#tree" transform="translate(48 439) scale(1.1)" />
           <use href="#tree" transform="translate(70 476) scale(.75)" />
-          <use href="#tree" transform="translate(222 688) scale(.75)" />
-          <use href="#tree" transform="translate(192 718) scale(1.1)" />
+          <use href="#tree" transform="translate(232 686) scale(.75)" />
+          <use href="#tree" transform="translate(207 723) scale(1.1)" />
         </g>
       </svg>
       <span className="drive-car" />
@@ -67,7 +86,8 @@ export default function ScrollJourney() {
   const journey = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = journey.current!;
+    const el = journey.current;
+    if (!el) return;
     const road = el.querySelector<HTMLElement>('.drive-road')!;
     const car = el.querySelector<HTMLElement>('.drive-car')!;
     const stops = Array.from(el.querySelectorAll('li'));
@@ -89,7 +109,9 @@ export default function ScrollJourney() {
       const x = bends[n] + dx * t * t * (3 - 2 * t);
       const slope = (6 * dx * t * (1 - t) * (bends.length - 1) * width) / (260 * height);
       car.style.transform = `translate(${((x - 23) * width) / 260}px, ${y}px) translate(-50%, -50%) rotate(${-Math.atan(slope)}rad)`;
-      stops.forEach(step => step.toggleAttribute('data-reached', reduced.matches || y + 6 >= step.offsetTop));
+      stops.forEach((step) =>
+        step.toggleAttribute('data-reached', reduced.matches || y + 6 >= step.offsetTop)
+      );
     }
 
     function schedule() {
@@ -121,7 +143,9 @@ export default function ScrollJourney() {
       <div className="drive-intro">
         <h2>So läuft der Verkauf ab</h2>
         <p>Vier Schritte bis zum Verkauf. Die ersten drei erledigen Sie bequem online.</p>
-        <a className="text-link" href="#bewerten">Fahrzeug bewerten <Arrow /></a>
+        <a className="text-link" href="#bewerten">
+          Fahrzeug bewerten <Arrow />
+        </a>
       </div>
       <div className="drive-stages" ref={journey}>
         <Road />

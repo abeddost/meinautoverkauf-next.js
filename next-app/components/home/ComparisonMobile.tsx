@@ -39,9 +39,9 @@ export default function ComparisonMobile({ columns, rows }: { columns: readonly 
       </div>
 
       <div className="mt-5 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white">
-        <div className="grid grid-cols-2 border-b border-slate-200 text-sm font-black">
-          <div className="px-4 py-3 text-brand-dark">{columns[other]}</div>
-          <div className="bg-orange-50 px-4 py-3 text-brand-orange-contrast">{columns[2]}</div>
+        <div className="grid grid-cols-2 border-b border-slate-200 text-sm font-black max-[375px]:text-[13px]">
+          <div className="px-4 py-3 text-brand-dark max-[375px]:px-2">{columns[other]}</div>
+          <div className="bg-orange-50 px-4 py-3 text-brand-orange-contrast max-[375px]:px-2">{columns[2]}</div>
         </div>
         {/* the right half is tinted all the way down, so the Meinautoverkauf column reads as one */}
         <dl className="bg-[linear-gradient(to_right,transparent_50%,#fff7ed_50%)]">

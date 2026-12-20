@@ -11,9 +11,16 @@ Shared layout rules live in `app/astra.css`. The admin interface uses its own la
   Treat the images in `public/hero` as illustrative. They do not document the
   dealership or its inventory. The car sits on the right so that the desktop
   headline and controls remain on a light background.
-- `components/HomePage.tsx` contains the sales accordion,
-  comparison, FAQ and final link back to the form. The compact comparison on
-  phones lives in `components/home/ComparisonMobile.tsx`.
+- `components/HomePage.tsx` assembles the homepage. Page-specific rules live in
+  `app/homepage.css`. The interactive sections live in `components/home/`.
+- `ScrollJourney` uses the road’s Bézier curves for the car position. Reduced
+  motion keeps the car still and all four checkpoints visible.
+- `ValuationGuide` and the damage section share the two views in `VehicleArt`.
+  Only the valuation form requests a price estimate.
+- `CityMap` uses the links in `lib/cityPages.ts` and coordinates in `lib/cityGeo.ts`.
+  The local Germany outline in `public/home/germany.svg` is adapted from
+  [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 1:50m
+  country boundaries. The map makes no external requests.
 - `components/MarketingIntros.tsx` contains the entrances to Verkaufen, Vorteile
   and Ratgeber. Guide links lead directly to the article.
 

@@ -65,8 +65,13 @@ export default function HomePage() {
         <div className="astra-wrap editorial-split">
           <h2>Warum Meinautoverkauf.de?</h2>
           <div>
-            <p>Sie sparen sich das Inserat, die Anrufe und die Probefahrten mit fremden Interessenten. Wir kaufen Ihr Auto direkt und kümmern uns um die Abmeldung.</p>
-            <Link className="text-link" href="/auto-verkaufen">Mehr zum Verkauf <Arrow /></Link>
+            <p>
+              Wir kaufen Ihr Auto direkt, vom Kleinwagen bis zum Oldtimer. Sie sparen sich das Inserat, Anrufe
+              von Interessenten und Probefahrten. Bei Fragen erreichen Sie uns persönlich.
+            </p>
+            <Link className="text-link" href="/auto-verkaufen">
+              Mehr zum Verkauf <Arrow />
+            </Link>
           </div>
         </div>
       </section>
@@ -74,8 +79,8 @@ export default function HomePage() {
       <section id="vorteile" className="astra-wrap home-compare">
         <h2>Wo lohnt sich der Verkauf?</h2>
         <p>
-          Privat erzielen Sie oft den höchsten Preis. Vergleichen Sie, wie viel Zeit Sie dafür brauchen und wer
-          sich um die Abwicklung kümmert.
+          Privat erzielen Sie oft den höchsten Preis. Vergleichen Sie, wie viel Zeit Sie dafür brauchen und
+          wer sich um die Abwicklung kümmert.
         </p>
         {/* Tablet and desktop: one table */}
         <div className="mt-10 hidden md:block overflow-hidden rounded-2xl border border-slate-200 bg-white">
@@ -139,9 +144,18 @@ export default function HomePage() {
       <section className="astra-wrap editorial-split home-damage" id="motorschaden">
         <div>
           <h2>Was ist Ihr Auto mit Motorschaden noch wert?</h2>
-          <p>Auch wenn der Motor streikt, können Karosserie, Getriebe und andere Teile noch wertvoll sein. Für ältere Modelle kommt auch ein Verkauf für den Export infrage.</p>
-          <p>Wir kaufen Unfallwagen, Autos ohne TÜV und nicht fahrbereite Fahrzeuge. Beschreiben Sie den Defekt im Formular und ergänzen Sie nach Möglichkeit Fotos.</p>
-          <Link className="text-link" href="/defektes-auto-verkaufen">Defektes Auto verkaufen <Arrow /></Link>
+          <p>
+            Auch wenn der Motor streikt, können Karosserie, Getriebe und andere Teile noch wertvoll sein. Für
+            ältere Modelle kommt auch ein Verkauf für den Export infrage.
+          </p>
+          <p>
+            Wir kaufen Unfallwagen, <Link href="/ratgeber/autoankauf-ohne-tuev">Autos ohne TÜV</Link> und
+            nicht fahrbereite Fahrzeuge. Beschreiben Sie den Defekt im Formular und ergänzen Sie nach
+            Möglichkeit Fotos.
+          </p>
+          <Link className="text-link" href="/defektes-auto-verkaufen">
+            Defektes Auto verkaufen <Arrow />
+          </Link>
         </div>
         <VehicleArt service />
       </section>
@@ -150,13 +164,21 @@ export default function HomePage() {
         <div className="astra-wrap editorial-split">
           <div>
             <h2>Vom Angebot bis zur Abmeldung</h2>
-            <p>Die Online-Bewertung dient Ihrer Orientierung. Vor Ort prüfen wir das Auto gemeinsam, erklären Ihnen den Kaufpreis und beantworten Ihre Fragen. Erst dann entscheiden Sie.</p>
-            <Link className="text-link" href="/ratgeber/unterlagen-autoverkauf-checkliste">Welche Unterlagen brauche ich? <Arrow /></Link>
+            <p>
+              Die Online-Bewertung dient Ihrer Orientierung. Vor Ort prüfen wir das Auto gemeinsam, erklären
+              Ihnen den Kaufpreis und beantworten Ihre Fragen. Erst dann entscheiden Sie.
+            </p>
+            <Link className="text-link" href="/ratgeber/unterlagen-autoverkauf-checkliste">
+              Welche Unterlagen brauche ich? <Arrow />
+            </Link>
           </div>
           <dl id="versprechen">
             <div>
               <dt>Kaufvertrag</dt>
-              <dd>Wir halten den vereinbarten Preis und den Zustand des Autos schriftlich fest. Sie erhalten eine Kopie für Ihre Unterlagen.</dd>
+              <dd>
+                Wir halten den vereinbarten Preis und den Zustand des Autos schriftlich fest. Sie erhalten
+                eine Kopie für Ihre Unterlagen.
+              </dd>
             </div>
             <div>
               <dt>Auszahlung</dt>
@@ -164,7 +186,10 @@ export default function HomePage() {
             </div>
             <div>
               <dt>Abmeldung</dt>
-              <dd>Wir melden Ihr Fahrzeug kostenlos bei der Zulassungsstelle ab. Den Behördengang können Sie sich sparen.</dd>
+              <dd>
+                Wir melden Ihr Fahrzeug kostenlos bei der Zulassungsstelle ab. Den Behördengang können Sie
+                sich sparen.
+              </dd>
             </div>
           </dl>
         </div>
