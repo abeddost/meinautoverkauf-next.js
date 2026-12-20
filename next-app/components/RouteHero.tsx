@@ -12,6 +12,8 @@ interface RouteHeroProps {
   subheadline: string;
   accent: 'home' | 'bewerten' | 'verkaufen' | 'vorteile' | 'ratgeber';
   headlineTag?: 'h1' | 'h2';
+  /** Small uppercase label above the headline. */
+  eyebrow?: string;
 }
 
 export default function RouteHero({
@@ -19,6 +21,7 @@ export default function RouteHero({
   subheadline,
   accent,
   headlineTag = 'h2',
+  eyebrow,
 }: RouteHeroProps) {
   const router = useRouter();
 
@@ -83,6 +86,7 @@ export default function RouteHero({
       subheadline={subheadline}
       accent={accent}
       headlineTag={headlineTag}
+      eyebrow={eyebrow}
     />
   );
 }
