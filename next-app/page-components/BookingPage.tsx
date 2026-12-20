@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Header from '@/components/Header';
+import { CourtyardPage } from '@/components/Courtyard';
 import { useRouter } from 'next/navigation';
 import BookingStep from '@/components/BookingStep';
 import Footer from '@/components/Footer';
@@ -58,23 +59,21 @@ const BookingPage: React.FC = () => {
   return (
     <div className="astra funnel min-h-screen text-brand-dark flex flex-col">
       <Header />
-      <main className="flex-grow py-3 sm:py-6 lg:py-5 px-4 sm:px-5 lg:px-6">
-        <div className="container mx-auto px-0 sm:px-2 py-3 sm:py-6 lg:py-7">
-          <BookingStep
-            estimationId={estimationId}
-            onComplete={() => router.replace('/vielen-dank')}
-            onBack={() => {
-              if (typeof window !== 'undefined') {
-                sessionStorage.setItem(
-                  'valuation_result',
-                  JSON.stringify({ carDetails, valuation, estimationId }),
-                );
-              }
-              router.replace('/bewertung-ergebnis');
-            }}
-          />
-        </div>
-      </main>
+      <CourtyardPage booking>
+        <BookingStep
+          estimationId={estimationId}
+          onComplete={() => router.replace('/vielen-dank')}
+          onBack={() => {
+            if (typeof window !== 'undefined') {
+              sessionStorage.setItem(
+                'valuation_result',
+                JSON.stringify({ carDetails, valuation, estimationId }),
+              );
+            }
+            router.replace('/bewertung-ergebnis');
+          }}
+        />
+      </CourtyardPage>
       <Footer showBrandLinks={false} />
     </div>
   );

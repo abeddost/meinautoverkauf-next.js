@@ -59,5 +59,9 @@ export default function CityPageWrapper({ slug }: Props) {
   const componentName = slug as ComponentName;
   const CityPage = components[componentName];
   if (!CityPage) return null;
-  return <CityPage onCtaClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />;
+  return (
+    <div className="city-content">
+      <CityPage onCtaClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+    </div>
+  );
 }

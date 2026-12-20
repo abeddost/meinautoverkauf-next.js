@@ -5,7 +5,7 @@ import ValuationForm from './ValuationForm';
 import { useValuationRouting } from './useValuationRouting';
 
 /**
- * The valuation form (brand box first, then the five steps) for pages
+ * The five-step valuation form for pages
  * without the photo hero. "band" is a full-width section; "inline" sits
  * inside the page's own content column.
  */

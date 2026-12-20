@@ -22,8 +22,15 @@ export default function Header() {
   const close = () => setOpen(false);
   useEffect(close, [pathname]);
 
+  const inValuation = ['/bewertung-laeuft', '/bewertung-ergebnis', '/termin-buchen'].includes(pathname);
+
   const navigation = links.map(([href, label]) => (
-    <Link key={href} href={href} onClick={close} aria-current={pathname === href ? 'page' : undefined}>
+    <Link
+      key={href}
+      href={href}
+      onClick={close}
+      aria-current={pathname === href ? 'page' : inValuation && href === '/auto-bewerten' ? 'location' : undefined}
+    >
       {label}<Arrow />
     </Link>
   ));

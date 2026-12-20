@@ -8,18 +8,9 @@ export const metadata: Metadata = {
 
 export default function DatenschutzPage() {
   return (
-    <div className="bg-white relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute -top-32 -right-24 w-[520px] h-[520px] bg-gradient-to-br from-orange-200/60 to-transparent rounded-full blur-3xl" />
-        <div className="absolute top-[20%] -left-40 w-[520px] h-[520px] bg-gradient-to-tr from-blue-200/60 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-[12%] right-[12%] w-80 h-80 bg-orange-300/40 rounded-full blur-2xl" />
-        <div className="absolute bottom-24 left-[10%] w-24 h-24 bg-blue-200/50 rounded-full blur-xl" />
-        <div className="absolute top-28 right-[18%] w-72 h-72 border-4 border-orange-200/40 rounded-full" />
-        <div className="absolute top-[55%] left-[6%] w-40 h-40 border-2 border-blue-200/40 rounded-full" />
-      </div>
-
-      <div className="container mx-auto px-4 py-16 lg:py-24 max-w-4xl relative z-10">
-        <div className="bg-white/90 backdrop-blur rounded-[2.5rem] p-8 lg:p-12 shadow-xl border border-slate-100">
+    <div className="legal-page">
+      <div className="container mx-auto px-4 py-10 lg:py-16 max-w-4xl">
+        <div className="bg-white rounded-2xl p-5 sm:p-8 lg:p-12 shadow-sm border border-slate-100">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark mb-8">
             Datenschutzerklärung
           </h1>

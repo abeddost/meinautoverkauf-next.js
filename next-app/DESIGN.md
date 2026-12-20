@@ -32,6 +32,12 @@ Shared layout rules live in `app/astra.css`. The admin interface uses its own la
 - `components/ValuationForm.tsx` holds the five steps, optional details,
   free-text alternatives, local photo previews and validation. The step
   illustrations come from `public/form-elements` and `public/elements`.
+  Brand, model and first registration are step one. Selecting a model
+  reveals the optional engine field.
+- `components/Courtyard.tsx` shares the photo across the hero, valuation
+  results and booking. Result and appointment styles live in `app/valuation.css`.
+  The calendar advances five days at a time in German local dates. Keep all
+  appointment times accessible through "Alle Uhrzeiten".
 - `components/RouteHero.tsx` handles submission on both the homepage and
   valuation landing pages. Keep the existing field values and session keys
   in sync with analysis, results and booking.

@@ -90,7 +90,8 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
     if (bounds.top < 88 || bounds.bottom > window.innerHeight || !active) {
       const hero = target.closest('.courtyard');
       const fits = hero && hero.clientHeight + 88 <= window.innerHeight;
-      (active && !fits ? target : hero)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      const scrollTarget = hero && (!active || fits) ? hero : target;
+      scrollTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }, [active, currentPage]);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -383,7 +384,12 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
       setFieldError('model', '');
     }
     setPicker(null);
-    setActive(true);
+    setCurrentPage(1);
+    setActive(false);
+    // The header can open the picker even while the form is off screen.
+    if (picker === 'brand') {
+      requestAnimationFrame(() => panel.current?.scrollIntoView({ block: 'nearest' }));
+    }
   };
 
   const updatePhotos = (files: File[], error = '') => {
@@ -461,6 +467,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
     });
     if (focusFirstError(errors)) return;
     setSubmitError('');
+    setActive(true);
     setCurrentPage((prev) => (prev < 5 ? ((prev + 1) as FormPage) : prev));
   };
 
@@ -468,6 +475,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
     setSubmitError('');
     setSubmitAttempted(false);
     setContactValidationEnabled(false);
+    if (currentPage === 2) setActive(false);
     setCurrentPage((prev) => (prev > 1 ? ((prev - 1) as FormPage) : prev));
   };
 
@@ -672,676 +680,682 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
           </button>
         </p>
       )}
-      {!active ? (
+      {currentPage === 1 ? (
         <>
-          <h2 tabIndex={-1}>Fahrzeugmarke wählen und kostenlos bewerten</h2>
-          <QuickBrands pick={selectBrand} />
-          <button
-            type="button"
-            className="astra-button"
-            aria-haspopup="dialog"
-            onClick={() => {
-              handleOptionsIntent();
-              setPicker('brand');
-            }}
-          >
-            Auto bewerten <Arrow />
-          </button>
-        </>
-      ) : (
-        <>
+          <h2 tabIndex={-1}>Kostenlose Autobewertung</h2>
           <div className="step-nav">
-            <button type="button" onClick={() => (currentPage === 1 ? setActive(false) : prevPage())}>
-              <Arrow /> Zurück
-            </button>
-            <span>
-              Schritt {currentPage} von {steps.length}
+            <span>Schritt 1 von {steps.length}</span>
+            <span className="estimate-time">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+              2 Min.
             </span>
           </div>
-          <div className="step-track" aria-hidden="true">
-            {steps.map(({ label }, i) => (
-              <span key={label} data-filled={i < currentPage} />
-            ))}
-          </div>
-          <div className="step-title">
-            <h2 tabIndex={-1} aria-live="polite">
-              {step.label}
-            </h2>
-            <Image unoptimized key={step.icon} src={step.icon} alt="" width="68" height="68" />
-          </div>
-          <form onSubmit={handleSubmit} noValidate>
-            {currentPage === 1 && (
-              <div className="valuation-fields" key={currentPage}>
-                <div className="relative">
-                  <StepLabel label="Automarke" htmlFor="form-brand" />
-                  <button
-                    id="form-brand"
-                    type="button"
-                    className="astra-field dropdown"
-                    aria-haspopup="dialog"
-                    onClick={() => setPicker('brand')}
-                  >
+        </>
+      ) : (
+        <div className="step-nav">
+          <button type="button" onClick={prevPage}>
+            <Arrow /> Zurück
+          </button>
+          <span>Schritt {currentPage} von {steps.length}</span>
+        </div>
+      )}
+      <div className="step-track" aria-hidden="true">
+        {steps.map(({ label }, i) => (
+          <span key={label} data-filled={i < currentPage} />
+        ))}
+      </div>
+      {currentPage > 1 && (
+        <div className="step-title">
+          <h2 tabIndex={-1} aria-live="polite">{step.label}</h2>
+          <Image unoptimized key={step.icon} src={step.icon} alt="" width="68" height="68" />
+        </div>
+      )}
+      <form onSubmit={handleSubmit} noValidate>
+        {currentPage === 1 && (
+          <div className="valuation-fields vehicle-start" key={currentPage}>
+            <fieldset className="start-brand">
+              <legend className="field-label">Automarke</legend>
+              <QuickBrands pick={selectBrand} selected={formData.brand} />
+              <button
+                id="form-brand"
+                type="button"
+                className="astra-field dropdown"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  handleOptionsIntent();
+                  setPicker('brand');
+                }}
+                data-invalid={shouldShowError('brand') && !brandIsOther}
+                aria-describedby={shouldShowError('brand') && !brandIsOther ? 'err-brand' : undefined}
+              >
+                {!formData.brand && !brandIsOther ? (
+                  <>
+                    <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <circle cx="10.5" cy="10.5" r="7.5" /><path d="m16 16 6 6" />
+                    </svg>
+                    Alle Marken durchsuchen
+                  </>
+                ) : (
+                  <>
                     <BrandMark brand={formData.brand} />
                     {brandIsOther ? 'Andere Marke' : formData.brand}
-                  </button>
-                  {!brandIsOther && renderError('brand')}
-                </div>
-                {brandIsOther && (
-                  <div className="relative">
-                    <StepLabel label="Marke eingeben" htmlFor="form-brand-custom" />
-                    <input
-                      id="form-brand-custom"
-                      name="brand"
-                      aria-invalid={shouldShowError('brand')}
-                      aria-describedby={shouldShowError('brand') ? 'err-brand' : undefined}
-                      type="text"
-                      value={formData.brand}
-                      onChange={handleSelectChange}
-                      onBlur={() => {
-                        trimFieldOnBlur('brand');
-                        handleBlur('brand');
-                      }}
-                      maxLength={40}
-                      autoComplete="off"
-                      autoFocus
-                      required
-                      placeholder="z. B. Trabant, NSU, Borgward"
-                      className={inputClass}
-                    />
-                    {renderError('brand')}
-                  </div>
+                  </>
                 )}
-                <div className="relative">
-                  <StepLabel label={modelIsOther ? 'Modell eingeben' : 'Modellreihe'} htmlFor="form-model" />
-                  {modelIsOther ? (
-                    <input
-                      id="form-model"
-                      name="model"
-                      aria-invalid={shouldShowError('model')}
-                      aria-describedby={shouldShowError('model') ? 'err-model' : undefined}
-                      type="text"
-                      value={formData.model}
-                      onChange={handleSelectChange}
-                      onBlur={() => {
-                        trimFieldOnBlur('model');
-                        handleBlur('model');
-                      }}
-                      maxLength={40}
-                      autoComplete="off"
-                      autoFocus={!brandIsOther}
-                      required
-                      placeholder="z. B. Prinz 4, Isabella"
-                      className={inputClass}
-                    />
-                  ) : (
-                    <select
-                      id="form-model"
-                      name="model"
-                      aria-invalid={shouldShowError('model')}
-                      aria-describedby={shouldShowError('model') ? 'err-model' : undefined}
-                      value={formData.model}
-                      onChange={handleSelectChange}
-                      onBlur={() => handleBlur('model')}
-                      onFocus={handleOptionsIntent}
-                      onTouchStart={handleOptionsIntent}
-                      disabled={!formData.brand || !optionsReady}
-                      required
-                      className={selectClass}
-                    >
-                      <option value="">
-                        {!optionsReady
-                          ? 'Optionen werden geladen…'
-                          : formData.brand
-                            ? 'Modell wählen…'
-                            : 'Wähle zuerst die Marke'}
-                      </option>
-                      {formData.brand &&
-                        availableModels.map((m) => (
-                          <option key={m} value={m}>
-                            {m}
-                          </option>
-                        ))}
-                      {formData.brand && optionsReady && <option value={OTHER_MODEL}>Anderes Modell</option>}
-                    </select>
-                  )}
-                  {renderError('model')}
-                </div>
-                {modelIsOther && !brandIsOther && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setModelIsOther(false);
-                      setFormData((prev) => ({ ...prev, model: '', variant: '' }));
-                      setFieldError('model', '');
-                    }}
-                    className="-mt-1 ml-1 justify-self-start text-xs font-semibold text-[#004d7c] underline underline-offset-2 hover:text-brand-orange"
-                  >
-                    Zurück zur Modellliste
-                  </button>
-                )}
-                <div className="relative">
-                  <StepLabel label="Variante / Motor" optional htmlFor="form-variant" />
-                  <input
-                    id="form-variant"
-                    name="variant"
-                    type="text"
-                    value={formData.variant}
-                    onChange={handleSelectChange}
-                    onBlur={() => trimFieldOnBlur('variant')}
-                    list={variantSuggestions.length > 0 ? 'form-variant-options' : undefined}
-                    disabled={!formData.model.trim()}
-                    maxLength={40}
-                    autoComplete="off"
-                    placeholder={
-                      !formData.model
-                        ? 'Zuerst Modell wählen'
-                        : variantSuggestions.length > 0
-                          ? `z. B. ${variantSuggestions.slice(0, 2).join(', ')}`
-                          : 'z. B. 320d, 1.6 TDI'
-                    }
-                    className={inputClass}
-                  />
-                  {variantSuggestions.length > 0 && (
-                    <datalist id="form-variant-options">
-                      {variantSuggestions.map((v) => (
-                        <option key={v} value={v} />
-                      ))}
-                    </datalist>
-                  )}
-                </div>
-                <div className="relative">
-                  <StepLabel label="Erstzulassung" htmlFor="form-year" />
-                  <select
-                    id="form-year"
-                    name="year"
-                    aria-invalid={shouldShowError('year')}
-                    aria-describedby={shouldShowError('year') ? 'err-year' : undefined}
-                    value={formData.year}
-                    onChange={handleSelectChange}
-                    onBlur={() => handleBlur('year')}
-                    onFocus={handleOptionsIntent}
-                    onTouchStart={handleOptionsIntent}
-                    required
-                    className={selectClass}
-                  >
-                    <option value="">{optionsReady ? 'Jahr wählen…' : 'Optionen werden geladen…'}</option>
-                    {years.map((y) => (
-                      <option key={y} value={y}>
-                        {y}
-                      </option>
-                    ))}
-                  </select>
-                  {renderError('year')}
-                </div>
+              </button>
+              {!brandIsOther && renderError('brand')}
+            </fieldset>
+            {brandIsOther && (
+              <div className="start-custom">
+                <StepLabel label="Marke eingeben" htmlFor="form-brand-custom" />
+                <input
+                  id="form-brand-custom"
+                  name="brand"
+                  aria-invalid={shouldShowError('brand')}
+                  aria-describedby={shouldShowError('brand') ? 'err-brand' : undefined}
+                  type="text"
+                  value={formData.brand}
+                  onChange={handleSelectChange}
+                  onBlur={() => {
+                    trimFieldOnBlur('brand');
+                    handleBlur('brand');
+                  }}
+                  maxLength={40}
+                  autoComplete="off"
+                  autoFocus
+                  required
+                  placeholder="z. B. Trabant, NSU, Borgward"
+                  className={inputClass}
+                />
+                {renderError('brand')}
               </div>
             )}
-
-            {currentPage === 2 && (
-              <div className="valuation-fields" key={currentPage}>
-                <div className="relative">
-                  <StepLabel label="Motorleistung" htmlFor="form-power" />
-                  <select
-                    id="form-power"
-                    name="power"
-                    aria-invalid={shouldShowError('power')}
-                    aria-describedby={shouldShowError('power') ? 'err-power' : undefined}
-                    value={formData.power}
-                    onChange={handleSelectChange}
-                    onBlur={() => handleBlur('power')}
-                    onFocus={handleOptionsIntent}
-                    onTouchStart={handleOptionsIntent}
-                    required
-                    className={selectClass}
-                  >
-                    <option value="">{optionsReady ? 'Leistung wählen…' : 'Optionen werden geladen…'}</option>
-                    {powerRanges.map((p) => (
-                      <option key={p.val} value={p.val}>
-                        {p.label}
+            <div className="relative">
+              <StepLabel label={modelIsOther ? 'Modell eingeben' : 'Modell'} htmlFor="form-model" />
+              {modelIsOther ? (
+                <input
+                  id="form-model"
+                  name="model"
+                  aria-invalid={shouldShowError('model')}
+                  aria-describedby={shouldShowError('model') ? 'err-model' : undefined}
+                  type="text"
+                  value={formData.model}
+                  onChange={handleSelectChange}
+                  onBlur={() => {
+                    trimFieldOnBlur('model');
+                    handleBlur('model');
+                  }}
+                  maxLength={40}
+                  autoComplete="off"
+                  autoFocus={!brandIsOther}
+                  required
+                  placeholder="z. B. Prinz 4, Isabella"
+                  className={inputClass}
+                />
+              ) : (
+                <select
+                  id="form-model"
+                  name="model"
+                  aria-invalid={shouldShowError('model')}
+                  aria-describedby={shouldShowError('model') ? 'err-model' : undefined}
+                  value={formData.model}
+                  onChange={handleSelectChange}
+                  onBlur={() => handleBlur('model')}
+                  onFocus={handleOptionsIntent}
+                  onTouchStart={handleOptionsIntent}
+                  disabled={!formData.brand || !optionsReady}
+                  required
+                  className={selectClass}
+                >
+                  <option value="">
+                    {formData.brand && !optionsReady ? 'Laden…' : 'Auswählen'}
+                  </option>
+                  {formData.brand &&
+                    availableModels.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
                       </option>
                     ))}
-                  </select>
-                  {renderError('power')}
+                  {formData.brand && optionsReady && <option value={OTHER_MODEL}>Anderes Modell</option>}
+                </select>
+              )}
+              {renderError('model')}
+            </div>
+            <div className="relative">
+              <StepLabel label="Erstzulassung" htmlFor="form-year" />
+              <select
+                id="form-year"
+                name="year"
+                aria-invalid={shouldShowError('year')}
+                aria-describedby={shouldShowError('year') ? 'err-year' : undefined}
+                value={formData.year}
+                onChange={handleSelectChange}
+                onBlur={() => handleBlur('year')}
+                onFocus={handleOptionsIntent}
+                onTouchStart={handleOptionsIntent}
+                required
+                className={selectClass}
+              >
+                <option value="">Jahr wählen</option>
+                {years.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+              {renderError('year')}
+            </div>
+            {modelIsOther && !brandIsOther && (
+              <button
+                type="button"
+                onClick={() => {
+                  setModelIsOther(false);
+                  setFormData((prev) => ({ ...prev, model: '', variant: '' }));
+                  setFieldError('model', '');
+                }}
+                className="start-custom -mt-1 ml-1 justify-self-start text-xs font-semibold text-[#004d7c] underline underline-offset-2 hover:text-brand-orange"
+              >
+                Zurück zur Modellliste
+              </button>
+            )}
+            {formData.model.trim() && (
+              <div className="start-custom">
+                <StepLabel label="Variante / Motor" optional htmlFor="form-variant" />
+                <input
+                  id="form-variant"
+                  name="variant"
+                  type="text"
+                  value={formData.variant}
+                  onChange={handleSelectChange}
+                  onBlur={() => trimFieldOnBlur('variant')}
+                  list={variantSuggestions.length > 0 ? 'form-variant-options' : undefined}
+                  maxLength={40}
+                  autoComplete="off"
+                  placeholder={
+                    variantSuggestions.length > 0
+                        ? `z. B. ${variantSuggestions.slice(0, 2).join(', ')}`
+                        : 'z. B. 320d, 1.6 TDI'
+                  }
+                  className={inputClass}
+                />
+                {variantSuggestions.length > 0 && (
+                  <datalist id="form-variant-options">
+                    {variantSuggestions.map((v) => (
+                      <option key={v} value={v} />
+                    ))}
+                  </datalist>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {currentPage === 2 && (
+          <div className="valuation-fields" key={currentPage}>
+            <div className="relative">
+              <StepLabel label="Motorleistung" htmlFor="form-power" />
+              <select
+                id="form-power"
+                name="power"
+                aria-invalid={shouldShowError('power')}
+                aria-describedby={shouldShowError('power') ? 'err-power' : undefined}
+                value={formData.power}
+                onChange={handleSelectChange}
+                onBlur={() => handleBlur('power')}
+                onFocus={handleOptionsIntent}
+                onTouchStart={handleOptionsIntent}
+                required
+                className={selectClass}
+              >
+                <option value="">{optionsReady ? 'Leistung wählen…' : 'Optionen werden geladen…'}</option>
+                {powerRanges.map((p) => (
+                  <option key={p.val} value={p.val}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+              {renderError('power')}
+            </div>
+            <div className="relative">
+              <StepLabel label="Karosserieform" htmlFor="form-bodyType" />
+              <button
+                type="button"
+                id="form-bodyType"
+                aria-haspopup="dialog"
+                data-invalid={shouldShowError('bodyType')}
+                aria-describedby={shouldShowError('bodyType') ? 'err-bodyType' : undefined}
+                className="astra-field dropdown"
+                onClick={() => setPicker('body')}
+              >
+                <CarProfile name={formData.bodyType} />
+                {formData.bodyType || 'Karosserieform wählen…'}
+              </button>
+              {renderError('bodyType')}
+            </div>
+            {(['doors', 'transmission'] as const).map((field) => (
+              <fieldset
+                key={field}
+                id={`form-${field}`}
+                tabIndex={-1}
+                aria-describedby={shouldShowError(field) ? `err-${field}` : undefined}
+              >
+                <legend className="field-label">
+                  {field === 'doors' ? 'Anzahl der Türen' : 'Getriebeart'}
+                </legend>
+                <div className="option-row">
+                  {(field === 'doors' ? ['2/3', '4/5', '6/7'] : transmissions).map((option) => (
+                    <label key={option}>
+                      <input
+                        type="radio"
+                        name={field}
+                        value={option}
+                        checked={formData[field] === option}
+                        required
+                        onChange={handleSelectChange}
+                        className="sr-only"
+                      />
+                      {option}
+                    </label>
+                  ))}
                 </div>
-                <div className="relative">
-                  <StepLabel label="Karosserieform" htmlFor="form-bodyType" />
+                {renderError(field)}
+              </fieldset>
+            ))}
+          </div>
+        )}
+
+        {currentPage === 3 && (
+          <div className="valuation-fields" key={currentPage}>
+            <div className="relative">
+              <StepLabel label="Laufleistung" htmlFor="form-mileage" />
+              <select
+                id="form-mileage"
+                name="mileage"
+                aria-invalid={shouldShowError('mileage')}
+                aria-describedby={shouldShowError('mileage') ? 'err-mileage' : undefined}
+                value={formData.mileage}
+                onChange={handleSelectChange}
+                onBlur={() => handleBlur('mileage')}
+                onFocus={handleOptionsIntent}
+                onTouchStart={handleOptionsIntent}
+                className={selectClass}
+                required
+              >
+                <option value="">{optionsReady ? 'Laufleistung wählen…' : 'Optionen werden geladen…'}</option>
+                {mileageRanges.map((range) => (
+                  <option key={range.val} value={range.val}>
+                    {range.label} km
+                  </option>
+                ))}
+              </select>
+              {renderError('mileage')}
+            </div>
+            <div className="relative">
+              <StepLabel label="Antrieb / Kraftstoff" htmlFor="form-fuelType" />
+              <select
+                id="form-fuelType"
+                name="fuelType"
+                aria-invalid={shouldShowError('fuelType')}
+                aria-describedby={shouldShowError('fuelType') ? 'err-fuelType' : undefined}
+                value={formData.fuelType}
+                onChange={handleSelectChange}
+                onBlur={() => handleBlur('fuelType')}
+                onFocus={handleOptionsIntent}
+                onTouchStart={handleOptionsIntent}
+                required
+                className={selectClass}
+              >
+                <option value="">{optionsReady ? 'Kraftstoff wählen…' : 'Optionen werden geladen…'}</option>
+                {fuels.map((f) => (
+                  <option key={f} value={f}>
+                    {f}
+                  </option>
+                ))}
+              </select>
+              {renderError('fuelType')}
+            </div>
+            <div className="relative">
+              <StepLabel label="Fahrzeugzustand" />
+              {!optionsReady && <p className="text-xs text-slate-500 ml-1">Optionen werden geladen…</p>}
+              <div
+                className="condition-choices"
+                id="form-condition"
+                tabIndex={-1}
+                aria-describedby={shouldShowError('condition') ? 'err-condition' : undefined}
+                role="group"
+                aria-label="Fahrzeugzustand"
+              >
+                {conditions.map((c) => (
                   <button
+                    key={c.val}
                     type="button"
-                    id="form-bodyType"
-                    aria-haspopup="dialog"
-                    data-invalid={shouldShowError('bodyType')}
-                    aria-describedby={shouldShowError('bodyType') ? 'err-bodyType' : undefined}
-                    className="astra-field dropdown"
-                    onClick={() => setPicker('body')}
+                    aria-pressed={formData.condition === c.val}
+                    onClick={() => {
+                      setDirtyFields((prev) => ({ ...prev, condition: true }));
+                      const shouldValidateLive =
+                        submitAttempted || touchedFields.condition || dirtyFields.condition;
+                      if (shouldValidateLive || fieldErrors.condition) {
+                        setFieldError('condition', validateField('condition', c.val));
+                      } else {
+                        setFieldError('condition', '');
+                      }
+                      setFormData((p) => ({ ...p, condition: c.val as CarDetails['condition'] }));
+                    }}
                   >
-                    <CarProfile name={formData.bodyType} />
-                    {formData.bodyType || 'Karosserieform wählen…'}
+                    {c.label}
                   </button>
-                  {renderError('bodyType')}
-                </div>
-                {(['doors', 'transmission'] as const).map((field) => (
-                  <fieldset
-                    key={field}
-                    id={`form-${field}`}
-                    tabIndex={-1}
-                    aria-describedby={shouldShowError(field) ? `err-${field}` : undefined}
-                  >
-                    <legend className="field-label">
-                      {field === 'doors' ? 'Anzahl der Türen' : 'Getriebeart'}
-                    </legend>
-                    <div className="option-row">
-                      {(field === 'doors' ? ['2/3', '4/5', '6/7'] : transmissions).map((option) => (
-                        <label key={option}>
-                          <input
-                            type="radio"
-                            name={field}
-                            value={option}
-                            checked={formData[field] === option}
-                            required
-                            onChange={handleSelectChange}
-                            className="sr-only"
-                          />
-                          {option}
-                        </label>
-                      ))}
-                    </div>
-                    {renderError(field)}
-                  </fieldset>
                 ))}
               </div>
-            )}
+              {renderError('condition')}
+            </div>
+            <div>
+              <StepLabel label="Bekannte Schäden oder Mängel" optional htmlFor="form-knownDamages" />
+              <textarea
+                id="form-knownDamages"
+                name="knownDamages"
+                value={formData.knownDamages || ''}
+                onChange={(e) => setFormData((prev) => ({ ...prev, knownDamages: e.target.value }))}
+                placeholder="z.B. Kratzer, Delle, Klimaanlage defekt …"
+                rows={2}
+                className={`${inputClass} resize-none`}
+              />
+            </div>
+          </div>
+        )}
 
-            {currentPage === 3 && (
-              <div className="valuation-fields" key={currentPage}>
-                <div className="relative">
-                  <StepLabel label="Laufleistung" htmlFor="form-mileage" />
-                  <select
-                    id="form-mileage"
-                    name="mileage"
-                    aria-invalid={shouldShowError('mileage')}
-                    aria-describedby={shouldShowError('mileage') ? 'err-mileage' : undefined}
-                    value={formData.mileage}
+        {currentPage === 4 && (
+          <div className="valuation-fields" key={currentPage}>
+            <div className="relative">
+              <StepLabel label="Postleitzahl (Standort)" htmlFor="form-postalCode" />
+              <input
+                id="form-postalCode"
+                type="text"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                name="postalCode"
+                aria-invalid={shouldShowError('postalCode')}
+                aria-describedby={shouldShowError('postalCode') ? 'err-postalCode' : undefined}
+                value={formData.postalCode || ''}
+                onChange={(e) => {
+                  const value = e.target.value.replace(/\D/g, '').slice(0, 5);
+                  setFormData((prev) => ({ ...prev, postalCode: value }));
+                  setDirtyFields((prev) => ({ ...prev, postalCode: true }));
+                  const shouldValidateLive =
+                    submitAttempted || touchedFields.postalCode || dirtyFields.postalCode;
+                  if (shouldValidateLive || fieldErrors.postalCode) {
+                    setFieldError('postalCode', validateField('postalCode', value));
+                  }
+                }}
+                onBlur={() => handleBlur('postalCode')}
+                placeholder="5-stellige PLZ"
+                maxLength={5}
+                className={inputClass}
+                required
+              />
+              {renderError('postalCode')}
+            </div>
+            <div>
+              <StepLabel label="Fahrgestellnummer (FIN)" optional htmlFor="form-vin" />
+              <input
+                id="form-vin"
+                autoComplete="off"
+                spellCheck={false}
+                type="text"
+                name="vin"
+                value={formData.vin || ''}
+                onChange={handleSelectChange}
+                placeholder="17-stellige FIN / VIN"
+                maxLength={17}
+                className={`${inputClass} uppercase`}
+              />
+            </div>
+            <details className="extra-fields">
+              <summary>
+                Weitere Angaben <small>(optional)</small>
+                <span>Farbe, TÜV, Vorbesitzer und Inspektion</span>
+              </summary>
+              <div className="paired-fields">
+                <div>
+                  <StepLabel label="Farbe" optional htmlFor="form-color" />
+                  <input
+                    id="form-color"
+                    type="text"
+                    name="color"
+                    value={formData.color || ''}
                     onChange={handleSelectChange}
-                    onBlur={() => handleBlur('mileage')}
-                    onFocus={handleOptionsIntent}
-                    onTouchStart={handleOptionsIntent}
-                    className={selectClass}
-                    required
-                  >
-                    <option value="">{optionsReady ? 'Laufleistung wählen…' : 'Optionen werden geladen…'}</option>
-                    {mileageRanges.map((range) => (
-                      <option key={range.val} value={range.val}>
-                        {range.label} km
-                      </option>
-                    ))}
-                  </select>
-                  {renderError('mileage')}
-                </div>
-                <div className="relative">
-                  <StepLabel label="Antrieb / Kraftstoff" htmlFor="form-fuelType" />
-                  <select
-                    id="form-fuelType"
-                    name="fuelType"
-                    aria-invalid={shouldShowError('fuelType')}
-                    aria-describedby={shouldShowError('fuelType') ? 'err-fuelType' : undefined}
-                    value={formData.fuelType}
-                    onChange={handleSelectChange}
-                    onBlur={() => handleBlur('fuelType')}
-                    onFocus={handleOptionsIntent}
-                    onTouchStart={handleOptionsIntent}
-                    required
-                    className={selectClass}
-                  >
-                    <option value="">{optionsReady ? 'Kraftstoff wählen…' : 'Optionen werden geladen…'}</option>
-                    {fuels.map((f) => (
-                      <option key={f} value={f}>
-                        {f}
-                      </option>
-                    ))}
-                  </select>
-                  {renderError('fuelType')}
-                </div>
-                <div className="relative">
-                  <StepLabel label="Fahrzeugzustand" />
-                  {!optionsReady && <p className="text-xs text-slate-500 ml-1">Optionen werden geladen…</p>}
-                  <div
-                    className="condition-choices"
-                    id="form-condition"
-                    tabIndex={-1}
-                    aria-describedby={shouldShowError('condition') ? 'err-condition' : undefined}
-                    role="group"
-                    aria-label="Fahrzeugzustand"
-                  >
-                    {conditions.map((c) => (
-                      <button
-                        key={c.val}
-                        type="button"
-                        aria-pressed={formData.condition === c.val}
-                        onClick={() => {
-                          setDirtyFields((prev) => ({ ...prev, condition: true }));
-                          const shouldValidateLive =
-                            submitAttempted || touchedFields.condition || dirtyFields.condition;
-                          if (shouldValidateLive || fieldErrors.condition) {
-                            setFieldError('condition', validateField('condition', c.val));
-                          } else {
-                            setFieldError('condition', '');
-                          }
-                          setFormData((p) => ({ ...p, condition: c.val as CarDetails['condition'] }));
-                        }}
-                      >
-                        {c.label}
-                      </button>
-                    ))}
-                  </div>
-                  {renderError('condition')}
+                    placeholder="z.B. Schwarz, Silber"
+                    className={inputClass}
+                  />
                 </div>
                 <div>
-                  <StepLabel label="Bekannte Schäden oder Mängel" optional htmlFor="form-knownDamages" />
-                  <textarea
-                    id="form-knownDamages"
-                    name="knownDamages"
-                    value={formData.knownDamages || ''}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, knownDamages: e.target.value }))}
-                    placeholder="z.B. Kratzer, Delle, Klimaanlage defekt …"
-                    rows={2}
-                    className={`${inputClass} resize-none`}
+                  <StepLabel label="TÜV" optional htmlFor="form-tuv" />
+                  <input
+                    id="form-tuv"
+                    type="text"
+                    name="tuv"
+                    value={formData.tuv || ''}
+                    onChange={handleSelectChange}
+                    placeholder="z.B. 03/2026"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <StepLabel label="Vorbesitzer" optional htmlFor="form-vorbesitzer" />
+                  <input
+                    id="form-vorbesitzer"
+                    inputMode="numeric"
+                    type="text"
+                    name="vorbesitzer"
+                    value={formData.vorbesitzer || ''}
+                    onChange={handleSelectChange}
+                    placeholder="Anzahl Vorbesitzer"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <StepLabel label="Letzte Inspektion" optional htmlFor="form-letzteInspektion" />
+                  <input
+                    id="form-letzteInspektion"
+                    type="text"
+                    name="letzteInspektion"
+                    value={formData.letzteInspektion || ''}
+                    onChange={handleSelectChange}
+                    placeholder="z.B. 06/2025"
+                    className={inputClass}
                   />
                 </div>
               </div>
-            )}
-
-            {currentPage === 4 && (
-              <div className="valuation-fields" key={currentPage}>
-                <div className="relative">
-                  <StepLabel label="Postleitzahl (Standort)" htmlFor="form-postalCode" />
-                  <input
-                    id="form-postalCode"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="postal-code"
-                    name="postalCode"
-                    aria-invalid={shouldShowError('postalCode')}
-                    aria-describedby={shouldShowError('postalCode') ? 'err-postalCode' : undefined}
-                    value={formData.postalCode || ''}
-                    onChange={(e) => {
-                      const value = e.target.value.replace(/\D/g, '').slice(0, 5);
-                      setFormData((prev) => ({ ...prev, postalCode: value }));
-                      setDirtyFields((prev) => ({ ...prev, postalCode: true }));
-                      const shouldValidateLive =
-                        submitAttempted || touchedFields.postalCode || dirtyFields.postalCode;
-                      if (shouldValidateLive || fieldErrors.postalCode) {
-                        setFieldError('postalCode', validateField('postalCode', value));
-                      }
-                    }}
-                    onBlur={() => handleBlur('postalCode')}
-                    placeholder="5-stellige PLZ"
-                    maxLength={5}
-                    className={inputClass}
-                    required
-                  />
-                  {renderError('postalCode')}
-                </div>
-                <div>
-                  <StepLabel label="Fahrgestellnummer (FIN)" optional htmlFor="form-vin" />
-                  <input
-                    id="form-vin"
-                    autoComplete="off"
-                    spellCheck={false}
-                    type="text"
-                    name="vin"
-                    value={formData.vin || ''}
-                    onChange={handleSelectChange}
-                    placeholder="17-stellige FIN / VIN"
-                    maxLength={17}
-                    className={`${inputClass} uppercase`}
-                  />
-                </div>
-                <details className="extra-fields">
-                  <summary>
-                    Weitere Angaben <small>(optional)</small>
-                    <span>Farbe, TÜV, Vorbesitzer und Inspektion</span>
-                  </summary>
-                  <div className="paired-fields">
-                    <div>
-                      <StepLabel label="Farbe" optional htmlFor="form-color" />
-                      <input
-                        id="form-color"
-                        type="text"
-                        name="color"
-                        value={formData.color || ''}
-                        onChange={handleSelectChange}
-                        placeholder="z.B. Schwarz, Silber"
-                        className={inputClass}
-                      />
-                    </div>
-                    <div>
-                      <StepLabel label="TÜV" optional htmlFor="form-tuv" />
-                      <input
-                        id="form-tuv"
-                        type="text"
-                        name="tuv"
-                        value={formData.tuv || ''}
-                        onChange={handleSelectChange}
-                        placeholder="z.B. 03/2026"
-                        className={inputClass}
-                      />
-                    </div>
-                    <div>
-                      <StepLabel label="Vorbesitzer" optional htmlFor="form-vorbesitzer" />
-                      <input
-                        id="form-vorbesitzer"
-                        inputMode="numeric"
-                        type="text"
-                        name="vorbesitzer"
-                        value={formData.vorbesitzer || ''}
-                        onChange={handleSelectChange}
-                        placeholder="Anzahl Vorbesitzer"
-                        className={inputClass}
-                      />
-                    </div>
-                    <div>
-                      <StepLabel label="Letzte Inspektion" optional htmlFor="form-letzteInspektion" />
-                      <input
-                        id="form-letzteInspektion"
-                        type="text"
-                        name="letzteInspektion"
-                        value={formData.letzteInspektion || ''}
-                        onChange={handleSelectChange}
-                        placeholder="z.B. 06/2025"
-                        className={inputClass}
-                      />
-                    </div>
-                  </div>
-                </details>
-                <div>
-                  <label className="photo-upload">
-                    <svg
-                      width="24"
-                      height="24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
+            </details>
+            <div>
+              <label className="photo-upload">
+                <svg
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M3 16v5h18v-5M12 16V3m-6 6 6-6 6 6" />
+                </svg>
+                Fotos hochladen (optional)
+                <small>Bis zu 5 Fotos à 5 MB · JPG, PNG, WebP</small>
+                <input
+                  id="form-images"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={(e) => {
+                    const newFiles = Array.from(e.target.files || []);
+                    e.target.value = '';
+                    setDirtyFields((prev) => ({ ...prev, images: true }));
+                    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+                    const invalid = newFiles.filter((f) => !validTypes.includes(f.type));
+                    if (invalid.length > 0) {
+                      setTouchedFields((prev) => ({ ...prev, images: true }));
+                      setFieldError('images', 'Nur JPEG, PNG oder WebP erlaubt.');
+                      return;
+                    }
+                    const oversized = newFiles.filter((f) => f.size > 5 * 1024 * 1024);
+                    if (oversized.length > 0) {
+                      setTouchedFields((prev) => ({ ...prev, images: true }));
+                      setFieldError('images', 'Max. 5 MB pro Foto.');
+                      return;
+                    }
+                    const combined = [...selectedFiles, ...newFiles];
+                    const unique = combined.filter(
+                      (file, i) =>
+                        combined.findIndex((other) => other.name === file.name && other.size === file.size) ===
+                        i,
+                    );
+                    updatePhotos(
+                      unique.slice(0, 5),
+                      unique.length > 5 ? 'Maximal 5 Bilder erlaubt. Die ersten 5 wurden übernommen.' : '',
+                    );
+                  }}
+                  className="sr-only"
+                  aria-label="Fotos hochladen"
+                />
+              </label>
+              {renderError('images')}
+              {selectedFiles.length > 0 && (
+                <div className="flex flex-wrap gap-3 mt-3">
+                  {photoPreviewUrls.map((url, idx) => (
+                    <button
+                      key={url}
+                      type="button"
+                      className="photo-preview"
+                      aria-label={`Foto ${idx + 1} entfernen`}
+                      onClick={() => updatePhotos(selectedFiles.filter((_, i) => i !== idx))}
                     >
-                      <path d="M3 16v5h18v-5M12 16V3m-6 6 6-6 6 6" />
-                    </svg>
-                    Fotos hochladen (optional)
-                    <small>Bis zu 5 Fotos à 5 MB · JPG, PNG, WebP</small>
-                    <input
-                      id="form-images"
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      onChange={(e) => {
-                        const newFiles = Array.from(e.target.files || []);
-                        e.target.value = '';
-                        setDirtyFields((prev) => ({ ...prev, images: true }));
-                        const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-                        const invalid = newFiles.filter((f) => !validTypes.includes(f.type));
-                        if (invalid.length > 0) {
-                          setTouchedFields((prev) => ({ ...prev, images: true }));
-                          setFieldError('images', 'Nur JPEG, PNG oder WebP erlaubt.');
-                          return;
-                        }
-                        const oversized = newFiles.filter((f) => f.size > 5 * 1024 * 1024);
-                        if (oversized.length > 0) {
-                          setTouchedFields((prev) => ({ ...prev, images: true }));
-                          setFieldError('images', 'Max. 5 MB pro Foto.');
-                          return;
-                        }
-                        const combined = [...selectedFiles, ...newFiles];
-                        const unique = combined.filter(
-                          (file, i) =>
-                            combined.findIndex((other) => other.name === file.name && other.size === file.size) ===
-                            i,
-                        );
-                        updatePhotos(
-                          unique.slice(0, 5),
-                          unique.length > 5 ? 'Maximal 5 Bilder erlaubt. Die ersten 5 wurden übernommen.' : '',
-                        );
-                      }}
-                      className="sr-only"
-                      aria-label="Fotos hochladen"
-                    />
-                  </label>
-                  {renderError('images')}
-                  {selectedFiles.length > 0 && (
-                    <div className="flex flex-wrap gap-3 mt-3">
-                      {photoPreviewUrls.map((url, idx) => (
-                        <button
-                          key={url}
-                          type="button"
-                          className="photo-preview"
-                          aria-label={`Foto ${idx + 1} entfernen`}
-                          onClick={() => updatePhotos(selectedFiles.filter((_, i) => i !== idx))}
-                        >
-                          <Image unoptimized src={url} alt="" width={54} height={54} />
-                          <span aria-hidden="true">×</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                      <Image unoptimized src={url} alt="" width={54} height={54} />
+                      <span aria-hidden="true">×</span>
+                    </button>
+                  ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
+          </div>
+        )}
 
-            {currentPage === 5 && (
-              <div className="valuation-fields" key={currentPage}>
-                <div className="paired-fields">
-                  <div className="relative">
-                    <StepLabel label="Vorname" htmlFor="form-firstName" />
-                    <input
-                      id="form-firstName"
-                      autoComplete="given-name"
-                      type="text"
-                      name="firstName"
-                      aria-invalid={shouldShowError('firstName')}
-                      aria-describedby={shouldShowError('firstName') ? 'err-firstName' : undefined}
-                      value={formData.firstName}
-                      onChange={handleSelectChange}
-                      onBlur={() => handleBlur('firstName')}
-                      placeholder="Vorname"
-                      className={inputClass}
-                      required
-                    />
-                    {renderError('firstName')}
-                  </div>
-                  <div className="relative">
-                    <StepLabel label="Nachname" htmlFor="form-lastName" />
-                    <input
-                      id="form-lastName"
-                      autoComplete="family-name"
-                      type="text"
-                      name="lastName"
-                      aria-invalid={shouldShowError('lastName')}
-                      aria-describedby={shouldShowError('lastName') ? 'err-lastName' : undefined}
-                      value={formData.lastName}
-                      onChange={handleSelectChange}
-                      onBlur={() => handleBlur('lastName')}
-                      placeholder="Nachname"
-                      className={inputClass}
-                      required
-                    />
-                    {renderError('lastName')}
-                  </div>
-                </div>
-                <div className="relative">
-                  <StepLabel label="Ihre E-Mail-Adresse" htmlFor="form-email" />
-                  <input
-                    id="form-email"
-                    autoComplete="email"
-                    spellCheck={false}
-                    type="email"
-                    name="email"
-                    aria-invalid={shouldShowError('email')}
-                    aria-describedby={shouldShowError('email') ? 'err-email' : undefined}
-                    value={formData.email}
-                    onChange={handleSelectChange}
-                    onBlur={() => handleBlur('email')}
-                    placeholder="E-Mail-Adresse"
-                    className={inputClass}
-                    required
-                  />
-                  {renderError('email')}
-                </div>
-                <div className="relative">
-                  <StepLabel label="Ihre Handynummer" htmlFor="form-phone" />
-                  <input
-                    id="form-phone"
-                    autoComplete="tel"
-                    type="tel"
-                    name="phone"
-                    aria-invalid={shouldShowError('phone')}
-                    aria-describedby={shouldShowError('phone') ? 'err-phone' : undefined}
-                    value={formData.phone}
-                    onChange={handleSelectChange}
-                    onBlur={() => handleBlur('phone')}
-                    placeholder="Handynummer"
-                    className={inputClass}
-                    required
-                  />
-                  {renderError('phone')}
-                </div>
-                <div className="relative">
-                  <StepLabel label="Preisvorstellung (€)" htmlFor="form-desiredPrice" />
-                  <input
-                    id="form-desiredPrice"
-                    inputMode="numeric"
-                    type="number"
-                    name="desiredPrice"
-                    aria-invalid={shouldShowError('desiredPrice')}
-                    aria-describedby={shouldShowError('desiredPrice') ? 'err-desiredPrice' : undefined}
-                    value={formData.desiredPrice}
-                    onChange={(e) => {
-                      const value = e.target.value.replace(/[^\d]/g, '');
-                      setFormData((prev) => ({ ...prev, desiredPrice: value }));
-                      setDirtyFields((prev) => ({ ...prev, desiredPrice: true }));
-                      const shouldValidateLive =
-                        submitAttempted || touchedFields.desiredPrice || dirtyFields.desiredPrice;
-                      if (shouldValidateLive || fieldErrors.desiredPrice) {
-                        setFieldError('desiredPrice', validateField('desiredPrice', value));
-                      }
-                    }}
-                    onBlur={() => handleBlur('desiredPrice')}
-                    placeholder="Betrag in €"
-                    min={0}
-                    className={inputClass}
-                  />
-                  {renderError('desiredPrice')}
-                </div>
+        {currentPage === 5 && (
+          <div className="valuation-fields" key={currentPage}>
+            <div className="paired-fields">
+              <div className="relative">
+                <StepLabel label="Vorname" htmlFor="form-firstName" />
+                <input
+                  id="form-firstName"
+                  autoComplete="given-name"
+                  type="text"
+                  name="firstName"
+                  aria-invalid={shouldShowError('firstName')}
+                  aria-describedby={shouldShowError('firstName') ? 'err-firstName' : undefined}
+                  value={formData.firstName}
+                  onChange={handleSelectChange}
+                  onBlur={() => handleBlur('firstName')}
+                  placeholder="Vorname"
+                  className={inputClass}
+                  required
+                />
+                {renderError('firstName')}
               </div>
-            )}
-            <button type="submit" className="astra-button">
-              {currentPage === 5 ? 'Preisspanne erhalten' : 'Weiter'} <Arrow />
-            </button>
-            {submitError && (
-              <p className="field-error" role="alert">
-                {submitError}
-              </p>
-            )}
-          </form>
-        </>
-      )}
+              <div className="relative">
+                <StepLabel label="Nachname" htmlFor="form-lastName" />
+                <input
+                  id="form-lastName"
+                  autoComplete="family-name"
+                  type="text"
+                  name="lastName"
+                  aria-invalid={shouldShowError('lastName')}
+                  aria-describedby={shouldShowError('lastName') ? 'err-lastName' : undefined}
+                  value={formData.lastName}
+                  onChange={handleSelectChange}
+                  onBlur={() => handleBlur('lastName')}
+                  placeholder="Nachname"
+                  className={inputClass}
+                  required
+                />
+                {renderError('lastName')}
+              </div>
+            </div>
+            <div className="relative">
+              <StepLabel label="Ihre E-Mail-Adresse" htmlFor="form-email" />
+              <input
+                id="form-email"
+                autoComplete="email"
+                spellCheck={false}
+                type="email"
+                name="email"
+                aria-invalid={shouldShowError('email')}
+                aria-describedby={shouldShowError('email') ? 'err-email' : undefined}
+                value={formData.email}
+                onChange={handleSelectChange}
+                onBlur={() => handleBlur('email')}
+                placeholder="E-Mail-Adresse"
+                className={inputClass}
+                required
+              />
+              {renderError('email')}
+            </div>
+            <div className="relative">
+              <StepLabel label="Ihre Handynummer" htmlFor="form-phone" />
+              <input
+                id="form-phone"
+                autoComplete="tel"
+                type="tel"
+                name="phone"
+                aria-invalid={shouldShowError('phone')}
+                aria-describedby={shouldShowError('phone') ? 'err-phone' : undefined}
+                value={formData.phone}
+                onChange={handleSelectChange}
+                onBlur={() => handleBlur('phone')}
+                placeholder="Handynummer"
+                className={inputClass}
+                required
+              />
+              {renderError('phone')}
+            </div>
+            <div className="relative">
+              <StepLabel label="Preisvorstellung (€)" htmlFor="form-desiredPrice" />
+              <input
+                id="form-desiredPrice"
+                inputMode="numeric"
+                type="number"
+                name="desiredPrice"
+                aria-invalid={shouldShowError('desiredPrice')}
+                aria-describedby={shouldShowError('desiredPrice') ? 'err-desiredPrice' : undefined}
+                value={formData.desiredPrice}
+                onChange={(e) => {
+                  const value = e.target.value.replace(/[^\d]/g, '');
+                  setFormData((prev) => ({ ...prev, desiredPrice: value }));
+                  setDirtyFields((prev) => ({ ...prev, desiredPrice: true }));
+                  const shouldValidateLive =
+                    submitAttempted || touchedFields.desiredPrice || dirtyFields.desiredPrice;
+                  if (shouldValidateLive || fieldErrors.desiredPrice) {
+                    setFieldError('desiredPrice', validateField('desiredPrice', value));
+                  }
+                }}
+                onBlur={() => handleBlur('desiredPrice')}
+                placeholder="Betrag in €"
+                min={0}
+                className={inputClass}
+              />
+              {renderError('desiredPrice')}
+            </div>
+          </div>
+        )}
+        <button type="submit" className="astra-button">
+          {currentPage === 1 ? 'Weiter zur Bewertung' : currentPage === 5 ? 'Preisspanne erhalten' : 'Weiter'} <Arrow />
+        </button>
+        {submitError && (
+          <p className="field-error" role="alert">
+            {submitError}
+          </p>
+        )}
+      </form>
     </div>
   );
 };

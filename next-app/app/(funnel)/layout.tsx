@@ -1,3 +1,4 @@
+import '../valuation.css';
 import ConsentManager from '@/components/ConsentManager';
 
 export default function FunnelLayout({ children }: { children: React.ReactNode }) {

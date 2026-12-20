@@ -53,10 +53,9 @@ export default function HomePage() {
   return (
     <div className="astra-home">
       <RouteHero
-        eyebrow="Autoankauf in Deutschland"
         headline="Auto verkaufen ohne Inserat."
         headlineTag="h1"
-        subheadline="Fahrzeugdaten eingeben und in 2 Minuten ein faires Kaufangebot erhalten – 100% kostenlos, unverbindlich & sicher vor Ort."
+        subheadline="Fahrzeugdaten eingeben und Preis erfahren."
         accent="home"
       />
       <ScrollJourney />

@@ -15,18 +15,16 @@ export const metadata: Metadata = {
 export default function ModelleRoute() {
   return (
     <div className="bg-white relative overflow-hidden">
-      <div className="container mx-auto px-4 py-16 lg:py-24 max-w-6xl">
+      <div className="container mx-auto px-4 py-12 lg:py-16 max-w-6xl">
         <div className="text-center mb-12 max-w-3xl mx-auto">
-          <span className="text-brand-orange font-black uppercase tracking-[0.3em] text-sm mb-4 block">Modelle</span>
+          <span className="text-brand-orange-contrast font-bold uppercase tracking-[0.12em] text-sm mb-4 block">Modelle</span>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark leading-tight tracking-tight mb-6">
             Autoankauf nach Modell
           </h1>
           <p className="text-lg text-slate-600 font-medium leading-relaxed">
-            Hier finden Sie unsere vertieften Modellseiten mit konkreten Schwachstellen, Verkaufszeitpunkten und Preislogik für den Autoankauf.
+            Wählen Sie Ihr Modell und erfahren Sie, welche Schwachstellen den Preis beeinflussen und wann sich ein Verkauf lohnt.
           </p>
         </div>
-
-        <ValuationBand layout="inline" />
 
         <nav aria-label="Modellseiten" className="max-w-4xl mx-auto mb-10">
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -34,7 +32,7 @@ export default function ModelleRoute() {
               <li key={model.href}>
                 <Link
                   href={model.href}
-                  className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base font-bold text-slate-700 shadow-sm transition-all hover:border-brand-orange hover:text-brand-orange hover:-translate-y-0.5"
+                  className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base font-bold text-slate-700 shadow-sm transition-all hover:border-brand-orange hover:text-brand-orange-contrast hover:-translate-y-0.5"
                 >
                   {model.label}
                   <span className="text-brand-orange transition-transform group-hover:translate-x-0.5">→</span>
@@ -44,6 +42,8 @@ export default function ModelleRoute() {
           </ul>
         </nav>
 
+        <ValuationBand layout="inline" />
+
         <div className="max-w-4xl mx-auto rounded-3xl border border-orange-200 bg-orange-50/70 p-6 lg:p-8">
           <h2 className="text-xl font-black text-brand-dark mb-3">Sie möchten direkt starten?</h2>
           <p className="text-slate-700 font-medium mb-4">
@@ -52,7 +52,7 @@ export default function ModelleRoute() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/auto-bewerten"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-orange text-white px-5 py-2.5 font-bold hover:bg-orange-600 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-orange text-brand-dark px-5 py-2.5 font-bold hover:bg-orange-400 transition-colors"
             >
               Auto jetzt bewerten
             </Link>

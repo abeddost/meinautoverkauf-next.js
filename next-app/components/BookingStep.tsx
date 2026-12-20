@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Arrow } from './Arrow';
 import { bookAppointment } from '@/lib/supabaseFunctions';
 
 interface BookingStepProps {
@@ -22,7 +23,7 @@ const dropOffLocations = [
   },
   {
     id: 'wiesbaden',
-    name: 'HF E-Autos – Wiesbaden',
+    name: 'Wiesbaden',
     address: 'Boelckestraße 58A, 55252 Wiesbaden',
   },
 ] as const;
@@ -34,25 +35,60 @@ const timeSlots = Array.from({ length: 17 }, (_, index) => {
   return `${hours}:${minutes}`;
 });
 
+const commonTimes = ['10:00', '10:30', '11:30', '14:00', '15:30', '16:00'];
+const monthLabel = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dayLabel = new Intl.DateTimeFormat('de-DE', { weekday: 'short', timeZone: 'UTC' });
+const fullDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full', timeZone: 'UTC' });
+
+// Treat appointments as calendar dates in Germany, including for visitors in other time zones.
+function addDays(date: string, count: number) {
+  const next = new Date(date + 'T00:00:00Z');
+  next.setUTCDate(next.getUTCDate() + count);
+  return next.toISOString().slice(0, 10);
+}
+
+function earliestDate() {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+  return addDays(today, 1);
+}
+
 const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onBack }) => {
-  const [dropOffLocation, setDropOffLocation] = useState<(typeof dropOffLocations)[number]['id'] | null>(null);
+  const [dropOffLocation, setDropOffLocation] = useState<(typeof dropOffLocations)[number]['id'] | null>(
+    null
+  );
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [bookingError, setBookingError] = useState<string | null>(null);
   const [bookingLoading, setBookingLoading] = useState(false);
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const minDate = tomorrow.toISOString().split('T')[0];
+  const [first, setFirst] = useState(earliestDate);
+  const [expanded, setExpanded] = useState(false);
+  const location = dropOffLocations.find((item) => item.id === dropOffLocation);
+  const days = Array.from({ length: 5 }, (_, i) => addDays(first, i));
+  const month = monthLabel.format(new Date(first));
+  const lastMonth = monthLabel.format(new Date(days[4]));
+  const minDate = earliestDate();
+
+  function goToDay(next: string) {
+    setFirst(next < minDate ? minDate : next);
+    setDate('');
+  }
 
   const isSubmitDisabled = !dropOffLocation || !date || !time || bookingLoading;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitDisabled) return;
+    if (date < earliestDate()) {
+      goToDay(earliestDate());
+      setBookingError('Bitte wählen Sie einen zukünftigen Termin.');
+      return;
+    }
     setBookingError(null);
 
     if (!estimationId) {
-      setBookingError('Ihre Bewertung wurde noch nicht gespeichert. Bitte gehen Sie zurück zur Bewertung und versuchen Sie es erneut.');
+      setBookingError(
+        'Ihre Bewertung wurde noch nicht gespeichert. Bitte gehen Sie zurück zur Bewertung und versuchen Sie es erneut.'
+      );
       return;
     }
 
@@ -63,9 +99,14 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
         preferredDate: date,
         preferredTime: time,
         deliveryType: 'bring_car',
-        bringLocation: dropOffLocation!,
+        bringLocation: dropOffLocation,
       });
-      if (error || !data?.appointmentId || data.estimationId !== estimationId || data.status !== 'appointment_booked') {
+      if (
+        error ||
+        !data?.appointmentId ||
+        data.estimationId !== estimationId ||
+        data.status !== 'appointment_booked'
+      ) {
         setBookingError(
           status === 429
             ? 'Zu viele Anfragen. Bitte kurz warten und erneut versuchen.'
@@ -75,121 +116,160 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
       }
       onComplete();
     } catch {
-      setBookingError('Die Buchung konnte nicht bestätigt werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.');
+      setBookingError(
+        'Die Buchung konnte nicht bestätigt werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.'
+      );
     } finally {
       setBookingLoading(false);
     }
   };
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <button
-        onClick={onBack}
-        className="text-slate-500 mb-3 hover:text-brand-orange transition-colors flex items-center gap-2 font-bold group text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40 rounded-lg"
-      >
-        <svg className="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
-        </svg>
-        Zurück zur Bewertung
+    <section className="booking-choice">
+      <button type="button" className="booking-back" onClick={onBack} disabled={bookingLoading}>
+        <Arrow /> Zur Bewertung
       </button>
-
-      <div className="funnel-panel">
-        <div className="mb-6">
-          <h1>Termin zur Fahrzeugprüfung</h1>
-          <p className="text-slate-600 mt-3">Wählen Sie den Standort und Ihren Wunschtermin.</p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-          {bookingError && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 font-semibold">
-              {bookingError}
-            </div>
-          )}
-
-          <fieldset className="space-y-2.5">
-            <legend className="block text-[15px] font-semibold text-brand-dark ml-0.5">
-              Filiale auswählen
-            </legend>
-            <div className="grid grid-cols-1 gap-2">
-              {dropOffLocations.map((location) => (
-                <button
-                  key={location.id}
-                  type="button"
-                  onClick={() => setDropOffLocation(location.id)}
-                  className={`p-3 rounded-xl border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40 ${
-                    dropOffLocation === location.id
-                      ? 'border-brand-orange bg-orange-50'
-                      : 'border-slate-200 hover:border-brand-orange/50 bg-white'
-                  }`}
-                  aria-pressed={dropOffLocation === location.id}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <div className="text-sm sm:text-base font-black text-brand-dark leading-tight">{location.name}</div>
-                      <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 leading-relaxed">{location.address}</div>
-                    </div>
-                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${dropOffLocation === location.id ? 'border-brand-orange bg-brand-orange text-white' : 'border-slate-300 text-transparent'}`}>
-                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-          </fieldset>
-
-          <fieldset className="border-t border-slate-200 pt-4">
-            <legend className="sr-only">
-              Termin
-            </legend>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-              <div className="space-y-2">
-                <label htmlFor="booking-date" className="block text-[15px] font-semibold">Wunschdatum</label>
-                <input
-                  required
-                  id="booking-date" type="date"
-                  value={date}
-                  min={minDate}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="astra-field"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="booking-time" className="block text-[15px] font-semibold">Uhrzeit</label>
-                <select id="booking-time"
-                  required
-                  value={time}
-                  onChange={(e) => setTime(e.target.value)}
-                  className="astra-field"
-                >
-                  <option value="">Bitte Zeit auswählen</option>
-                  {timeSlots.map((slot) => (
-                    <option key={slot} value={slot}>{slot} Uhr</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </fieldset>
-
-          <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <div className="text-xs sm:text-sm text-slate-600 max-w-md text-center sm:text-left font-medium">
-              Nach Ihrer Buchung melden wir uns kurz telefonisch zur finalen Bestätigung.
-            </div>
-            <button
-              type="submit"
-              disabled={isSubmitDisabled}
-              className="astra-button shrink-0"
+      <h1>Termin zur Prüfung</h1>
+      <form onSubmit={handleSubmit}>
+        <fieldset disabled={bookingLoading}>
+          <label className="field-label" htmlFor="booking-place">
+            Standort
+          </label>
+          <div className="booking-place">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
             >
-              {bookingLoading ? 'Wird gebucht…' : 'Termin verbindlich buchen'}
+              <path d="M12 22Q4 14 4 10A8 8 0 0 1 20 10Q20 14 12 22Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <select
+              className="astra-field dropdown"
+              id="booking-place"
+              required
+              value={dropOffLocation ?? ''}
+              onChange={(event) =>
+                setDropOffLocation(
+                  dropOffLocations.find((item) => item.id === event.target.value)?.id ?? null
+                )
+              }
+            >
+              <option value="" disabled>
+                Standort auswählen
+              </option>
+              {dropOffLocations.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="location-note" aria-live="polite">
+            {location?.address ?? 'Wählen Sie den Standort für Ihre Fahrzeugprüfung.'}
+          </p>
+          <div className="date-nav">
+            <span aria-live="polite">{month === lastMonth ? month : dayRange(days[0], days[4])}</span>
+            <button
+              type="button"
+              aria-label="Vorherige Tage"
+              disabled={first <= minDate}
+              onClick={() => goToDay(addDays(first, -5))}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="m15 5-7 7 7 7" />
+              </svg>
+            </button>
+            <button type="button" aria-label="Nächste Tage" onClick={() => goToDay(addDays(first, 5))}>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg>
             </button>
           </div>
-        </form>
-      </div>
-    </div>
+          <div className="booking-days" role="group" aria-label="Datum auswählen">
+            {days.map((day) => (
+              <button
+                type="button"
+                key={day}
+                aria-label={fullDate.format(new Date(day))}
+                aria-pressed={day === date}
+                onClick={() => setDate(day)}
+              >
+                {dayLabel.format(new Date(day)).replace('.', '')}
+                <strong>{Number(day.slice(-2))}</strong>
+              </button>
+            ))}
+          </div>
+          <div className="time-nav">
+            <span id="time-title">Uhrzeit</span>
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls="booking-times"
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? 'Weniger anzeigen' : 'Alle Uhrzeiten'}
+            </button>
+          </div>
+          <div className="booking-times tnum" id="booking-times" role="group" aria-labelledby="time-title">
+            {timeSlots
+              .filter((slot) => expanded || commonTimes.includes(slot) || time === slot)
+              .map((slot) => (
+                <button type="button" key={slot} aria-pressed={slot === time} onClick={() => setTime(slot)}>
+                  {slot}
+                </button>
+              ))}
+          </div>
+        </fieldset>
+        {bookingError && (
+          <p className="field-error" role="alert">
+            {bookingError}
+          </p>
+        )}
+        <button type="submit" className="astra-button" disabled={isSubmitDisabled}>
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M7 2v6m10-6v6M3 10h18M7 15h3m4 0h3" />
+          </svg>
+          {bookingLoading ? 'Wird gebucht…' : 'Termin verbindlich buchen'}
+        </button>
+        <p className="booking-note">Wir bestätigen Ihren Termin telefonisch.</p>
+      </form>
+    </section>
   );
 };
+
+function dayRange(first: string, last: string) {
+  const short = new Intl.DateTimeFormat('de-DE', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return short.formatRange(new Date(first), new Date(last));
+}
 
 export default BookingStep;

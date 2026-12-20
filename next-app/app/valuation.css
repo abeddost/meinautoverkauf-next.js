@@ -1,0 +1,295 @@
+/* The shared Courtyard layout keeps the result and the booking form aligned. */
+.courtyard-flow {
+  flex: 1;
+}
+.courtyard-panel {
+  overflow-wrap: anywhere;
+}
+.courtyard-panel .astra-button {
+  width: 100%;
+  margin-top: 26px;
+  min-height: 57px;
+  gap: 12px;
+  font-size: 17px;
+}
+.courtyard-panel .astra-button svg {
+  flex: none;
+}
+.courtyard-panel h1 {
+  font-size: 33px;
+  margin: 19px 0 12px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+.assessment-done {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 555;
+  color: #285f46;
+}
+.price-result p,
+.booking-choice p {
+  color: var(--muted);
+  line-height: 1.48;
+}
+.assessed-car {
+  font-weight: 525;
+}
+.price-box {
+  padding: 20px;
+  border-radius: 14px;
+  margin: 24px 0 28px;
+  background: var(--ink);
+  color: #cad3e2;
+  font-size: 14px;
+  font-weight: 480;
+}
+.price-box strong {
+  display: block;
+  margin: 4px 0 12px;
+  font-size: clamp(32px, 10.2vw, 43px);
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+  font-weight: 625;
+  color: white;
+}
+.price-track {
+  position: relative;
+  margin: 12px 0;
+  height: 7px;
+  background: #455369;
+  padding-inline: 10%;
+  border-radius: 8px;
+  background-image: linear-gradient(90deg, transparent 10%, var(--accent) 10% 90%, transparent 90%);
+}
+.price-track span {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -6.5px);
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--accent);
+}
+.price-limits {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: white;
+  font-size: 15px;
+  font-weight: 560;
+}
+.price-result h2 {
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+.price-result .trust-note {
+  color: var(--muted);
+}
+.price-notes,
+.result-back {
+  font-size: 14px;
+  color: var(--muted);
+}
+.price-notes {
+  margin-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.price-notes summary {
+  padding-top: 15px;
+  cursor: pointer;
+  font-weight: 550;
+}
+.price-notes p {
+  padding-top: 10px;
+}
+.result-back {
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.booking-back {
+  display: flex;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 545;
+  align-items: center;
+  min-height: 40px;
+  margin: -13px 0 0;
+}
+.booking-back svg {
+  width: 18px;
+  transform: rotate(180deg);
+}
+.booking-choice h1 {
+  margin: 12px 0 24px;
+}
+.booking-place {
+  position: relative;
+}
+.booking-place svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.booking-place select {
+  padding-left: 43px;
+  font-weight: 535;
+}
+.location-note {
+  font-size: 14px;
+  margin: 11px 0 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.date-nav,
+.time-nav {
+  display: flex;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 605;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+.date-nav span,
+.time-nav span {
+  margin-right: auto;
+}
+.date-nav button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+}
+.date-nav button:last-child {
+  margin-right: -10px;
+}
+.date-nav button:disabled {
+  color: #a4acb9;
+}
+.time-nav {
+  font-size: 16px;
+  margin: 14px 0 6px;
+}
+.time-nav button {
+  font-size: 14px;
+  font-weight: 555;
+  color: #aa410a;
+  min-height: 40px;
+}
+.booking-days,
+.booking-times {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.booking-times {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.booking-days button,
+.booking-times button {
+  border-radius: 10px;
+  min-height: 48px;
+  border: 1px solid #c8cfd8;
+  font-weight: 530;
+  font-size: 16px;
+}
+.booking-days button {
+  min-height: 68px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.booking-days strong {
+  display: block;
+  font-size: 20px;
+  color: var(--ink);
+  font-weight: 630;
+}
+.booking-days button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.booking-times button[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: #fff3e8;
+  font-weight: 640;
+}
+.booking-times button:enabled:hover,
+.booking-days button:enabled:hover {
+  border-color: #b53e00;
+}
+.booking-back:hover,
+.date-nav button:enabled:hover,
+.result-back:hover,
+.price-notes summary:hover {
+  color: #aa410a;
+}
+.booking-choice .field-error {
+  color: #aa240f;
+  margin-top: 12px;
+}
+.booking-note {
+  margin-top: 14px;
+  font-size: 14px;
+  text-align: center;
+}
+@media (max-width: 860px) {
+  .courtyard-panel h1 {
+    font-size: clamp(24px, 7.3vw, 30px);
+  }
+  .courtyard-panel .astra-button {
+    font-size: 16px;
+    min-height: 53px;
+    padding-inline: 10px;
+    gap: 9px;
+  }
+  .courtyard-panel p {
+    font-size: 15px;
+  }
+  .price-box {
+    margin: 20px 0;
+    padding: 17px 19px;
+  }
+  .price-result h2 {
+    font-size: 20px;
+  }
+  .booking-days,
+  .booking-times {
+    gap: 8px;
+  }
+  .booking-days button {
+    min-height: 62px;
+  }
+  .booking-times button {
+    min-height: 44px;
+  }
+  .booking-choice h1 {
+    margin: 7px 0 20px;
+  }
+  .booking-choice p:not(.field-error) {
+    font-size: 13.5px;
+  }
+  .date-nav {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .location-note {
+    padding-bottom: 14px;
+    margin: 9px 0 5px;
+  }
+  .time-nav {
+    margin-top: 10px;
+  }
+}

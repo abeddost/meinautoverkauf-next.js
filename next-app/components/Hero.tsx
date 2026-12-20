@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { CourtyardPhoto, TrustNote } from './Courtyard';
 import { useState } from 'react';
 import ValuationForm from './ValuationForm';
 import type { CarDetails, ValuationResult } from '@/types';
@@ -33,22 +33,14 @@ export default function Hero({
           <Title>{headline}</Title>
           <p>{subheadline}</p>
         </div>
-        <Image
-          className="courtyard-car"
-          src="/hero/courtyard.webp"
-          alt=""
-          width={1774}
-          height={887}
-          sizes="(max-width: 860px) 128vw, 100vw"
-          quality={86}
-          priority
-        />
+        <CourtyardPhoto />
         <ValuationForm
           onValuationComplete={onValuationComplete}
           onValuationSubmit={onValuationSubmit}
           active={active}
           setActive={setActive}
         />
+        {!active && accent === 'home' && <TrustNote>Kostenlos und unverbindlich</TrustNote>}
       </div>
     </section>
   );

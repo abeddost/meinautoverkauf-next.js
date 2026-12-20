@@ -16,18 +16,16 @@ export const metadata: Metadata = {
 export default function MarkenRoute() {
   return (
     <div className="bg-white relative overflow-hidden">
-      <div className="container mx-auto px-4 py-16 lg:py-24 max-w-6xl">
+      <div className="container mx-auto px-4 py-12 lg:py-16 max-w-6xl">
         <div className="text-center mb-12 max-w-3xl mx-auto">
-          <span className="text-brand-orange font-black uppercase tracking-[0.3em] text-sm mb-4 block">Marken</span>
+          <span className="text-brand-orange-contrast font-bold uppercase tracking-[0.12em] text-sm mb-4 block">Marken</span>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-dark leading-tight tracking-tight mb-6">
             Autoankauf nach Marke
           </h1>
           <p className="text-lg text-slate-600 font-medium leading-relaxed">
-            Nutzen Sie unsere markenspezifischen Ankaufseiten für eine schnelle und passende Verkaufsorientierung.
+            Wählen Sie Ihre Automarke und erfahren Sie, worauf es beim Verkauf ankommt.
           </p>
         </div>
-
-        <ValuationBand layout="inline" />
 
         <nav aria-label="Markenseiten" className="max-w-4xl mx-auto">
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -35,7 +33,7 @@ export default function MarkenRoute() {
               <li key={brand.href}>
                 <Link
                   href={brand.href}
-                  className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base font-bold text-slate-700 shadow-sm transition-all hover:border-brand-orange hover:text-brand-orange hover:-translate-y-0.5"
+                  className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base font-bold text-slate-700 shadow-sm transition-all hover:border-brand-orange hover:text-brand-orange-contrast hover:-translate-y-0.5"
                 >
                   {brand.label}
                   <span className="text-brand-orange transition-transform group-hover:translate-x-0.5">→</span>
@@ -44,6 +42,8 @@ export default function MarkenRoute() {
             ))}
           </ul>
         </nav>
+
+        <ValuationBand layout="inline" />
 
         <section className="max-w-4xl mx-auto mt-12">
           <h2 className="text-xl lg:text-2xl font-black text-brand-dark mb-3">Ankauf nach Fahrzeugtyp und Situation</h2>
@@ -56,7 +56,7 @@ export default function MarkenRoute() {
                 <li key={service.landing.canonicalPath}>
                   <Link
                     href={service.landing.canonicalPath}
-                    className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base font-bold text-slate-700 shadow-sm transition-all hover:border-brand-orange hover:text-brand-orange hover:-translate-y-0.5"
+                    className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base font-bold text-slate-700 shadow-sm transition-all hover:border-brand-orange hover:text-brand-orange-contrast hover:-translate-y-0.5"
                   >
                     {service.hubLabel}
                     <span className="text-brand-orange transition-transform group-hover:translate-x-0.5">→</span>

@@ -250,9 +250,7 @@ const RatgeberGuidePage: React.FC<Props> = ({
             </h1>
             <p className="text-lg text-slate-600 font-medium leading-relaxed mb-8">{guide.intro}</p>
 
-            <ValuationBand layout="inline" align="start" />
-
-            <div className="bg-gradient-to-br from-slate-50 to-white border border-slate-100 rounded-3xl p-8 shadow-sm">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8">
               <h2 className="text-lg font-black text-brand-dark mb-5">Kurzüberblick</h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {guide.quickFacts.map((point) => (
@@ -271,6 +269,8 @@ const RatgeberGuidePage: React.FC<Props> = ({
                 ))}
               </ul>
             </div>
+
+            <ValuationBand layout="inline" />
           </div>
 
           <div className="max-w-4xl mx-auto space-y-12">

@@ -45,13 +45,17 @@ export function BrandMark({ brand }: { brand: string }) {
   );
 }
 
-export function QuickBrands({ pick, expanded = false }: { pick: (name: string) => void; expanded?: boolean }) {
+export function QuickBrands({ pick, expanded = false, selected }: {
+  pick: (name: string) => void;
+  expanded?: boolean;
+  selected?: string;
+}) {
   return (
     <div className={expanded ? 'quick-brands expanded' : 'quick-brands'}>
       {Object.keys(marks)
         .slice(0, expanded ? 6 : 4)
         .map((brand) => (
-          <button type="button" key={brand} onClick={() => pick(brand)}>
+          <button type="button" key={brand} aria-pressed={expanded ? undefined : selected === brand} onClick={() => pick(brand)}>
             <BrandMark brand={brand} />
             {brand === 'Mercedes-Benz' ? 'Mercedes' : brand}
           </button>
