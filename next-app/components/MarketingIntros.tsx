@@ -103,7 +103,6 @@ export function GuideIntro() {
     <section className="page-intro astra-wrap intro-below guide-intro">
       <h1>Ratgeber</h1>
       <p>Tipps und Checklisten für Ihren Autoverkauf.</p>
-      <ValuationBand layout="inline" align="start" />
       <Link href="/ratgeber/unterlagen-autoverkauf-checkliste" className="guide-feature">
         <Image
           src="/hero/courtyard.webp"
