@@ -18,17 +18,6 @@ export function CourtyardPhoto() {
   );
 }
 
-export function CourtyardPage({ children, booking = false }: { children: ReactNode; booking?: boolean }) {
-  return (
-    <main className="courtyard courtyard-flow" data-page={booking ? 'booking' : 'result'}>
-      <div className="astra-wrap courtyard-inner">
-        <CourtyardPhoto />
-        <div className="courtyard-panel">{children}</div>
-      </div>
-    </main>
-  );
-}
-
 export function TrustNote({ children }: { children: ReactNode }) {
   return (
     <div className="trust-note">

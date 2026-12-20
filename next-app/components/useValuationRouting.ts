@@ -12,6 +12,8 @@ export function useValuationRouting() {
 
   const handleValuationSubmit = (formData: CarDetails) => {
     if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('booking_data');
+      sessionStorage.removeItem('valuation_result');
       sessionStorage.setItem('valuation_form_data', JSON.stringify(formData));
     }
 

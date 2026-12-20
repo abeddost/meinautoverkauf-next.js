@@ -34,8 +34,9 @@ Shared layout rules live in `app/astra.css`. The admin interface uses its own la
   illustrations come from `public/form-elements` and `public/elements`.
   Brand, model and first registration are step one. Selecting a model
   reveals the optional engine field.
-- `components/Courtyard.tsx` shares the photo across the hero, valuation
-  results and booking. Result and appointment styles live in `app/valuation.css`.
+- The dedicated valuation form at `/auto-bewerten` uses `ValuationBand`.
+  The analysis, result and appointment each have a separate page.
+  Result and appointment styles live in `app/valuation.css`.
   The calendar advances five days at a time in German local dates. Keep all
   appointment times accessible through "Alle Uhrzeiten".
 - `components/RouteHero.tsx` handles submission on both the homepage and

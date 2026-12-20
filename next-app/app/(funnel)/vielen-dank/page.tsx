@@ -3,7 +3,7 @@ import ConfirmationPage from '@/page-components/ConfirmationPage';
 
 export const metadata: Metadata = {
   title: 'Vielen Dank!',
-  description: 'Ihre Buchung war erfolgreich. Wir haben Ihnen eine Bestätigung per E-Mail gesendet.',
+  description: 'Ihr Termin zur Fahrzeugprüfung ist gespeichert.',
   robots: { index: false, follow: false },
 };
 

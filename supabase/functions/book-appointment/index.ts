@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // ── CORS ──────────────────────────────────────────────────────────────
 const corsHeaders = {
@@ -45,7 +45,7 @@ const RATE_WINDOWS: RateWindow[] = [
 ];
 
 async function checkRateLimit(
-  supabase: ReturnType<typeof createClient>,
+  supabase: SupabaseClient,
   endpoint: string,
   ipHash: string,
 ): Promise<{ limited: boolean; window?: RateWindow; retryAfter?: number }> {
@@ -69,7 +69,7 @@ async function checkRateLimit(
 }
 
 async function recordRateHits(
-  supabase: ReturnType<typeof createClient>,
+  supabase: SupabaseClient,
   endpoint: string,
   ipHash: string,
 ) {
@@ -194,6 +194,15 @@ function formatMileageDisplay(rawMileage: string): string {
   return value;
 }
 
+// A partial lead can have an appointment before the price has been saved.
+function priceRows(price: number | null, min: number | null, max: number | null): string {
+  const value = price == null ? "" : infoRow("Unverbindliche Preiseinschätzung", price.toLocaleString("de-DE") + " EUR");
+  const range = min == null || max == null ? "" : infoRow(
+    "Unverbindliche Preisspanne", min.toLocaleString("de-DE") + " – " + max.toLocaleString("de-DE") + " EUR",
+  );
+  return value + range;
+}
+
 function buildCustomerAppointmentEmail(params: {
   firstName: string;
   lastName: string;
@@ -201,9 +210,9 @@ function buildCustomerAppointmentEmail(params: {
   model: string;
   year: string;
   mileage: string;
-  estimatedPrice: number;
-  priceMin: number;
-  priceMax: number;
+  estimatedPrice: number | null;
+  priceMin: number | null;
+  priceMax: number | null;
   preferredDate: string;
   preferredTime: string;
   deliveryLabel: string;
@@ -253,8 +262,7 @@ function buildCustomerAppointmentEmail(params: {
       ${infoRow("Modell", model)}
       ${infoRow("Baujahr", year)}
       ${infoRow("Kilometerstand", formatMileageDisplay(mileage))}
-      ${infoRow("Unverbindliche Preiseinschätzung", estimatedPrice.toLocaleString("de-DE") + " EUR")}
-      ${infoRow("Unverbindliche Preisspanne", priceMin.toLocaleString("de-DE") + " – " + priceMax.toLocaleString("de-DE") + " EUR")}
+      ${priceRows(estimatedPrice, priceMin, priceMax)}
     </table>
 
     <p style="font-size:14px;color:#334155;line-height:1.7;margin:0 0 28px;">
@@ -302,11 +310,11 @@ function buildAdminAppointmentEmail(params: {
   postalCode: string;
   vin: string;
   desiredPrice: string;
-  estimatedPrice: number;
-  priceMin: number;
-  priceMax: number;
-  marketTrend: string;
-  explanation: string;
+  estimatedPrice: number | null;
+  priceMin: number | null;
+  priceMax: number | null;
+  marketTrend: string | null;
+  explanation: string | null;
   preferredDate: string;
   preferredTime: string;
   deliveryLabel: string;
@@ -362,12 +370,12 @@ function buildAdminAppointmentEmail(params: {
     <!-- Bewertung -->
     <table width="100%" cellpadding="0" cellspacing="0" style="border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;margin-bottom:20px;">
       <tr><td colspan="2" style="background:#0f172a;padding:8px 14px;"><span style="color:#f97316;font-size:12px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;">Bewertung</span></td></tr>
-      ${infoRow("Geschätzter Preis", p.estimatedPrice.toLocaleString("de-DE") + " EUR")}
-      ${infoRow("Preisspanne", p.priceMin.toLocaleString("de-DE") + " – " + p.priceMax.toLocaleString("de-DE") + " EUR")}
-      ${infoRow("Markttrend", p.marketTrend)}
+      ${priceRows(p.estimatedPrice, p.priceMin, p.priceMax)}
+      ${p.marketTrend ? infoRow("Markttrend", p.marketTrend) : ""}
+      ${p.estimatedPrice == null ? infoRow("Preis", "Noch nicht gespeichert") : ""}
     </table>
 
-    <p style="font-size:13px;color:#334155;line-height:1.6;margin:0 0 20px;">${p.explanation}</p>
+    <p style="font-size:13px;color:#334155;line-height:1.6;margin:0 0 20px;">${p.explanation ?? ""}</p>
 
     ${p.photoLinksHtml}
   `;
@@ -462,14 +470,30 @@ Deno.serve(async (req: Request) => {
     .select("id")
     .single();
   if (apptErr) {
-    // Log diagnostic codes without customer data or raw database details.
-    console.error("Appointment insert failed", { code: apptErr.code });
     if (apptErr.code === "23505") {
-      return jsonResp({
-        error: "Für diese Bewertung wurde bereits ein Termin gebucht. Bitte kontaktieren Sie uns, wenn Sie ihn ändern möchten.",
-        code: "appointment_already_exists",
-      }, 409);
+      // The unique estimation_id constraint also serializes simultaneous requests.
+      // Only acknowledge the exact same active appointment. Never change its slot
+      // or trigger notifications again if the first response was lost.
+      const { data: existing, error: lookupError } = await supabase
+        .from("appointments")
+        .select("id, preferred_date, preferred_time, delivery_type, bring_location, archived_at, deleted_at")
+        .eq("estimation_id", estimationId)
+        .maybeSingle();
+      if (!lookupError && existing) {
+        if (
+          !existing.archived_at && !existing.deleted_at &&
+          existing.preferred_date === preferredDate && existing.preferred_time === preferredTime &&
+          existing.delivery_type === deliveryType && existing.bring_location === (bringLocation ?? null)
+        ) {
+          return jsonResp({ appointmentId: existing.id, estimationId, status: "appointment_booked" }, 200);
+        }
+        return jsonResp({
+          error: "Der bisherige Termin wurde nicht geändert. Bitte rufen Sie uns zur Abstimmung an.",
+          code: "appointment_already_exists",
+        }, 409);
+      }
     }
+    console.error("Appointment insert failed", { code: apptErr.code });
     return jsonResp({
       error: "Der Termin konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns.",
       code: "db_error",
@@ -482,12 +506,17 @@ Deno.serve(async (req: Request) => {
     .update({ status: "appointment_booked" })
     .eq("id", estimationId);
 
-  // ── Step 4: Send emails ───────────────────────────────────────────
+  // Once persisted, an email problem must not turn a booked appointment into
+  // a failed HTTP response (e.g. if preparing attachments throws).
   const resendKey = Deno.env.get("RESEND_API_KEY");
   const adminEmail = Deno.env.get("ADMIN_EMAIL") || "info@meinautoverkauf.de";
   const from = `Meinautoverkauf.de <${adminEmail}>`;
 
-  if (resendKey) {
+  const booked = jsonResp({ appointmentId: appt.id, estimationId, status: "appointment_booked" }, 200);
+  await recordRateHits(supabase, "book-appointment", ipHash);
+  if (!resendKey) return booked;
+
+  try {
     const locationInfo =
       deliveryType === "bring_car" && bringLocation
         ? BRANCH_LOCATIONS[bringLocation as BranchLocationId]
@@ -631,12 +660,9 @@ Deno.serve(async (req: Request) => {
         error: String(e),
       });
     }
+  } catch {
+    console.error("Could not prepare appointment notifications");
   }
 
-  // ── Step 5: Rate limit record + return ────────────────────────────
-  await recordRateHits(supabase, "book-appointment", ipHash);
-  return jsonResp(
-    { appointmentId: appt.id, estimationId, status: "appointment_booked" },
-    200,
-  );
+  return booked;
 });

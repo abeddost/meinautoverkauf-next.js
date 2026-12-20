@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Arrow } from './Arrow';
 import { bookAppointment } from '@/lib/supabaseFunctions';
 
@@ -60,6 +60,8 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
   const [time, setTime] = useState('');
   const [bookingError, setBookingError] = useState<string | null>(null);
   const [bookingLoading, setBookingLoading] = useState(false);
+  const [conflict, setConflict] = useState(false);
+  const inFlight = useRef(false);
   const [first, setFirst] = useState(earliestDate);
   const [expanded, setExpanded] = useState(false);
   const location = dropOffLocations.find((item) => item.id === dropOffLocation);
@@ -77,7 +79,7 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitDisabled) return;
+    if (isSubmitDisabled || inFlight.current) return;
     if (date < earliestDate()) {
       goToDay(earliestDate());
       setBookingError('Bitte wählen Sie einen zukünftigen Termin.');
@@ -92,7 +94,9 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
       return;
     }
 
+    inFlight.current = true;
     setBookingLoading(true);
+    let booked = false;
     try {
       const { data, error, status } = await bookAppointment({
         estimationId,
@@ -101,6 +105,10 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
         deliveryType: 'bring_car',
         bringLocation: dropOffLocation,
       });
+      if (status === 409 && error?.code === 'appointment_already_exists') {
+        setConflict(true);
+        return;
+      }
       if (
         error ||
         !data?.appointmentId ||
@@ -114,15 +122,34 @@ const BookingStep: React.FC<BookingStepProps> = ({ estimationId, onComplete, onB
         );
         return;
       }
-      onComplete();
+      booked = true;
     } catch {
       setBookingError(
         'Die Buchung konnte nicht bestätigt werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.'
       );
     } finally {
-      setBookingLoading(false);
+      if (!booked) {
+        inFlight.current = false;
+        setBookingLoading(false);
+      }
     }
+    if (booked) onComplete();
   };
+
+  if (conflict) {
+    return (
+      <section className="booking-choice" role="status">
+        <h1>Termin unverändert</h1>
+        <p>Für diese Bewertung ist bereits ein Termin hinterlegt. Die neue Auswahl wurde nicht übernommen.</p>
+        <a className="astra-button" href="tel:+491782415897">
+          Termin ändern · 0178 2415897
+        </a>
+        <a className="result-back inline-block" href="/auto-bewerten">
+          Anderes Fahrzeug bewerten
+        </a>
+      </section>
+    );
+  }
 
   return (
     <section className="booking-choice">

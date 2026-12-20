@@ -17,7 +17,7 @@ const ConfirmationStep: React.FC<ConfirmationStepProps> = ({ onReset }) => {
       
       <h1 className="mb-4">Vielen Dank für Ihre Buchung!</h1>
       <p className="text-base sm:text-lg lg:text-base text-slate-600 mb-6 sm:mb-10 lg:mb-8 leading-relaxed font-medium px-1">
-        Ihre Buchung war erfolgreich. Wir haben Ihnen eine Bestätigung per E-Mail gesendet. 
+        Ihr Termin ist gespeichert.
         Ein Experte wird Sie innerhalb der nächsten Stunde kontaktieren.
       </p>
 

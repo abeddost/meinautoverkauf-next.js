@@ -4,7 +4,7 @@ import BookingPage from '@/page-components/BookingPage';
 export const metadata: Metadata = {
   title: 'Termin zur Fahrzeugprüfung buchen',
   description:
-    'Wählen Sie Ihren Wunschtermin für die Fahrzeugprüfung – Filial-Abgabe oder Haus-Abholung.',
+    'Wählen Sie Standort, Datum und Uhrzeit für Ihre Fahrzeugprüfung.',
   robots: { index: false, follow: false },
 };
 

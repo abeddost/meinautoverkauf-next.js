@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Header from '@/components/Header';
-import { CourtyardPage } from '@/components/Courtyard';
 import { useRouter } from 'next/navigation';
 import ValuationResults from '@/components/ValuationResults';
 import { CarDetails, ValuationResult } from '@/types';
@@ -24,7 +23,7 @@ const ValuationResultPage: React.FC = () => {
     rawValuation && carDetails ? applyWunschpreisRule(rawValuation, carDetails.desiredPrice) : rawValuation;
 
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState(true);
   const submittedRef = useRef(false);
 
   useEffect(() => {
@@ -36,10 +35,16 @@ const ValuationResultPage: React.FC = () => {
           carDetails?: CarDetails;
           valuation?: ValuationResult;
           estimationId?: string;
+          saved?: boolean;
         };
         setCarDetails(parsed.carDetails);
         setRawValuation(parsed.valuation);
         setEstimationId(parsed.estimationId ?? null);
+        // Returning from appointment selection must not submit or email the lead twice.
+        if (parsed.saved && parsed.estimationId) {
+          submittedRef.current = true;
+          setSubmitting(false);
+        }
       }
     } catch {
       // ignore
@@ -113,15 +118,22 @@ const ValuationResultPage: React.FC = () => {
       .then(({ data, error, status }) => {
         if (data?.estimationId) {
           setEstimationId(data.estimationId);
+          sessionStorage.setItem(
+            'valuation_result',
+            JSON.stringify({ carDetails, valuation, estimationId: data.estimationId, saved: true })
+          );
         } else {
           setSubmitError(
             status === 429
               ? 'Zu viele Anfragen. Bitte kurz warten und Seite neu laden.'
-              : (error?.error ?? 'Speichern fehlgeschlagen. Bitte laden Sie die Seite neu, um einen Termin zu buchen.')
+              : (error?.error ??
+                  'Speichern fehlgeschlagen. Bitte laden Sie die Seite neu, um einen Termin zu buchen.')
           );
         }
       })
-      .catch(() => setSubmitError('Speichern fehlgeschlagen. Bitte laden Sie die Seite neu, um einen Termin zu buchen.'))
+      .catch(() =>
+        setSubmitError('Speichern fehlgeschlagen. Bitte laden Sie die Seite neu, um einen Termin zu buchen.')
+      )
       .finally(() => setSubmitting(false));
   }, [carDetails, valuation, estimationId]);
 
@@ -140,35 +152,40 @@ const ValuationResultPage: React.FC = () => {
   return (
     <div className="astra funnel min-h-screen text-brand-dark flex flex-col">
       <Header />
-      <CourtyardPage>
-        {submitError && (
-          <div role="alert" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 font-semibold">
-            {submitError}
-          </div>
-        )}
-        <ValuationResults
-          valuation={valuation}
-          carDetails={carDetails}
-          onNext={() => {
-            if (typeof window !== 'undefined') {
-              sessionStorage.setItem(
-                'booking_data',
-                JSON.stringify({ carDetails, valuation, estimationId }),
-              );
-            }
-            router.push('/termin-buchen');
-          }}
-          canBook={Boolean(estimationId)}
-          isSubmitting={submitting}
-        />
-        <details className="price-notes">
-          <summary>Details zur Bewertung</summary>
-          {valuation.explanation && <p>{valuation.explanation}</p>}
-          <button type="button" className="result-back" onClick={() => router.replace('/')}>
-            Neues Fahrzeug bewerten
-          </button>
-        </details>
-      </CourtyardPage>
+      <main className="valuation-page">
+        <div className="valuation-panel result-panel">
+          {submitError && (
+            <div
+              role="alert"
+              className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 font-semibold"
+            >
+              {submitError}
+            </div>
+          )}
+          <ValuationResults
+            valuation={valuation}
+            carDetails={carDetails}
+            onNext={() => {
+              if (typeof window !== 'undefined') {
+                sessionStorage.setItem(
+                  'booking_data',
+                  JSON.stringify({ carDetails, valuation, estimationId })
+                );
+              }
+              router.push('/termin-buchen');
+            }}
+            canBook={Boolean(estimationId) && !submitError}
+            isSubmitting={submitting}
+          />
+          <details className="price-notes">
+            <summary>Details zur Bewertung</summary>
+            {valuation.explanation && <p>{valuation.explanation}</p>}
+            <button type="button" className="result-back" onClick={() => router.replace('/auto-bewerten')}>
+              Neues Fahrzeug bewerten
+            </button>
+          </details>
+        </div>
+      </main>
       <Footer showBrandLinks={false} />
     </div>
   );

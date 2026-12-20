@@ -167,8 +167,7 @@
   min-height: max(clamp(608px, 46vw, 810px), calc(100svh - var(--header)));
   padding-block: 32px;
 }
-.courtyard[data-page='home'] .courtyard-inner,
-.courtyard-flow .courtyard-inner {
+.courtyard[data-page='home'] .courtyard-inner {
   width: min(1540px, 90%);
   padding-block: 24px;
 }
@@ -252,7 +251,6 @@
   object-position: 9% 55%;
 }
 .brand-card,
-.courtyard-panel,
 .valuation-card {
   background: white;
   border-radius: 17px;
@@ -303,9 +301,6 @@
   font-size: 14px;
   font-weight: 500;
   margin-top: 16px;
-}
-.courtyard-inner > .trust-note {
-  width: var(--selector);
 }
 .brand-card .vehicle-start {
   margin-block: 21px 22px;
@@ -702,9 +697,6 @@ html:has(.vehicle-picker[open]) {
   .courtyard .start-brand .quick-brands button {
     min-height: 60px;
   }
-  .courtyard .trust-note {
-    margin-top: 10px;
-  }
 }
 @media (min-width: 861px) and (max-width: 1240px) {
   .courtyard-car {
@@ -766,25 +758,13 @@ html:has(.vehicle-picker[open]) {
   .courtyard[data-active='false'] .courtyard-car {
     mask-image: linear-gradient(transparent, black 20%);
   }
-  .courtyard[data-active='true'] .courtyard-scene,
-  .courtyard-flow .courtyard-scene {
+  .courtyard[data-active='true'] .courtyard-scene {
     height: clamp(155px, 46vw, 235px);
   }
-  .courtyard[data-active='true'] .courtyard-car,
-  .courtyard-flow .courtyard-car {
+  .courtyard[data-active='true'] .courtyard-car {
     width: min(128%, 740px);
     object-position: 100% 86%;
   }
-  .courtyard[data-page='booking'] .courtyard-scene {
-    height: clamp(148px, 42vw, 228px);
-  }
-  .courtyard[data-page='booking'] .courtyard-car {
-    width: min(118%, 696px);
-  }
-  .courtyard-inner > .trust-note {
-    display: none;
-  }
-  .courtyard .courtyard-panel,
   .brand-card,
   .valuation-card {
     width: min(490px, 100% - 32px);

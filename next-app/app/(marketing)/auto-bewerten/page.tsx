@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import AutoBewertenWrapper from '@/components/AutoBewertenWrapper';
-import RouteHero from '@/components/RouteHero';
+import ValuationBand from '@/components/ValuationBand';
 
 export const metadata: Metadata = {
   title: 'Auto bewerten – Kostenlose KI-Sofortbewertung',
@@ -12,12 +12,7 @@ export const metadata: Metadata = {
 export default function AutoBewertenRoute() {
   return (
     <>
-      <RouteHero
-        headline="Was ist Ihr Auto wert?"
-        subheadline="Ihre kostenlose Preisspanne in fünf Schritten."
-        accent="bewerten"
-        headlineTag="h2"
-      />
+      <ValuationBand />
       <AutoBewertenWrapper />
     </>
   );

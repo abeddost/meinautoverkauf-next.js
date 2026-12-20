@@ -1,6 +1,6 @@
 'use client';
 
-import { CourtyardPhoto, TrustNote } from './Courtyard';
+import { CourtyardPhoto } from './Courtyard';
 import { useState } from 'react';
 import ValuationForm from './ValuationForm';
 import type { CarDetails, ValuationResult } from '@/types';
@@ -40,7 +40,6 @@ export default function Hero({
           active={active}
           setActive={setActive}
         />
-        {!active && accent === 'home' && <TrustNote>Kostenlos und unverbindlich</TrustNote>}
       </div>
     </section>
   );

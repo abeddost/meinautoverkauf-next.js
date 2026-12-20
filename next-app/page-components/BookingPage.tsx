@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import Header from '@/components/Header';
-import { CourtyardPage } from '@/components/Courtyard';
 import { useRouter } from 'next/navigation';
 import BookingStep from '@/components/BookingStep';
 import Footer from '@/components/Footer';
@@ -59,21 +58,21 @@ const BookingPage: React.FC = () => {
   return (
     <div className="astra funnel min-h-screen text-brand-dark flex flex-col">
       <Header />
-      <CourtyardPage booking>
-        <BookingStep
-          estimationId={estimationId}
-          onComplete={() => router.replace('/vielen-dank')}
-          onBack={() => {
-            if (typeof window !== 'undefined') {
-              sessionStorage.setItem(
-                'valuation_result',
-                JSON.stringify({ carDetails, valuation, estimationId }),
-              );
-            }
-            router.replace('/bewertung-ergebnis');
-          }}
-        />
-      </CourtyardPage>
+      <main className="valuation-page">
+        <div className="valuation-panel booking-panel">
+          <BookingStep
+            estimationId={estimationId}
+            onComplete={() => {
+              // A completed booking cannot be submitted again via browser history.
+              sessionStorage.removeItem('booking_data');
+              sessionStorage.removeItem('valuation_result');
+              sessionStorage.removeItem('valuation_form_data');
+              router.replace('/vielen-dank');
+            }}
+            onBack={() => router.replace('/bewertung-ergebnis')}
+          />
+        </div>
+      </main>
       <Footer showBrandLinks={false} />
     </div>
   );

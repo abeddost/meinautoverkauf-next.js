@@ -43,33 +43,37 @@ export default function ValuationResults({
       <p className="assessed-car">
         {carDetails.brand} {carDetails.model} {carDetails.variant} · {carDetails.year}
       </p>
-      <div className="price-box tnum">
-        Geschätzter Wert
-        <strong>{euros.format(estimatedPrice)}</strong>
-        Unverbindliche Preisspanne
-        <div className="price-track" aria-hidden="true">
-          <span style={{ left: `${position * 100}%` }} />
+      <div className="result-columns">
+        <div className="price-box tnum">
+          Geschätzter Wert
+          <strong>{euros.format(estimatedPrice)}</strong>
+          Unverbindliche Preisspanne
+          <div className="price-track" aria-hidden="true">
+            <span style={{ left: `${position * 100}%` }} />
+          </div>
+          <div className="price-limits">
+            <span>{euros.format(min)}</span>
+            <span>{euros.format(max)}</span>
+          </div>
         </div>
-        <div className="price-limits">
-          <span>{euros.format(min)}</span>
-          <span>{euros.format(max)}</span>
+        <div>
+          <h2>Wie geht es weiter?</h2>
+          <p>
+            Wir prüfen Ihr Auto vor Ort und nennen Ihnen den verbindlichen Kaufpreis. Sie entscheiden dann, ob
+            Sie verkaufen.
+          </p>
+          <button
+            type="button"
+            onClick={onNext}
+            disabled={isSubmitting || !canBook}
+            aria-busy={isSubmitting}
+            className="astra-button"
+          >
+            Termin zur Prüfung wählen <Arrow />
+          </button>
+          <TrustNote>Keine Verkaufsverpflichtung</TrustNote>
         </div>
       </div>
-      <h2>Wie geht es weiter?</h2>
-      <p>
-        Wir prüfen Ihr Auto vor Ort und nennen Ihnen den verbindlichen Kaufpreis. Sie entscheiden dann, ob Sie
-        verkaufen.
-      </p>
-      <button
-        type="button"
-        onClick={onNext}
-        disabled={isSubmitting || !canBook}
-        aria-busy={isSubmitting}
-        className="astra-button"
-      >
-        Termin zur Prüfung wählen <Arrow />
-      </button>
-      <TrustNote>Keine Verkaufsverpflichtung</TrustNote>
     </section>
   );
 }

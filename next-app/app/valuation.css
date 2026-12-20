@@ -1,21 +1,52 @@
-/* The shared Courtyard layout keeps the result and the booking form aligned. */
-.courtyard-flow {
-  flex: 1;
+.valuation-page {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - var(--header));
+  padding: clamp(20px, 4vw, 56px) 16px;
 }
-.courtyard-panel {
+.valuation-panel {
+  background: white;
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 40px);
+  width: min(100%, 560px);
+  min-width: 0;
+  box-shadow: 0 9px 30px #2128380d;
+  border: 1px solid #e8e7e4;
   overflow-wrap: anywhere;
 }
-.courtyard-panel .astra-button {
+@media (min-width: 861px) {
+  .result-panel {
+    width: min(100%, 920px);
+  }
+  .result-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(28px, 4vw, 48px);
+    margin-block: 28px;
+  }
+  .result-columns .price-box {
+    margin: 0;
+    padding: 28px;
+  }
+  .valuation-page:has(.booking-panel) {
+    padding-block: 24px;
+  }
+  .booking-panel {
+    padding-block: 28px;
+  }
+}
+.valuation-panel .astra-button {
   width: 100%;
   margin-top: 26px;
   min-height: 57px;
   gap: 12px;
   font-size: 17px;
 }
-.courtyard-panel .astra-button svg {
+.valuation-panel .astra-button svg {
   flex: none;
 }
-.courtyard-panel h1 {
+.valuation-panel h1 {
   font-size: 33px;
   margin: 19px 0 12px;
   font-weight: 650;
@@ -246,16 +277,16 @@
   text-align: center;
 }
 @media (max-width: 860px) {
-  .courtyard-panel h1 {
+  .valuation-panel h1 {
     font-size: clamp(24px, 7.3vw, 30px);
   }
-  .courtyard-panel .astra-button {
+  .valuation-panel .astra-button {
     font-size: 16px;
     min-height: 53px;
     padding-inline: 10px;
     gap: 9px;
   }
-  .courtyard-panel p {
+  .valuation-panel p {
     font-size: 15px;
   }
   .price-box {
