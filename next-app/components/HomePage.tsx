@@ -55,12 +55,7 @@ export default function HomePage() {
       <RouteHero
         headline="Auto online verkaufen – ohne Inserat"
         headlineTag="h1"
-        subheadline="Kostenlos online bewerten, unverbindliche Preisspanne sehen, Auszahlung per Überweisung oder bar."
-        points={[
-          'Kostenlos online bewerten',
-          'Unverbindliche Preisspanne sehen',
-          'Auszahlung per Überweisung oder bar',
-        ]}
+        subheadline="Fahrzeugdaten eingeben, unverbindliche Preisspanne sehen, Termin zur Prüfung buchen. Die Abmeldung übernehmen wir."
         accent="home"
       />
       <ScrollJourney />
