@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Builds public/og-image.webp, the preview picture shown when a page is shared
+// and that Google may use as an image. Run with: npm run og:image
 import fs from "fs/promises";
 import path from "path";
 import sharp from "sharp";
@@ -6,79 +8,59 @@ import sharp from "sharp";
 const WIDTH = 1200;
 const HEIGHT = 630;
 const OUTPUT_RELATIVE_PATH = "public/og-image.webp";
-const CAR_RELATIVE_PATH = "public/bmw.webp";
+// TODO(owner): the courtyard photo is AI-generated. Replace it with a real photo when available.
+const PHOTO_RELATIVE_PATH = "public/hero/courtyard.webp";
 const LOGO_RELATIVE_PATH = "public/logo.webp";
 
-const buildBackgroundSvg = () => `
-<svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
+// The photo has a plain wall on the left; a light wash keeps the text readable there.
+const buildWashSvg = () => `
+<svg width="${WIDTH}" height="${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f5f9ff"/>
-      <stop offset="50%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#ffe8d5"/>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f6efe6" stop-opacity="0.92"/>
+      <stop offset="28%" stop-color="#f6efe6" stop-opacity="0.72"/>
+      <stop offset="40%" stop-color="#f6efe6" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="glowOrange" cx="0.85" cy="0.2" r="0.65">
-      <stop offset="0%" stop-color="#ffb483" stop-opacity="0.60"/>
-      <stop offset="100%" stop-color="#ffb483" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowBlue" cx="0.15" cy="0.85" r="0.60">
-      <stop offset="0%" stop-color="#b6d3ff" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#b6d3ff" stop-opacity="0"/>
-    </radialGradient>
   </defs>
-  <rect x="0" y="0" width="${WIDTH}" height="${HEIGHT}" fill="url(#bg)"/>
-  <rect x="0" y="0" width="${WIDTH}" height="${HEIGHT}" fill="url(#glowOrange)"/>
-  <rect x="0" y="0" width="${WIDTH}" height="${HEIGHT}" fill="url(#glowBlue)"/>
-  <circle cx="1080" cy="110" r="130" fill="#ffd8bd" opacity="0.35"/>
-  <circle cx="120" cy="520" r="180" fill="#d9e9ff" opacity="0.35"/>
-  <rect x="70" y="390" width="540" height="180" rx="28" fill="#ffffff" fill-opacity="0.78"/>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#wash)"/>
 </svg>
 `;
 
 const buildTextSvg = () => `
-<svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
+<svg width="${WIDTH}" height="${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .headline { font: 800 56px "Arial", "Helvetica", sans-serif; fill: #0f172a; }
-    .subline { font: 600 33px "Arial", "Helvetica", sans-serif; fill: #334155; }
-    .brand { font: 700 22px "Arial", "Helvetica", sans-serif; fill: #c2410c; letter-spacing: 0.08em; text-transform: uppercase; }
+    .headline { font: 800 58px "Helvetica Neue", "Arial", sans-serif; fill: #0f172a; }
+    .subline { font: 500 27px "Helvetica Neue", "Arial", sans-serif; fill: #334155; }
+    .brand { font: 700 20px "Helvetica Neue", "Arial", sans-serif; fill: #b53e00; letter-spacing: 0.08em; }
   </style>
-  <text class="headline" x="92" y="250">Auto verkaufen?</text>
-  <text class="headline" x="92" y="320">Schnell &amp; unkompliziert.</text>
-  <text class="subline" x="92" y="446">Kostenlose Online-Bewertung &amp;</text>
-  <text class="subline" x="92" y="492">Verkaufspreis online erhalten</text>
-  <text class="brand" x="92" y="552">MEINAUTOVERKAUF.DE</text>
+  <text class="headline" x="64" y="214">Auto online</text>
+  <text class="headline" x="64" y="282">verkaufen –</text>
+  <text class="headline" x="64" y="350">ohne Inserat</text>
+  <text class="subline" x="64" y="418">Kostenlos online bewerten,</text>
+  <text class="subline" x="64" y="456">Abmeldung inklusive.</text>
+  <text class="brand" x="64" y="566">MEINAUTOVERKAUF.DE</text>
 </svg>
 `;
 
 async function main() {
   const root = process.cwd();
   const outputPath = path.join(root, OUTPUT_RELATIVE_PATH);
-  const carPath = path.join(root, CAR_RELATIVE_PATH);
-  const logoPath = path.join(root, LOGO_RELATIVE_PATH);
 
-  const [carBuffer, logoBuffer] = await Promise.all([
-    sharp(carPath)
-      .resize({ width: 650, fit: "contain", withoutEnlargement: true })
-      .webp({ quality: 92 })
+  const [photoBuffer, logoBuffer] = await Promise.all([
+    sharp(path.join(root, PHOTO_RELATIVE_PATH))
+      .resize({ height: HEIGHT })
+      .extract({ left: 60, top: 0, width: WIDTH, height: HEIGHT })
       .toBuffer(),
-    sharp(logoPath)
+    sharp(path.join(root, LOGO_RELATIVE_PATH))
       .resize({ width: 260, fit: "contain", withoutEnlargement: true })
       .png()
       .toBuffer(),
   ]);
 
-  const image = await sharp({
-    create: {
-      width: WIDTH,
-      height: HEIGHT,
-      channels: 3,
-      background: "#ffffff",
-    },
-  })
+  const image = await sharp(photoBuffer)
     .composite([
-      { input: Buffer.from(buildBackgroundSvg()) },
-      { input: carBuffer, left: 520, top: 210 },
-      { input: logoBuffer, left: 90, top: 70 },
+      { input: Buffer.from(buildWashSvg()) },
+      { input: logoBuffer, left: 60, top: 64 },
       { input: Buffer.from(buildTextSvg()) },
     ])
     .webp({ quality: 82, effort: 6 })
