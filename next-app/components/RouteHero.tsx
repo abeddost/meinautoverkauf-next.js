@@ -12,6 +12,9 @@ interface RouteHeroProps {
   subheadline: string;
   accent: 'home' | 'bewerten' | 'verkaufen' | 'vorteile' | 'ratgeber';
   headlineTag?: 'h1' | 'h2';
+  /** Links shown as buttons under the subheadline; the first is the main one. */
+  actions?: { label: string; href: string }[];
+  variant?: 'hero' | 'form';
 }
 
 export default function RouteHero({
@@ -19,6 +22,8 @@ export default function RouteHero({
   subheadline,
   accent,
   headlineTag = 'h2',
+  actions,
+  variant,
 }: RouteHeroProps) {
   const router = useRouter();
 
@@ -83,6 +88,8 @@ export default function RouteHero({
       subheadline={subheadline}
       accent={accent}
       headlineTag={headlineTag}
+      actions={actions}
+      variant={variant}
     />
   );
 }

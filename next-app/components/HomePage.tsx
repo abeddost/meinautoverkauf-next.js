@@ -56,6 +56,10 @@ export default function HomePage() {
         headline="Auto verkaufen ohne Inserat."
         headlineTag="h1"
         subheadline="Autoankauf in Deutschland – Wir kaufen Ihr Auto zum fairen Preis"
+        actions={[
+          { label: 'Auto bewerten', href: '/bewertung-starten' },
+          { label: 'Wie es funktioniert', href: '#evaluate' },
+        ]}
         accent="home"
       />
       <ScrollJourney />

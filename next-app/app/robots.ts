@@ -11,6 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/admin',
           '/admin/',
+          '/bewertung-starten',
           '/bewertung-laeuft',
           '/bewertung-ergebnis',
           '/termin-buchen',

@@ -20,6 +20,8 @@ interface ValuationFormProps {
   onValuationComplete: (details: CarDetails, result: ValuationResult) => void;
   /** If provided, form will navigate to analyzing page with formData instead of calling API inline. */
   onValuationSubmit?: (formData: CarDetails) => void;
+  /** Open the "Alle Marken" list as soon as the form appears. */
+  openBrandPicker?: boolean;
 }
 
 type FormPage = 1 | 2 | 3 | 4 | 5;
@@ -47,6 +49,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
   setActive,
   onValuationComplete,
   onValuationSubmit,
+  openBrandPicker = false,
 }) => {
   const [loading, setLoading] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState('Berechnung läuft …');
@@ -155,6 +158,14 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
     if (optionsData || optionsLoading) return;
     void ensureOptionsLoaded().catch(() => setOptionError(true));
   }, [ensureOptionsLoaded, optionsData, optionsLoading]);
+
+  useEffect(() => {
+    if (!openBrandPicker) return;
+    handleOptionsIntent();
+    setPicker('brand');
+    // Only on first mount: the visitor came here to pick a brand.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Object URLs for photo preview thumbnails (revoke on cleanup)
   useEffect(() => {
@@ -660,7 +671,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
       )}
       {!active ? (
         <>
-          <h2 tabIndex={-1}>Ihre Fahrzeugmarke auswählen und verkaufen</h2>
+          <h2 tabIndex={-1}>Fahrzeugmarke wählen und kostenlos bewerten</h2>
           <QuickBrands pick={selectBrand} />
           <button
             type="button"
