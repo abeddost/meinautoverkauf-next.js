@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import AutoVerkaufenContent from '@/page-components/AutoVerkaufen';
 import { SellIntro } from '@/components/MarketingIntros';
+import RouteHero from '@/components/RouteHero';
 
 export const metadata: Metadata = {
   title: {
@@ -15,6 +16,12 @@ export const metadata: Metadata = {
 export default function AutoVerkaufenRoute() {
   return (
     <>
+      <RouteHero
+        headline="Auto verkaufen in ganz Deutschland."
+        subheadline="Erfahren Sie kostenlos, was Ihr Auto wert ist. Ob Sie verkaufen, entscheiden Sie nach der Prüfung vor Ort."
+        accent="verkaufen"
+        headlineTag="h1"
+      />
       <SellIntro />
       <AutoVerkaufenContent />
     </>

@@ -1,19 +1,34 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import type { ReactNode } from 'react';
 
-export function CourtyardPhoto() {
+/**
+ * Desktop: mirrored photos (number plate kept the right way round), car on the left, form on the right.
+ * Phones: the original grey Mercedes on every page, as a strip between headline and form.
+ * TODO(owner): all hero photos are AI-generated; replace with real photos of the yard.
+ */
+export function CourtyardPhoto({ home }: { home: boolean }) {
+  const common = { alt: '', sizes: '(max-width: 860px) 155vw, 100vw', quality: 86, priority: true };
+  const { props: desktop } = getImageProps({
+    ...common,
+    src: home ? '/hero/porsche-mirrored.webp' : '/hero/courtyard-black-mercedes-mirrored.webp',
+    width: 1448,
+    height: 1086,
+  });
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({
+    ...common,
+    src: '/hero/courtyard.webp',
+    width: 1774,
+    height: 887,
+  });
   return (
     <div className="courtyard-scene">
-      <Image
-        className="courtyard-car"
-        src="/hero/courtyard.webp"
-        alt=""
-        width={1774}
-        height={887}
-        sizes="(max-width: 860px) 155vw, 100vw"
-        quality={86}
-        priority
-      />
+      <picture>
+        <source media="(max-width: 860px)" srcSet={mobileSrcSet} />
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- alt="" comes from getImageProps */}
+        <img {...desktop} className="courtyard-car" />
+      </picture>
     </div>
   );
 }

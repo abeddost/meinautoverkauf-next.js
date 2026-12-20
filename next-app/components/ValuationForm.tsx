@@ -685,13 +685,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
           <h2 tabIndex={-1}>Kostenlose Autobewertung</h2>
           <div className="step-nav">
             <span>Schritt 1 von {steps.length}</span>
-            <span className="estimate-time">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="9.5" />
-                <path d="M12 6v6l4 2" />
-              </svg>
-              2 Min.
-            </span>
+            <span>Etwa 2 Minuten</span>
           </div>
         </>
       ) : (

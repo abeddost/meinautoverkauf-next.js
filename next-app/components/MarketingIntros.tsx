@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow } from './Arrow';
-import ValuationBand from './ValuationBand';
 
 const steps = [
   ['Online bewerten', 'Sie geben Ihre Fahrzeugdaten ein und sehen eine erste Preisspanne.'],
@@ -23,11 +22,8 @@ export function SellIntro() {
   return (
     <section className="page-intro sell-intro">
       <div className="astra-wrap">
-        <div>
-          <h1>Auto verkaufen in ganz Deutschland.</h1>
-          <p>Erfahren Sie kostenlos, was Ihr Auto wert ist. Ob Sie verkaufen, entscheiden Sie nach der Prüfung vor Ort.</p>
-          <ValuationBand layout="inline" align="start" />
-        </div>
+        {/* Headline, intro and form are in the page's photo hero (RouteHero). */}
+        <h2>So läuft der Verkauf ab.</h2>
         <ol aria-label="Ablauf des Verkaufs">
           {steps.map(([title, copy], i) => (
             <li key={title}>

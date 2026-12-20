@@ -28,12 +28,12 @@ export default function Hero({
   return (
     <section className="courtyard" data-active={active} data-page={accent}>
       <div className="astra-wrap courtyard-inner">
-        <div className={active ? 'sr-only' : 'pitch'}>
+        <div className="pitch">
           {eyebrow && <p className="pitch-eyebrow">{eyebrow}</p>}
           <Title>{headline}</Title>
           <p>{subheadline}</p>
         </div>
-        <CourtyardPhoto />
+        <CourtyardPhoto home={accent === 'home'} />
         <ValuationForm
           onValuationComplete={onValuationComplete}
           onValuationSubmit={onValuationSubmit}
