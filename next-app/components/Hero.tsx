@@ -12,7 +12,6 @@ interface HeroProps {
   subheadline: string;
   accent: 'home' | 'bewerten' | 'verkaufen' | 'vorteile' | 'ratgeber';
   headlineTag?: 'h1' | 'h2';
-  points?: string[];
 }
 
 export default function Hero({
@@ -22,7 +21,6 @@ export default function Hero({
   subheadline,
   accent,
   headlineTag: Title = 'h1',
-  points,
 }: HeroProps) {
   const [active, setActive] = useState(false);
   return (
@@ -30,20 +28,7 @@ export default function Hero({
       <div className="astra-wrap courtyard-inner">
         <div className={active ? 'sr-only' : 'pitch'}>
           <Title>{headline}</Title>
-          {points?.length ? (
-            <ul className="pitch-points">
-              {points.map((point) => (
-                <li key={point}>
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
-                  </svg>
-                  {point}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>{subheadline}</p>
-          )}
+          <p>{subheadline}</p>
         </div>
         <Image
           className="courtyard-car"

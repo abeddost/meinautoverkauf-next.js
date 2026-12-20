@@ -180,35 +180,11 @@
   margin-bottom: 30px;
 }
 .pitch :is(h1, h2) {
-  font-size: clamp(44px, 3.75vw, 56px);
-  font-weight: 650;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(48px, 4.24vw, 61px);
+  font-weight: 635;
+  line-height: 1.025;
+  letter-spacing: -0.055em;
   text-wrap: balance;
-}
-.pitch-points {
-  display: grid;
-  gap: 10px;
-  margin-top: 22px;
-  color: #1f2937;
-  font-size: 17px;
-  line-height: 1.35;
-  font-weight: 500;
-}
-.pitch-points li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.pitch-points svg {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: #b53e00;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .pitch p {
   max-width: 325px;
@@ -615,12 +591,7 @@ html:has(.vehicle-picker[open]) {
     background: linear-gradient(#f6e5d3 calc(100% - 237px), white 0);
   }
   .pitch :is(h1, h2) {
-    font-size: clamp(34px, 9.6vw, 46px);
-  }
-  .pitch-points {
-    gap: 8px;
-    margin-top: 16px;
-    font-size: 16px;
+    font-size: clamp(36px, 11vw, 50px);
   }
   .pitch p {
     font-size: 16px;

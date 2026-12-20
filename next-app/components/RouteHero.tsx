@@ -12,8 +12,6 @@ interface RouteHeroProps {
   subheadline: string;
   accent: 'home' | 'bewerten' | 'verkaufen' | 'vorteile' | 'ratgeber';
   headlineTag?: 'h1' | 'h2';
-  /** Short facts shown as a checklist instead of the subheadline paragraph. */
-  points?: string[];
 }
 
 export default function RouteHero({
@@ -21,7 +19,6 @@ export default function RouteHero({
   subheadline,
   accent,
   headlineTag = 'h2',
-  points,
 }: RouteHeroProps) {
   const router = useRouter();
 
@@ -86,7 +83,6 @@ export default function RouteHero({
       subheadline={subheadline}
       accent={accent}
       headlineTag={headlineTag}
-      points={points}
     />
   );
 }
