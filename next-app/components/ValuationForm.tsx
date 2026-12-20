@@ -660,7 +660,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({
       )}
       {!active ? (
         <>
-          <h2 tabIndex={-1}>Marke auswählen</h2>
+          <h2 tabIndex={-1}>Ihre Fahrzeugmarke auswählen und verkaufen</h2>
           <QuickBrands pick={selectBrand} />
           <button
             type="button"
