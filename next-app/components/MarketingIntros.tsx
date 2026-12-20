@@ -25,9 +25,8 @@ export function SellIntro() {
         {/* Headline, intro and form are in the page's photo hero (RouteHero). */}
         <h2>So läuft der Verkauf ab.</h2>
         <ol aria-label="Ablauf des Verkaufs">
-          {steps.map(([title, copy], i) => (
+          {steps.map(([title, copy]) => (
             <li key={title}>
-              <span aria-hidden="true">0{i + 1}</span>
               <div>
                 <h2>{title}</h2>
                 <p>{copy}</p>

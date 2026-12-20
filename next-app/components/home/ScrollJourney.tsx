@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Arrow } from '../Arrow';
 
 const steps = [
   [
@@ -143,9 +142,6 @@ export default function ScrollJourney() {
       <div className="drive-intro">
         <h2>So läuft der Verkauf ab</h2>
         <p>Vier Schritte bis zum Verkauf. Die ersten drei erledigen Sie bequem online.</p>
-        <a className="text-link" href="#bewerten">
-          Fahrzeug bewerten <Arrow />
-        </a>
       </div>
       <div className="drive-stages" ref={journey}>
         <Road />

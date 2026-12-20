@@ -68,9 +68,6 @@ export default function HomePage() {
               Wir kaufen Ihr Auto direkt, vom Kleinwagen bis zum Oldtimer. Sie sparen sich das Inserat, Anrufe
               von Interessenten und Probefahrten. Bei Fragen erreichen Sie uns persönlich.
             </p>
-            <Link className="text-link" href="/auto-verkaufen">
-              Mehr zum Verkauf <Arrow />
-            </Link>
           </div>
         </div>
       </section>
@@ -136,9 +133,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <ValuationGuide>
-        <VehicleArt />
-      </ValuationGuide>
+      <ValuationGuide />
 
       <section className="astra-wrap editorial-split home-damage" id="motorschaden">
         <div>
@@ -198,10 +193,8 @@ export default function HomePage() {
       <FAQSection />
       <section id="zufriedenheit" className="astra-wrap home-final">
         <div>
-          <h2>Bereit für die Bewertung?</h2>
-          <Link href="/ratgeber" className="text-link">
-            Zum Verkaufsratgeber <Arrow />
-          </Link>
+          <h2>Ihre Preisspanne in fünf Schritten.</h2>
+          <p>Kostenlos und unverbindlich. Ob Sie verkaufen, entscheiden Sie nach der Prüfung vor Ort.</p>
         </div>
         <a href="#bewerten" className="astra-button">
           Auto bewerten <Arrow />

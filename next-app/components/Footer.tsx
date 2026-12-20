@@ -66,7 +66,7 @@ const Footer: React.FC<FooterProps> = ({ showBrandLinks = true }) => {
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
-              Wir vereinfachen den Autoverkauf für Privatpersonen – transparent, nachvollziehbar und mit marktgerechten Preisen.
+              Wir kaufen Gebrauchtwagen von Privatpersonen. Bewertung online, Prüfung und Kaufvertrag vor Ort, Abmeldung kostenlos.
             </p>
             {!isHomepage && (
               <address className="mt-5 not-italic text-sm leading-relaxed text-slate-300">
