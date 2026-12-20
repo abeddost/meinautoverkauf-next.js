@@ -801,26 +801,6 @@ html:has(.vehicle-picker[open]) {
   max-width: 490px;
   padding-right: 24px;
 }
-.home-feature {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--warm);
-}
-.home-feature img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 38% center;
-}
-.home-feature > div {
-  max-width: 660px;
-  align-self: center;
-  padding: clamp(48px, 6vw, 96px) var(--gutter);
-}
-.home-feature p a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -834,6 +814,7 @@ html:has(.vehicle-picker[open]) {
   color: #b53e00;
 }
 .home-compare {
+  border-top: 1px solid var(--rule);
   padding-block: clamp(50px, 6vw, 88px);
 }
 .home-compare > p {
@@ -885,7 +866,6 @@ html:has(.vehicle-picker[open]) {
 }
 @media (max-width: 860px) {
   .home-process,
-  .home-feature,
   .home-more .astra-wrap,
   .home-final {
     grid-template-columns: 1fr;
@@ -894,15 +874,6 @@ html:has(.vehicle-picker[open]) {
   .home-process,
   .home-final {
     padding-block: 42px;
-  }
-  .home-feature {
-    gap: 0;
-  }
-  .home-feature img {
-    height: clamp(210px, 52vw, 365px);
-  }
-  .home-feature > div {
-    max-width: none;
   }
   .home-final {
     flex-direction: column;
@@ -924,20 +895,47 @@ html:has(.vehicle-picker[open]) {
   font-weight: 625;
   line-height: 1.04;
 }
+.sell-intro {
+  background: var(--warm);
+}
+.sell-intro .astra-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(44px, 7vw, 100px);
+  padding-block: clamp(56px, 6vw, 92px);
+}
+.sell-intro h1 {
+  text-wrap: balance;
+}
+.sell-intro .astra-button {
+  margin-top: 28px;
+}
+.sell-intro li {
+  display: flex;
+  gap: 20px;
+  padding-block: 22px;
+  border-top: 1px solid var(--rule);
+}
+.sell-intro li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
 .intro-photo {
   position: relative;
-  background: var(--warm);
   display: flex;
   align-items: center;
-  min-height: clamp(460px, 39vw, 620px);
+  min-height: clamp(410px, 32vw, 580px);
+  background: var(--ink);
+  color: white;
 }
 .intro-photo img {
   position: absolute;
   inset: 0 0 0 auto;
   height: 100%;
-  width: 57%;
+  width: 59%;
   object-fit: cover;
-  object-position: 38% center;
+  object-position: 60% center;
+  mask-image: linear-gradient(to right, transparent, #000 22%);
 }
 .intro-photo .astra-wrap {
   padding-block: 54px;
@@ -949,17 +947,7 @@ html:has(.vehicle-picker[open]) {
 .intro-photo .astra-button {
   margin-top: 34px;
 }
-.intro-photo.evening {
-  min-height: clamp(410px, 32vw, 580px);
-  background: var(--ink);
-  color: white;
-}
-.intro-photo.evening img {
-  width: 59%;
-  object-position: 60% center;
-  mask-image: linear-gradient(to right, transparent, #000 22%);
-}
-.page-intro .evening p {
+.page-intro .intro-photo p {
   color: #e3e8f0;
   max-width: 365px;
 }
@@ -978,19 +966,19 @@ html:has(.vehicle-picker[open]) {
   border-top: 1px solid var(--rule);
   padding-top: 24px;
 }
-.topic-links li > span,
+.sell-intro li > span,
 .guide-feature div > span:first-child {
   color: #ae4100;
   font-weight: 585;
 }
-.topic-links h3 {
+.sell-intro li h2 {
   font-size: 22px;
   line-height: 1.2;
   letter-spacing: -0.03em;
   font-weight: 600;
 }
-.page-intro .topic-links p {
-  margin-top: 14px;
+.sell-intro li p {
+  margin-top: 8px;
 }
 .intro-below table {
   width: 100%;
@@ -1083,38 +1071,37 @@ html:has(.vehicle-picker[open]) {
   display: none;
 }
 @media (max-width: 860px) {
+  .sell-intro .astra-wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 38px;
+  }
+  .sell-intro .astra-button {
+    width: 100%;
+    margin-top: 24px;
+  }
+  .sell-intro li {
+    padding-block: 18px;
+    gap: 14px;
+  }
   .intro-photo {
     display: block;
     min-height: 0;
   }
   .intro-photo .astra-wrap {
-    padding-block: 32px 26px;
+    padding-block: 32px 0;
   }
   .intro-photo :is(h1, p) {
     max-width: 500px;
-    text-wrap: balance;
   }
-  .intro-photo .astra-button {
-    width: 100%;
-    margin-top: 24px;
-  }
-  .intro-photo img,
-  .intro-photo.evening img {
+  .intro-photo img {
     position: static;
     height: clamp(200px, 55vw, 350px);
     width: 100%;
-  }
-  .intro-photo.evening img {
     mask-image: linear-gradient(transparent, #000 22%);
   }
-  .intro-photo.evening .astra-button {
+  .intro-photo .astra-button {
     display: none;
-  }
-  .intro-photo.evening .astra-wrap {
-    padding-bottom: 0;
-  }
-  .intro-photo.evening {
-    min-height: 0;
   }
   .page-intro .intro-below > h2 {
     font-size: clamp(25px, 7.4vw, 32px);
@@ -1189,7 +1176,7 @@ html:has(.vehicle-picker[open]) {
   .intro-photo h1 {
     font-size: 34px;
   }
-  .intro-photo.evening p {
+  .page-intro .intro-photo p {
     max-width: 34vw;
   }
 }

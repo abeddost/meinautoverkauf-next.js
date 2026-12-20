@@ -11,7 +11,7 @@ Shared layout rules live in `app/astra.css`. The admin interface uses its own la
   Treat the images in `public/hero` as illustrative. They do not document the
   dealership or its inventory. The car sits on the right so that the desktop
   headline and controls remain on a light background.
-- `components/HomePage.tsx` contains the sales accordion, local information,
+- `components/HomePage.tsx` contains the sales accordion,
   comparison, FAQ and final link back to the form. The compact comparison on
   phones lives in `components/home/ComparisonMobile.tsx`.
 - `components/MarketingIntros.tsx` contains the entrances to Verkaufen, Vorteile

@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import RouteHero from './RouteHero';
 import FAQSection from './FAQSection';
@@ -12,7 +11,7 @@ const steps = [
   ],
   [
     'Termin zur Prüfung buchen',
-    'Wählen Sie einen Termin in Bodenheim, Rüsselsheim oder Wiesbaden. Im Rhein-Main-Gebiet ist nach Absprache auch eine Abholung möglich.',
+    'Wählen Sie online den Standort und den Termin für die Fahrzeugprüfung. Im Rhein-Main-Gebiet ist nach Absprache auch eine Abholung möglich.',
   ],
   [
     'Angebot vor Ort prüfen',
@@ -71,13 +70,16 @@ export default function HomePage() {
       <RouteHero
         headline="Auto verkaufen ohne Inserat."
         headlineTag="h1"
-        subheadline="Kostenlose Bewertung vom Autohaus HF in Bodenheim."
+        subheadline="Autoankauf in Deutschland – Wir kaufen Ihr Auto zum fairen Preis"
         accent="home"
       />
       <section id="evaluate" className="astra-wrap home-process">
         <div>
           <h2>So läuft der Verkauf ab</h2>
           <p>Sie entscheiden erst nach der Prüfung vor Ort, ob Sie Ihr Auto verkaufen.</p>
+          <Link className="text-link" href="/auto-verkaufen">
+            Mehr zum Verkauf <Arrow />
+          </Link>
         </div>
         <div>
           {steps.map(([title, description], index) => (
@@ -86,31 +88,6 @@ export default function HomePage() {
               <p>{description}</p>
             </details>
           ))}
-        </div>
-      </section>
-
-      <section id="warum" className="home-feature">
-        <Image
-          src="/hero/rhein.webp"
-          width={1942}
-          height={809}
-          sizes="(max-width: 860px) 100vw, 55vw"
-          alt="Mercedes-Kombi am Rhein"
-        />
-        <div>
-          <h2>Ihr Autohaus in Bodenheim</h2>
-          <p>
-            Bei Autohaus HF haben Sie vom ersten Gespräch bis zur Übergabe einen persönlichen Ansprechpartner. Sie
-            erreichen uns am Kümmerling 41a in Bodenheim.
-          </p>
-          <p>
-            Wir kaufen Autos in ganz Deutschland. Rund um <Link href="/autoankauf-mainz">Mainz</Link>,{' '}
-            <Link href="/autoankauf-wiesbaden">Wiesbaden</Link> und{' '}
-            <Link href="/autoankauf-frankfurt">Frankfurt</Link> kommen wir nach Absprache auch zu Ihnen.
-          </p>
-          <Link className="text-link" href="/auto-verkaufen">
-            Mehr zum Verkauf <Arrow />
-          </Link>
         </div>
       </section>
 
