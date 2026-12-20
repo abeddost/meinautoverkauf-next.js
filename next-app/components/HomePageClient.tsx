@@ -4,6 +4,8 @@ import React, { Suspense, lazy } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Hero from '@/components/Hero';
+import ScrollJourney, { type JourneyStep } from '@/components/home/ScrollJourney';
+import ComparisonMobile from '@/components/home/ComparisonMobile';
 import type { CarDetails, ValuationResult } from '@/types';
 import { savePartialLead } from '@/lib/supabaseFunctions';
 import { consumePendingPhotoPromise } from '@/lib/pendingPhotoUpload';
@@ -11,38 +13,70 @@ import { setPendingPartialSavePromise } from '@/lib/pendingPartialSave';
 
 const FAQSection = lazy(() => import('@/components/FAQSection'));
 
-const STEPS = [
+/* The real process, worded as the result page and booking flow word it (commit 0acf3b9). */
+const JOURNEY_STEPS: JourneyStep[] = [
   {
-    num: '01',
     title: 'Fahrzeugdaten eingeben',
-    desc: 'Gib online die wichtigsten Fahrzeugdaten ein – kostenlos und unverbindlich.',
-    img: '/3-steps/fahrzeugdaten-online-eingeben.webp',
-    imgSmall: '/3-steps/fahrzeugdaten-online-eingeben-288.webp',
+    text: 'Marke, Modell, Erstzulassung, Laufleistung und Zustand. Das dauert ein paar Minuten und ist kostenlos.',
+    where: 'Online',
   },
   {
-    num: '02',
-    title: 'Fairen Preis erhalten',
-    desc: 'Du erhältst eine transparente Preiseinschätzung auf Basis aktueller Marktdaten.',
-    img: '/3-steps/preis-erhalten.webp',
-    imgSmall: '/3-steps/preis-erhalten-288.webp',
+    title: 'Unverbindliche Preisspanne sehen',
+    text: 'Direkt danach sehen Sie, in welchem Bereich der Preis für Ihr Auto liegt. Diese Preisspanne ist unverbindlich.',
+    where: 'Online, direkt im Anschluss',
   },
   {
-    num: '03',
-    title: 'Termin wählen & Geld erhalten',
-    desc: 'Wähle einen passenden Übergabetermin und erhalte die Auszahlung bequem per Banküberweisung.',
-    img: '/3-steps/abgabe-termin-buchen-geld-erhalten.webp',
-    imgSmall: '/3-steps/abgabe-termin-buchen-geld-erhalten-288.webp',
+    title: 'Termin zur Prüfung buchen',
+    text: 'Sie wählen online einen Termin in Bodenheim, Rüsselsheim oder Wiesbaden. Im Rhein-Main-Gebiet holen wir das Auto nach Absprache auch bei Ihnen ab.',
+    where: 'Online',
+  },
+  {
+    title: 'Prüfung, Kaufvertrag und Auszahlung',
+    // TODO(owner): confirm the payout time ("innerhalb weniger Stunden" in the FAQ) before adding it here.
+    text: 'Wir prüfen das Auto vor Ort und nennen Ihnen den verbindlichen Preis. Sind Sie einverstanden, unterschreiben Sie den Kaufvertrag und bekommen das Geld per Banküberweisung oder bar. Die Abmeldung übernehmen wir kostenlos.',
+    where: 'Vor Ort',
   },
 ];
 
-const VORTEILE = [
-  { label: 'Sie sparen Zeit', text: 'Keine Anzeigen schalten, keine Fotos aufnehmen, keine potenziellen Käufer empfangen' },
-  { label: 'Sie sparen Nerven', text: 'Keine Preisverhandlungen oder unseriöse Interessenten' },
-  { label: 'Sie erhalten faire Preise', text: 'KI-gestützte Bewertung, oft höher als Angebote lokaler Händler' },
-  { label: 'Maximale Sicherheit', text: 'Keine Betrüger, sichere Banküberweisung, rechtssichere Dokumentation' },
-  { label: 'Abholung', text: 'Im Rhein-Main-Gebiet nach Absprache auch bei Ihnen zu Hause' },
-  { label: 'Blitzschnelle Auszahlung', text: 'Geld in weniger Stunden auf Ihrem Konto' },
-  { label: 'Keine Gewährleistung', text: 'Sie verkaufen "wie gesehen" ohne spätere Haftung' },
+/* Honest comparison. Every claim in the Meinautoverkauf column is taken from the existing site copy. */
+const COMPARISON_COLUMNS = ['Privat inserieren', 'Händler vor Ort', 'Meinautoverkauf.de'] as const;
+const COMPARISON_ROWS: { label: string; values: [string, string, string] }[] = [
+  {
+    label: 'Aufwand',
+    values: [
+      'Fotos, Inserat, Anrufe, Besichtigungen und Probefahrten',
+      'Mehrere Händler anfahren und Angebote vergleichen',
+      'Fahrzeugdaten online eingeben und einen Termin buchen',
+    ],
+  },
+  {
+    label: 'Zeit bis zum Verkauf',
+    values: ['Oft Wochen, je nach Nachfrage', 'Ein bis mehrere Termine', 'Ein Termin zur Prüfung'],
+  },
+  {
+    label: 'Preis',
+    values: [
+      'Meist der höchste, wenn Sie Zeit haben und verhandeln',
+      'Händler rechnen Aufbereitung, Standzeit und Marge ein',
+      'Unverbindliche Preisspanne vorab, verbindlicher Preis nach der Prüfung',
+    ],
+  },
+  {
+    label: 'Risiko',
+    values: [
+      'Gefälschte Überweisungen, ungedeckte Schecks, Streit über Mängel',
+      'Gering',
+      'Gering. Sie verkaufen wie gesehen, ohne spätere Gewährleistung',
+    ],
+  },
+  {
+    label: 'Auszahlung',
+    values: ['Je nach Käufer', 'Je nach Händler', 'Banküberweisung oder bar'],
+  },
+  {
+    label: 'Abmeldung',
+    values: ['Machen Sie oder der Käufer', 'Je nach Händler', 'Übernehmen wir kostenlos'],
+  },
 ];
 
 const VERSPRECHEN = [
@@ -123,106 +157,104 @@ export default function HomePageClient() {
       <Hero
         onValuationComplete={handleValuationComplete}
         onValuationSubmit={handleValuationSubmit}
-        headline="Auto verkaufen online – Einfach, schnell & stressfrei"
+        headline="Auto verkaufen ohne Inserat"
         subheadline="Autoankauf in Deutschland – Wir kaufen Ihr Auto zum fairen Preis"
         accent="home"
       />
 
-      {/* 3-Step Process */}
-      <section id="evaluate" className="defer-render relative py-20 bg-white border-b border-slate-100 overflow-hidden">
-        <div className="hidden md:block absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-orange-100/60 to-transparent rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-blue-100/50 to-transparent rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 w-80 h-80 border-4 border-orange-200/40 rounded-full -translate-x-1/2 -translate-y-1/2" />
-          <div className="absolute top-20 right-40 w-32 h-32 bg-orange-200/30 rounded-full blur-xl" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-xl md:text-2xl font-black text-brand-dark mb-5">
-              So funktioniert der Auto Ankauf bei uns – In 3 einfachen Schritten
-            </h2>
-            <p className="text-slate-600 font-medium leading-relaxed">
-              Der Prozess könnte kaum einfacher sein. Auto online verkaufen in Deutschland war nie so unkompliziert – in nur drei Schritten von der ersten Anfrage bis zum Geld auf Ihrem Konto.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
-            {STEPS.map((step, i) => (
-              <div
-                key={i}
-                className="relative bg-white rounded-[2rem] border border-slate-100 shadow-[0_20px_40px_-28px_rgba(15,23,42,0.45)] overflow-hidden"
-              >
-                <div className="absolute top-4 right-5 text-3xl font-black text-orange-100">{step.num}</div>
-                <img
-                  src={step.imgSmall}
-                  srcSet={`${step.imgSmall} 288w, ${step.img} 640w`}
-                  sizes="(max-width: 767px) 100vw, 288px"
-                  alt={step.title}
-                  width={400}
-                  height={224}
-                  className="w-full h-56 object-contain bg-slate-50/80 p-4"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="p-6">
-                  <h3 className="text-base md:text-lg font-black text-brand-dark mb-3">{step.title}</h3>
-                  <p className="text-slate-600 font-medium leading-relaxed">{step.desc}</p>
-                </div>
+      {/* So funktioniert der Ankauf: scroll journey */}
+      <section id="evaluate" className="relative py-20 lg:py-28 bg-white border-b border-slate-100">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-32">
+                <h2 className="text-2xl md:text-3xl font-black text-brand-dark mb-5">So funktioniert der Autoankauf bei uns</h2>
+                <p className="text-slate-600 font-medium leading-relaxed">
+                  Auto online verkaufen in Deutschland, ohne Inserat: Von der ersten Anfrage bis zum Geld auf Ihrem Konto sind es
+                  vier Schritte. Nur einer davon findet vor Ort statt.
+                </p>
+                <a
+                  href="#bewerten"
+                  className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-brand-orange px-6 text-sm font-bold text-brand-dark shadow-lg shadow-orange-200/60 transition hover:brightness-105"
+                >
+                  Fahrzeugdaten eingeben
+                </a>
               </div>
-            ))}
+            </div>
+            <div className="lg:col-span-7">
+              <ScrollJourney steps={JOURNEY_STEPS} />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Vorteile */}
-      <section id="vorteile" className="defer-render relative py-20 bg-white border-b border-slate-100 overflow-hidden">
-        <div className="hidden md:block absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-0 w-96 h-96 bg-gradient-to-br from-orange-200/40 via-orange-100/30 to-transparent rounded-full blur-3xl" />
-          <div className="absolute top-0 right-1/4 w-[400px] h-[400px] border-4 border-orange-200/50 rounded-full" />
-          <div className="absolute bottom-0 right-0 w-72 h-72 bg-gradient-to-tl from-slate-200/60 to-transparent rounded-full blur-2xl" />
-          <div className="absolute bottom-20 left-20 w-48 h-48 border-2 border-blue-200/40 rounded-full" />
-          <div className="absolute top-1/3 right-10 w-24 h-24 bg-orange-300/30 rounded-full" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <h2 className="text-xl md:text-2xl font-black text-center text-brand-dark mb-12">
-            Auto verkaufen online:{' '}
-            <Link href="/vorteile" className="text-brand-orange-contrast hover:underline">
-              Die Vorteile
-            </Link>{' '}
-            auf einen Blick
-          </h2>
-          <div className="relative max-w-4xl mx-auto">
-            <div className="absolute inset-0 flex items-center justify-end pr-2 sm:pr-6 lg:pr-10 pointer-events-none">
-              <img
-                src="/elements/auto-verkaufen-online-vorteile-auf-einen-blick-420.webp"
-                srcSet="/elements/auto-verkaufen-online-vorteile-auf-einen-blick-420.webp 420w, /elements/auto-verkaufen-online-vorteile-auf-einen-blick.webp 768w"
-                sizes="420px"
-                alt=""
-                width={420}
-                height={280}
-                className="w-full max-w-[420px] opacity-[0.22]"
-                loading="lazy"
-                decoding="async"
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
-              />
-            </div>
-            <div className="relative z-10 text-center lg:text-left">
-              <ul className="space-y-3 text-slate-600 font-medium max-w-3xl mx-auto text-left">
-                {VORTEILE.map((item, index) => (
-                  <li key={index} className="flex items-start justify-start gap-3">
-                    <span className="mt-1 h-5 w-5 rounded-full bg-orange-100 text-brand-orange-contrast flex items-center justify-center text-xs font-black">✓</span>
-                    <span className="max-w-2xl">
-                      <span className="font-bold text-brand-orange-contrast">{item.label}</span> – {item.text}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-slate-600 leading-relaxed font-medium pt-6 max-w-3xl mx-auto text-left">
-                Ein weiterer großer Vorteil ist die Sicherheit. Beim Privatverkauf besteht immer das Risiko, an Betrüger zu geraten.
-                Gefälschte Überweisungsbestätigungen, ungedeckte Schecks oder sogar Diebstahl sind leider keine Seltenheit. Bei uns
-                erhalten Sie Ihr Geld per sicherer Banküberweisung, und die gesamte Transaktion wird rechtssicher dokumentiert.
-              </p>
-            </div>
+      {/* Vergleich */}
+      <section id="vorteile" className="defer-render relative py-20 bg-white border-b border-slate-100">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end">
+            <h2 className="text-2xl md:text-3xl font-black text-brand-dark lg:col-span-7">
+              Auto verkaufen online:{' '}
+              <Link href="/vorteile" className="text-brand-orange-contrast hover:underline">
+                Die Vorteile
+              </Link>{' '}
+              auf einen Blick
+            </h2>
+            <p className="text-slate-600 font-medium leading-relaxed lg:col-span-5">
+              Ehrlich gesagt: Wer Zeit hat und Besichtigungen mit Fremden nicht scheut, bekommt privat meist den höchsten Preis.
+              Wir sind für alle, die das nicht wollen.
+            </p>
           </div>
+
+          {/* Tablet and desktop: one table */}
+          <div className="mt-10 hidden md:block overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_20px_40px_-28px_rgba(15,23,42,0.35)]">
+            <table className="w-full border-collapse text-left">
+              <caption className="sr-only">Vergleich: Privat inserieren, Händler vor Ort, Meinautoverkauf.de</caption>
+              <thead>
+                <tr className="border-b border-slate-200">
+                  <th scope="col" className="w-[16%] py-5 pl-6 pr-4">
+                    <span className="sr-only">Kriterium</span>
+                  </th>
+                  {COMPARISON_COLUMNS.map((col, i) => (
+                    <th
+                      key={col}
+                      scope="col"
+                      className={`w-[28%] py-5 px-5 text-base font-black ${i === 2 ? 'bg-orange-50 text-brand-orange-contrast' : 'text-brand-dark'}`}
+                    >
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON_ROWS.map((row, ri) => (
+                  <tr key={row.label} className={`align-top ${ri < COMPARISON_ROWS.length - 1 ? 'border-b border-slate-100' : ''}`}>
+                    <th scope="row" className="py-4 pl-6 pr-4 text-sm font-bold text-brand-dark">
+                      {row.label}
+                    </th>
+                    {row.values.map((v, i) => (
+                      <td
+                        key={i}
+                        className={`py-4 px-5 text-[15px] leading-relaxed ${i === 2 ? 'bg-orange-50 font-semibold text-brand-dark' : 'font-medium text-slate-600'}`}
+                      >
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Phones: compare one alternative at a time */}
+          <div className="mt-8">
+            <ComparisonMobile columns={COMPARISON_COLUMNS} rows={COMPARISON_ROWS} />
+          </div>
+
+          <p className="mt-10 max-w-3xl text-slate-600 font-medium leading-relaxed">
+            Ein weiterer großer Vorteil ist die Sicherheit. Beim Privatverkauf besteht immer das Risiko, an Betrüger zu geraten.
+            Gefälschte Überweisungsbestätigungen, ungedeckte Schecks oder sogar Diebstahl sind leider keine Seltenheit. Bei uns
+            erhalten Sie Ihr Geld per sicherer Banküberweisung, und die gesamte Transaktion wird rechtssicher dokumentiert.
+          </p>
         </div>
       </section>
 
@@ -455,14 +487,10 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      {/* FAQ — matches Vite position: after all prose sections, before Zufriedenheit */}
-      <section id="faq" className="defer-render relative py-20 bg-white overflow-hidden">
-        <div className="container mx-auto px-4 max-w-4xl relative z-10">
-          <Suspense fallback={null}>
-            <FAQSection />
-          </Suspense>
-        </div>
-      </section>
+      {/* FAQ: after all prose sections, before Zufriedenheit */}
+      <Suspense fallback={null}>
+        <FAQSection className="defer-render border-b border-slate-100" />
+      </Suspense>
 
       {/* Zufriedenheit */}
       <section id="zufriedenheit" className="defer-render relative py-20 bg-white overflow-hidden">

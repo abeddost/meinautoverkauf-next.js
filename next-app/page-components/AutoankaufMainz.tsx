@@ -209,8 +209,8 @@ const AutoankaufMainzPage: React.FC<Props> = ({ onCtaClick }) => {
               Ob Sie Ihr <strong>Kfz in Mainz bewerten</strong> lassen, um einen realistischen Inseratspreis zu finden, oder direkt verkaufen möchten: Auf Wunsch prüfen
               wir das Fahrzeug anschließend bei Ihnen in Mainz oder an unserem Sitz in Bodenheim und bestätigen das Angebot vor Ort. Wann ein Gutachten sinnvoller
               ist als eine Online-Bewertung, erklärt unser Ratgeber 
-              <Link href="/ratgeber/auto-bewerten-lassen-gutachter-vs-online" className="text-brand-orange font-bold hover:underline">Auto bewerten lassen</Link>. Wie die Bewertung im Hintergrund arbeitet, zeigt der
-              Ratgeber <Link href="/ratgeber/ki-fahrzeugbewertung" className="text-brand-orange font-bold hover:underline">KI-Fahrzeugbewertung</Link>.
+              <Link href="/ratgeber/auto-bewerten-lassen-gutachter-vs-online" className="text-brand-orange-contrast font-bold hover:underline">Auto bewerten lassen</Link>. Wie die Bewertung im Hintergrund arbeitet, zeigt der
+              Ratgeber <Link href="/ratgeber/ki-fahrzeugbewertung" className="text-brand-orange-contrast font-bold hover:underline">KI-Fahrzeugbewertung</Link>.
             </p>
             <Link
               href="/auto-bewerten"
@@ -221,7 +221,7 @@ const AutoankaufMainzPage: React.FC<Props> = ({ onCtaClick }) => {
 
             <h2 className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Welche Autos kaufen wir in Mainz an?</h2>
             <p className="font-medium leading-relaxed">
-              Mainz ist vielfältig – und so auch die Fahrzeuge, die wir hier ankaufen, bis hin zum <Link href="/altes-auto-verkaufen" className="text-brand-orange font-bold hover:underline">alten Auto oder Schrottauto</Link>. Vom Studentenauto bis zum Dienstwagen, vom Familien-Kombi bis zum Winzer-Transporter:
+              Mainz ist vielfältig – und so auch die Fahrzeuge, die wir hier ankaufen, bis hin zum <Link href="/altes-auto-verkaufen" className="text-brand-orange-contrast font-bold hover:underline">alten Auto oder Schrottauto</Link>. Vom Studentenauto bis zum Dienstwagen, vom Familien-Kombi bis zum Winzer-Transporter:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
@@ -300,7 +300,7 @@ const AutoankaufMainzPage: React.FC<Props> = ({ onCtaClick }) => {
                 <ul className="space-y-2 text-slate-600 font-medium relative z-10">
                   <li className="flex items-start gap-2">
                     <span className="text-brand-orange font-black">→</span>
-                    <span><Link href="/unfallwagen-ankauf-mainz" className="text-brand-orange font-bold hover:underline">Unfallwagen Ankauf Mainz:</Link> Repariert oder unrepariert</span>
+                    <span><Link href="/unfallwagen-ankauf-mainz" className="text-brand-orange-contrast font-bold hover:underline">Unfallwagen Ankauf Mainz:</Link> Repariert oder unrepariert</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-brand-orange font-black">→</span>
@@ -383,7 +383,7 @@ const AutoankaufMainzPage: React.FC<Props> = ({ onCtaClick }) => {
 
             <h3 className="text-lg md:text-xl font-bold text-brand-dark mt-8 mb-4">🏭 Mombach & Industriegebiet: Robuste Fahrzeuge</h3>
             <p className="font-medium leading-relaxed">
-              Mombach mit seinem Industriegebiet, Hafengebiet und Arbeiterwohnvierteln ist geprägt von Handwerkern, kleinen Betrieben und Transportgewerbe. Hier kaufen wir häufig <Link href="/transporter-nutzfahrzeug-verkaufen" className="text-brand-orange font-bold hover:underline">Nutzfahrzeuge und Transporter</Link> (Mercedes Sprinter, VW Crafter), ältere PKW für den Export und robuste Arbeitsfahrzeuge an. Auch Fahrzeuge mit hoher Laufleistung (200.000+ km) oder Defekten sind willkommen – wir bewerten fair und kennen den Restwert.
+              Mombach mit seinem Industriegebiet, Hafengebiet und Arbeiterwohnvierteln ist geprägt von Handwerkern, kleinen Betrieben und Transportgewerbe. Hier kaufen wir häufig <Link href="/transporter-nutzfahrzeug-verkaufen" className="text-brand-orange-contrast font-bold hover:underline">Nutzfahrzeuge und Transporter</Link> (Mercedes Sprinter, VW Crafter), ältere PKW für den Export und robuste Arbeitsfahrzeuge an. Auch Fahrzeuge mit hoher Laufleistung (200.000+ km) oder Defekten sind willkommen – wir bewerten fair und kennen den Restwert.
             </p>
 
 
@@ -496,16 +496,16 @@ const AutoankaufMainzPage: React.FC<Props> = ({ onCtaClick }) => {
                 Mehr Informationen und Tipps finden Sie in unserem Ratgeber:
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link href="/auto-bewerten" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
+                <Link href="/auto-bewerten" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
                   Auto Bewerten
                 </Link>
-                <Link href="/auto-verkaufen" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
+                <Link href="/auto-verkaufen" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
                   Auto Verkaufen
                 </Link>
-                <Link href="/vorteile" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
+                <Link href="/vorteile" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
                   Ihre Vorteile
                 </Link>
-                <Link href="/ratgeber" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
+                <Link href="/ratgeber" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
                   Gebrauchtwagen Ratgeber
                 </Link>
               </div>
@@ -545,7 +545,7 @@ const AutoankaufMainzPage: React.FC<Props> = ({ onCtaClick }) => {
               Der <strong>Autoankauf Mainz</strong> mit Meinautoverkauf.de ist die persönliche, vertrauensvolle Alternative zum Privatverkauf – perfekt für Mainzer, die Wert auf ehrlichen Service legen. Ob Sie am Rheinufer wohnen, in Gonsenheim Ihre Familie großziehen, in Bretzenheim studieren, am Lerchenberg beim ZDF arbeiten oder in Mainz-Kastel über dem Rhein leben: Wir sind Ihr regionaler Partner. <strong>Auto verkaufen Mainz</strong> – so einfach, so fair, so persönlich.
             </p>
             <p className="relative z-10">
-              Sie sparen Zeit (kein wochenlanges Inserat), vermeiden Stress mit unseriösen Käufern und erhalten einen fairen Preis basierend auf aktuellen Mainzer und Rheinhessischen Marktdaten. <strong>Gebrauchtwagen Ankauf Mainz</strong>, <strong>Unfallwagen Ankauf Mainz</strong> oder <strong>Motorschaden verkaufen Mainz</strong> – wir kaufen alles und behandeln jeden Kunden mit Respekt. Sie planen einen Neuwagenkauf? Dann lesen Sie vorher, wann es sich lohnt, das <Link href="/auto-in-zahlung-geben" className="text-brand-orange font-bold hover:underline">Auto separat zu verkaufen statt es in Zahlung zu geben</Link>.
+              Sie sparen Zeit (kein wochenlanges Inserat), vermeiden Stress mit unseriösen Käufern und erhalten einen fairen Preis basierend auf aktuellen Mainzer und Rheinhessischen Marktdaten. <strong>Gebrauchtwagen Ankauf Mainz</strong>, <strong>Unfallwagen Ankauf Mainz</strong> oder <strong>Motorschaden verkaufen Mainz</strong> – wir kaufen alles und behandeln jeden Kunden mit Respekt. Sie planen einen Neuwagenkauf? Dann lesen Sie vorher, wann es sich lohnt, das <Link href="/auto-in-zahlung-geben" className="text-brand-orange-contrast font-bold hover:underline">Auto separat zu verkaufen statt es in Zahlung zu geben</Link>.
             </p>
             <p className="font-bold text-brand-dark text-lg mt-6 relative z-10">
               Starten Sie jetzt Ihre kostenlose Bewertung und erleben Sie, wie unkompliziert <strong>KFZ Ankauf Mainz</strong> sein kann. Mainzer vertrauen Mainzern – und wir sind stolz darauf, Teil dieser Gemeinschaft zu sein!

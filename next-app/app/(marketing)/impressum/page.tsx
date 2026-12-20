@@ -36,13 +36,13 @@ export default function ImpressumPage() {
               <h2 className="text-xl lg:text-2xl font-black text-brand-dark">Kontakt</h2>
               <p>
                 Telefon:{' '}
-                <a className="text-brand-orange font-bold hover:underline" href="tel:+491782415897">
+                <a className="text-brand-orange-contrast font-bold hover:underline" href="tel:+491782415897">
                   0178 2415897
                 </a>
               </p>
               <p>
                 E-Mail:{' '}
-                <a className="text-brand-orange font-bold hover:underline" href="mailto:info@meinautoverkauf.de">
+                <a className="text-brand-orange-contrast font-bold hover:underline" href="mailto:info@meinautoverkauf.de">
                   info@meinautoverkauf.de
                 </a>
               </p>
@@ -68,7 +68,7 @@ export default function ImpressumPage() {
               <p>
                 Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{' '}
                 <a
-                  className="text-brand-orange font-bold hover:underline"
+                  className="text-brand-orange-contrast font-bold hover:underline"
                   href="https://ec.europa.eu/consumers/odr/"
                   target="_blank"
                   rel="noreferrer"

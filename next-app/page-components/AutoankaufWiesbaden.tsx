@@ -189,8 +189,8 @@ const AutoankaufWiesbadenPage: React.FC<Props> = ({ onCtaClick }) => {
               Wer den <strong>Kfz-Wert in Wiesbaden ermitteln</strong> möchte, um ihn mit einem Händlerangebot oder einer Inzahlungnahme zu vergleichen, hat damit eine
               solide Grundlage. Möchten Sie anschließend Ihr Fahrzeug verkaufen, prüfen wir es bei Ihnen vor Ort oder an unserer Filiale in der Boelckestraße und
               bestätigen das Angebot. Wann statt der Online-Bewertung ein Gutachten sinnvoll ist, erklärt unser Ratgeber 
-              <Link href="/ratgeber/auto-bewerten-lassen-gutachter-vs-online" className="text-brand-orange font-bold hover:underline">Auto bewerten lassen: Gutachter oder online</Link>; wie die KI-Bewertung
-              funktioniert, lesen Sie im Ratgeber <Link href="/ratgeber/ki-fahrzeugbewertung" className="text-brand-orange font-bold hover:underline">KI-Fahrzeugbewertung</Link>.
+              <Link href="/ratgeber/auto-bewerten-lassen-gutachter-vs-online" className="text-brand-orange-contrast font-bold hover:underline">Auto bewerten lassen: Gutachter oder online</Link>; wie die KI-Bewertung
+              funktioniert, lesen Sie im Ratgeber <Link href="/ratgeber/ki-fahrzeugbewertung" className="text-brand-orange-contrast font-bold hover:underline">KI-Fahrzeugbewertung</Link>.
             </p>
             <Link
               href="/auto-bewerten"
@@ -245,7 +245,7 @@ const AutoankaufWiesbadenPage: React.FC<Props> = ({ onCtaClick }) => {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-brand-orange">✓</span>
-                    <span><Link href="/unfallwagen-ankauf-wiesbaden" className="text-brand-orange font-bold hover:underline">Unfallwagen Ankauf Wiesbaden</Link> – Repariert oder unrepariert, wir kaufen beides</span>
+                    <span><Link href="/unfallwagen-ankauf-wiesbaden" className="text-brand-orange-contrast font-bold hover:underline">Unfallwagen Ankauf Wiesbaden</Link> – Repariert oder unrepariert, wir kaufen beides</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-brand-orange">✓</span>
@@ -390,16 +390,16 @@ const AutoankaufWiesbadenPage: React.FC<Props> = ({ onCtaClick }) => {
                 Weitere hilfreiche Informationen finden Sie in unserem Ratgeber:
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link href="/auto-bewerten" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
+                <Link href="/auto-bewerten" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
                   Auto Bewerten
                 </Link>
-                <Link href="/auto-verkaufen" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
+                <Link href="/auto-verkaufen" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
                   Auto Verkaufen
                 </Link>
-                <Link href="/vorteile" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
+                <Link href="/vorteile" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
                   Ihre Vorteile
                 </Link>
-                <Link href="/ratgeber" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
+                <Link href="/ratgeber" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">
                   Verkaufs-Ratgeber
                 </Link>
               </div>

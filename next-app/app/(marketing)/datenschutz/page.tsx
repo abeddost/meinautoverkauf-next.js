@@ -43,13 +43,13 @@ export default function DatenschutzPage() {
               <p>Deutschland</p>
               <p>
                 Telefon:{' '}
-                <a className="text-brand-orange font-bold hover:underline" href="tel:+491782415897">
+                <a className="text-brand-orange-contrast font-bold hover:underline" href="tel:+491782415897">
                   0178 2415897
                 </a>
               </p>
               <p>
                 E-Mail:{' '}
-                <a className="text-brand-orange font-bold hover:underline" href="mailto:info@meinautoverkauf.de">
+                <a className="text-brand-orange-contrast font-bold hover:underline" href="mailto:info@meinautoverkauf.de">
                   info@meinautoverkauf.de
                 </a>
               </p>
@@ -73,7 +73,7 @@ export default function DatenschutzPage() {
               <p>
                 Datenschutzerklärung des Hosters:{' '}
                 <a
-                  className="text-brand-orange font-bold hover:underline"
+                  className="text-brand-orange-contrast font-bold hover:underline"
                   href="https://vercel.com/legal/privacy-policy"
                   target="_blank"
                   rel="noreferrer"

@@ -703,7 +703,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
   const conditions = optionsData?.conditions ?? [];
 
   return (
-    <div className="relative bg-white/70 backdrop-blur-xl rounded-[1.5rem] lg:rounded-[2rem] shadow-[0_30px_60px_-20px_rgba(15,23,42,0.45)] overflow-hidden text-brand-dark flex flex-col w-full border border-white/60">
+    <div className="relative bg-white rounded-[1.5rem] lg:rounded-[2rem] shadow-[0_30px_60px_-20px_rgba(15,23,42,0.45)] overflow-hidden text-brand-dark flex flex-col w-full border border-white/60">
       <div className="absolute inset-0 bg-gradient-to-br from-white/70 via-white/40 to-orange-50/50 pointer-events-none"></div>
       <div className="relative z-10 flex flex-col h-full">
         {/* Form Header - Step indicator */}
@@ -799,7 +799,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                   aria-busy={!optionsReady}
                   className={`${selectClass} ${!brandIsOther && shouldShowError('brand') ? `${invalidFieldClass} pr-14` : ''}`}
                 >
-                  <option value="">{optionsReady ? 'Bitte wählen...' : 'Optionen werden geladen...'}</option>
+                  <option value="">{optionsReady ? 'Bitte wählen…' : 'Optionen werden geladen…'}</option>
                   {sortedBrands.map((b) => <option key={b} value={b}>{b}</option>)}
                   {optionsReady && <option value={OTHER_BRAND}>Andere Marke</option>}
                 </select>
@@ -861,7 +861,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                     required
                     className={`${selectClass} ${shouldShowError('model') ? `${invalidFieldClass} pr-14` : ''}`}
                   >
-                    <option value="">{!optionsReady ? 'Optionen werden geladen...' : formData.brand ? 'Modell wählen...' : 'Wähle zuerst die Marke'}</option>
+                    <option value="">{!optionsReady ? 'Optionen werden geladen…' : formData.brand ? 'Modell wählen…' : 'Wähle zuerst die Marke'}</option>
                     {formData.brand && availableModels.map((m) => <option key={m} value={m}>{m}</option>)}
                     {formData.brand && optionsReady && <option value={OTHER_MODEL}>Anderes Modell</option>}
                   </select>
@@ -916,7 +916,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                   required
                   className={`${selectClass} ${shouldShowError('year') ? `${invalidFieldClass} pr-14` : ''}`}
                 >
-                  <option value="">{optionsReady ? 'Jahr wählen...' : 'Optionen werden geladen...'}</option>
+                  <option value="">{optionsReady ? 'Jahr wählen…' : 'Optionen werden geladen…'}</option>
                   {years.map((y) => <option key={y} value={y}>{y}</option>)}
                 </select>
                 {renderErrorIcon('year', 'Bitte Erstzulassung wählen.')}
@@ -939,7 +939,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                   required
                   className={`${selectClass} ${shouldShowError('power') ? `${invalidFieldClass} pr-14` : ''}`}
                 >
-                  <option value="">{optionsReady ? 'Leistung wählen...' : 'Optionen werden geladen...'}</option>
+                  <option value="">{optionsReady ? 'Leistung wählen…' : 'Optionen werden geladen…'}</option>
                   {powerRanges.map((p) => <option key={p.val} value={p.val}>{p.label}</option>)}
                 </select>
                 {renderErrorIcon('power', 'Bitte Motorleistung wählen.')}
@@ -957,7 +957,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                   required
                   className={`${selectClass} ${shouldShowError('bodyType') ? `${invalidFieldClass} pr-14` : ''}`}
                 >
-                  <option value="">{optionsReady ? 'Karosserieform wählen...' : 'Optionen werden geladen...'}</option>
+                  <option value="">{optionsReady ? 'Karosserieform wählen…' : 'Optionen werden geladen…'}</option>
                   {bodyTypes.map((t) => <option key={t} value={t}>{t}</option>)}
                 </select>
                 {renderErrorIcon('bodyType', 'Bitte Karosserieform wählen.')}
@@ -973,7 +973,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                   required
                   className={`${selectClass} ${shouldShowError('doors') ? `${invalidFieldClass} pr-14` : ''}`}
                 >
-                  <option value="">Anzahl wählen...</option>
+                  <option value="">Anzahl wählen…</option>
                   <option value="2/3">2/3 Türen</option>
                   <option value="4/5">4/5 Türen</option>
                   <option value="6/7">6/7 Türen (Van/Bus)</option>
@@ -993,7 +993,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                   required
                   className={`${selectClass} ${shouldShowError('transmission') ? `${invalidFieldClass} pr-14` : ''}`}
                 >
-                  <option value="">{optionsReady ? 'Getriebeart wählen...' : 'Optionen werden geladen...'}</option>
+                  <option value="">{optionsReady ? 'Getriebeart wählen…' : 'Optionen werden geladen…'}</option>
                   {transmissions.map((t) => <option key={t} value={t}>{t}</option>)}
                 </select>
                 {renderErrorIcon('transmission', 'Bitte Getriebeart wählen.')}
@@ -1016,7 +1016,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                   className={`${selectClass} ${shouldShowError('mileage') ? `${invalidFieldClass} pr-14` : ''}`}
                   required
                 >
-                  <option value="">{optionsReady ? 'Laufleistung wählen...' : 'Optionen werden geladen...'}</option>
+                  <option value="">{optionsReady ? 'Laufleistung wählen…' : 'Optionen werden geladen…'}</option>
                   {mileageRanges.map((range) => (
                     <option key={range.val} value={range.val}>
                       {range.label}
@@ -1038,7 +1038,7 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                   required
                   className={`${selectClass} ${shouldShowError('fuelType') ? `${invalidFieldClass} pr-14` : ''}`}
                 >
-                  <option value="">{optionsReady ? 'Kraftstoff wählen...' : 'Optionen werden geladen...'}</option>
+                  <option value="">{optionsReady ? 'Kraftstoff wählen…' : 'Optionen werden geladen…'}</option>
                   {fuels.map((f) => <option key={f} value={f}>{f}</option>)}
                 </select>
                 {renderErrorIcon('fuelType', 'Bitte Kraftstoff wählen.')}
@@ -1046,13 +1046,14 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
               <div className="relative">
                 <StepLabel label="Fahrzeugzustand" required />
                 {!optionsReady && (
-                  <p className="text-xs text-slate-500 ml-1">Optionen werden geladen...</p>
+                  <p className="text-xs text-slate-500 ml-1">Optionen werden geladen…</p>
                 )}
                 <div className="grid grid-cols-2 gap-2.5 lg:gap-3">
                   {conditions.map((c) => (
                     <button
                       key={c.val}
                       type="button"
+                      aria-pressed={formData.condition === c.val}
                       onClick={() => {
                         setDirtyFields(prev => ({ ...prev, condition: true }));
                         const shouldValidateLive = submitAttempted || touchedFields.condition || dirtyFields.condition;
@@ -1072,8 +1073,9 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 {renderErrorIcon('condition', 'Bitte Zustand auswählen.', 'right-2 top-2')}
               </div>
               <div>
-                <StepLabel label="Bekannte Schäden oder Mängel" optional />
+                <StepLabel label="Bekannte Schäden oder Mängel" optional htmlFor="form-knownDamages" />
                 <textarea
+                  id="form-knownDamages"
                   name="knownDamages"
                   value={formData.knownDamages || ''}
                   onChange={(e) => setFormData(prev => ({ ...prev, knownDamages: e.target.value }))}
@@ -1088,9 +1090,12 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
           {currentPage === 4 && (
             <div className="grid grid-cols-1 gap-3 lg:gap-4 animate-in fade-in slide-in-from-right-2 duration-300">
               <div className="relative">
-                <StepLabel label="Postleitzahl (Standort)" required />
+                <StepLabel label="Postleitzahl (Standort)" required htmlFor="form-postalCode" />
                 <input
+                  id="form-postalCode"
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
                   name="postalCode"
                   value={formData.postalCode || ''}
                   onChange={(e) => {
@@ -1111,8 +1116,11 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 {renderErrorIcon('postalCode', 'Bitte 5-stellige PLZ eingeben.')}
               </div>
               <div>
-                <StepLabel label="Fahrzeug-Identifizierungsnummer (FIN/VIN)" optional />
+                <StepLabel label="Fahrzeug-Identifizierungsnummer (FIN/VIN)" optional htmlFor="form-vin" />
                 <input
+                  id="form-vin"
+                  autoComplete="off"
+                  spellCheck={false}
                   type="text"
                   name="vin"
                   value={formData.vin || ''}
@@ -1123,8 +1131,9 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 />
               </div>
               <div>
-                <StepLabel label="Farbe" optional />
+                <StepLabel label="Farbe" optional htmlFor="form-color" />
                 <input
+                  id="form-color"
                   type="text"
                   name="color"
                   value={formData.color || ''}
@@ -1134,8 +1143,9 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 />
               </div>
               <div>
-                <StepLabel label="TÜV" optional />
+                <StepLabel label="TÜV" optional htmlFor="form-tuv" />
                 <input
+                  id="form-tuv"
                   type="text"
                   name="tuv"
                   value={formData.tuv || ''}
@@ -1145,8 +1155,10 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 />
               </div>
               <div>
-                <StepLabel label="Vorbesitzer" optional />
+                <StepLabel label="Vorbesitzer" optional htmlFor="form-vorbesitzer" />
                 <input
+                  id="form-vorbesitzer"
+                  inputMode="numeric"
                   type="text"
                   name="vorbesitzer"
                   value={formData.vorbesitzer || ''}
@@ -1156,8 +1168,9 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 />
               </div>
               <div>
-                <StepLabel label="Letzte Inspektion" optional />
+                <StepLabel label="Letzte Inspektion" optional htmlFor="form-letzteInspektion" />
                 <input
+                  id="form-letzteInspektion"
                   type="text"
                   name="letzteInspektion"
                   value={formData.letzteInspektion || ''}
@@ -1167,10 +1180,11 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 />
               </div>
               <div className="relative">
-                <StepLabel label="Fotos hochladen" optional />
+                <StepLabel label="Fotos hochladen" optional htmlFor="form-images" />
                 <div className="space-y-2">
                   <div className="relative">
                     <input
+                      id="form-images"
                       type="file"
                       accept="image/*"
                       multiple
@@ -1262,8 +1276,10 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
             <div className="grid grid-cols-1 gap-3 lg:gap-4 animate-in fade-in slide-in-from-right-2 duration-300">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
                 <div className="relative">
-                  <StepLabel label="Vorname" required />
+                  <StepLabel label="Vorname" required htmlFor="form-firstName" />
                   <input
+                    id="form-firstName"
+                    autoComplete="given-name"
                     type="text"
                     name="firstName"
                     value={formData.firstName}
@@ -1276,8 +1292,10 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                   {renderErrorIcon('firstName', 'Bitte Vorname eingeben.')}
                 </div>
                 <div className="relative">
-                  <StepLabel label="Nachname" required />
+                  <StepLabel label="Nachname" required htmlFor="form-lastName" />
                   <input
+                    id="form-lastName"
+                    autoComplete="family-name"
                     type="text"
                     name="lastName"
                     value={formData.lastName}
@@ -1291,8 +1309,11 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 </div>
               </div>
               <div className="relative">
-                <StepLabel label="Ihre E-Mail-Adresse" required />
+                <StepLabel label="Ihre E-Mail-Adresse" required htmlFor="form-email" />
                 <input
+                  id="form-email"
+                  autoComplete="email"
+                  spellCheck={false}
                   type="email"
                   name="email"
                   value={formData.email}
@@ -1305,8 +1326,10 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 {renderErrorIcon('email', 'Bitte E-Mail eingeben.')}
               </div>
               <div className="relative">
-                <StepLabel label="Ihre Handynummer" required />
+                <StepLabel label="Ihre Handynummer" required htmlFor="form-phone" />
                 <input
+                  id="form-phone"
+                  autoComplete="tel"
                   type="tel"
                   name="phone"
                   value={formData.phone}
@@ -1319,8 +1342,10 @@ const ValuationForm: React.FC<ValuationFormProps> = ({ onValuationComplete, onVa
                 {renderErrorIcon('phone', 'Bitte Handynummer eingeben.')}
               </div>
               <div className="relative">
-                <StepLabel label="Preisvorstellung (€)" required />
+                <StepLabel label="Preisvorstellung (€)" required htmlFor="form-desiredPrice" />
                 <input
+                  id="form-desiredPrice"
+                  inputMode="numeric"
                   type="number"
                   name="desiredPrice"
                   value={formData.desiredPrice}

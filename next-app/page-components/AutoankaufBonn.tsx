@@ -236,14 +236,14 @@ const AutoankaufBonnPage: React.FC<Props> = ({ onCtaClick }) => {
           <h2 className="text-xl font-black text-brand-dark mb-4">Interne Links für den nächsten Schritt</h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">
             Starten Sie mit der{' '}
-            <Link href="/auto-bewerten" className="text-brand-orange font-bold hover:underline">
+            <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">
               kostenlosen Online-Bewertung
             </Link>{' '}
             und erhalten Sie schnell eine erste Preisorientierung.
           </p>
           <p className="text-slate-600 font-medium leading-relaxed">
             Für den regionalen Vergleich im Rheinland lohnt zusätzlich der Blick auf unsere{' '}
-            <Link href="/autoankauf-koeln" className="text-brand-orange font-bold hover:underline">
+            <Link href="/autoankauf-koeln" className="text-brand-orange-contrast font-bold hover:underline">
               Seite Autoankauf Köln
             </Link>{' '}
             mit ergänzenden Markthinweisen.

@@ -137,7 +137,7 @@ const RatgeberPage: React.FC<Props> = ({ onCtaClick }) => {
           <section className="prose prose-lg max-w-none text-slate-700 space-y-8">
             <h2 id="werterhalt" className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Werterhalt: So maximieren Sie den Preis beim Verkauf Gebrauchtwagen</h2>
             <p className="font-medium leading-relaxed">
-              Der Wert eines Gebrauchtwagens hängt maßgeblich davon ab, wie gut er gepflegt wurde. Wenn Sie in ein paar Jahren Ihren <strong>Verkauf Gebrauchtwagen</strong> planen, sollten Sie schon heute auf diese Faktoren achten. Mit unserer <Link href="/auto-bewerten" className="text-brand-orange font-bold hover:underline">kostenlosen Bewertung</Link> erfahren Sie den aktuellen Marktwert.
+              Der Wert eines Gebrauchtwagens hängt maßgeblich davon ab, wie gut er gepflegt wurde. Wenn Sie in ein paar Jahren Ihren <strong>Verkauf Gebrauchtwagen</strong> planen, sollten Sie schon heute auf diese Faktoren achten. Mit unserer <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">kostenlosen Bewertung</Link> erfahren Sie den aktuellen Marktwert.
             </p>
 
             <h3 className="text-lg md:text-xl font-bold text-brand-dark mt-8 mb-4">1. Regelmäßige Wartung und lückenloses Scheckheft</h3>
@@ -213,7 +213,7 @@ const RatgeberPage: React.FC<Props> = ({ onCtaClick }) => {
 
             <h2 id="motorschaden-optionen" className="text-xl lg:text-2xl font-black text-brand-dark mt-16 mb-6">Motorschaden Auto verkaufen – Ihre Optionen</h2>
             <p className="font-medium leading-relaxed">
-              Viele Autobesitzer glauben, ein <strong>motorschaden auto verkaufen</strong> sei unmöglich oder nicht lohnenswert. Das stimmt nicht! Auch Fahrzeuge mit schweren Defekten haben einen Restwert. Erfahren Sie mehr über den <Link href="/auto-verkaufen" className="text-brand-orange font-bold hover:underline">Verkaufsprozess</Link> und unsere faire Bewertung.
+              Viele Autobesitzer glauben, ein <strong>motorschaden auto verkaufen</strong> sei unmöglich oder nicht lohnenswert. Das stimmt nicht! Auch Fahrzeuge mit schweren Defekten haben einen Restwert. Erfahren Sie mehr über den <Link href="/auto-verkaufen" className="text-brand-orange-contrast font-bold hover:underline">Verkaufsprozess</Link> und unsere faire Bewertung.
             </p>
 
             <h3 className="text-lg md:text-xl font-bold text-brand-dark mt-8 mb-4">Wert trotz Motorschaden</h3>
@@ -377,9 +377,7 @@ const RatgeberPage: React.FC<Props> = ({ onCtaClick }) => {
           </div>
 
           {/* FAQ Section */}
-          <section id="faq">
-            <FAQSection faqs={RATGEBER_FAQS} />
-          </section>
+          <FAQSection faqs={RATGEBER_FAQS} />
 
           {/* Conclusion */}
           <section id="fazit" className="mt-16 bg-gradient-to-br from-slate-50 to-white rounded-3xl p-10 border border-slate-100">
@@ -388,12 +386,12 @@ const RatgeberPage: React.FC<Props> = ({ onCtaClick }) => {
               Der <strong>Verkauf Gebrauchtwagen</strong> wird deutlich einfacher, wenn Sie Wartung, Unterlagen und Offenlegung frühzeitig vorbereiten. So reduzieren Sie Rückfragen, sparen Zeit und vermeiden rechtliche Risiken.
             </p>
             <p className="text-slate-700 font-medium leading-relaxed mb-6">
-              Wenn Sie Unterstützung beim Verkauf benötigen, starten Sie direkt mit der <Link href="/auto-bewerten" className="text-brand-orange font-bold hover:underline">kostenlosen Bewertung</Link> oder informieren Sie sich über unsere <Link href="/vorteile" className="text-brand-orange font-bold hover:underline">Vorteile beim Autoankauf</Link>.
+              Wenn Sie Unterstützung beim Verkauf benötigen, starten Sie direkt mit der <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">kostenlosen Bewertung</Link> oder informieren Sie sich über unsere <Link href="/vorteile" className="text-brand-orange-contrast font-bold hover:underline">Vorteile beim Autoankauf</Link>.
             </p>
             <div className="flex flex-wrap gap-3 justify-center pt-6 border-t border-slate-200">
-              <Link href="/auto-bewerten" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">Kostenlos bewerten</Link>
-              <Link href="/auto-verkaufen" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">Auto verkaufen</Link>
-              <Link href="/vorteile" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">Ihre Vorteile</Link>
+              <Link href="/auto-bewerten" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">Kostenlos bewerten</Link>
+              <Link href="/auto-verkaufen" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">Auto verkaufen</Link>
+              <Link href="/vorteile" className="text-sm px-4 py-3 sm:py-2 bg-orange-50 text-brand-orange-contrast rounded-xl font-bold hover:bg-orange-100 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">Ihre Vorteile</Link>
               <span className="text-slate-600 text-sm font-medium py-2">Standorte:</span>
               <Link href="/autoankauf-frankfurt" className="text-sm px-4 py-3 sm:py-2 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">Frankfurt</Link>
               <Link href="/autoankauf-wiesbaden" className="text-sm px-4 py-3 sm:py-2 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition-colors inline-block min-h-[44px] sm:min-h-0 flex items-center justify-center">Wiesbaden</Link>

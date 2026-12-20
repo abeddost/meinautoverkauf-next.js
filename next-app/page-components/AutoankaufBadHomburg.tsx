@@ -235,14 +235,14 @@ const AutoankaufBadHomburgPage: React.FC<Props> = ({ onCtaClick }) => {
           <h2 className="text-xl font-black text-brand-dark mb-4">Interne Links für Ihren nächsten Schritt</h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">
             Starten Sie direkt mit der{' '}
-            <Link href="/auto-bewerten" className="text-brand-orange font-bold hover:underline">
+            <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">
               kostenlosen Online-Bewertung
             </Link>{' '}
             und erhalten Sie in wenigen Minuten eine erste Preiseinschätzung für Ihr Fahrzeug.
           </p>
           <p className="text-slate-600 font-medium leading-relaxed">
             Wenn Sie regelmäßig in Richtung Innenstadt pendeln, finden Sie auf unserer{' '}
-            <Link href="/autoankauf-frankfurt" className="text-brand-orange font-bold hover:underline">
+            <Link href="/autoankauf-frankfurt" className="text-brand-orange-contrast font-bold hover:underline">
               Seite Autoankauf Frankfurt
             </Link>{' '}
             zusätzliche regionale Orientierung für den nächsten Verkaufsschritt.

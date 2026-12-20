@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { buildLocalBusinessSchema, buildWebsiteSchema } from '@/lib/structuredData';
 
-const geist = Geist({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+// Switzer (Fontshare, ITF Free Font License, self-hosted). See app/fonts/Switzer-LICENSE.txt.
+const switzer = localFont({
+  src: './fonts/Switzer-Variable.woff2',
+  weight: '100 900',
+  style: 'normal',
   display: 'swap',
+  variable: '--font-switzer',
+  fallback: ['ui-sans-serif', 'system-ui', 'Helvetica Neue', 'Arial', 'sans-serif'],
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.meinautoverkauf.de';
@@ -47,8 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const websiteSchema = buildWebsiteSchema(SITE_URL);
 
   return (
-    <html lang="de" suppressHydrationWarning>
-      <body className={`${geist.className} text-slate-900 antialiased overflow-x-hidden`}>
+    <html lang="de" className={switzer.variable} suppressHydrationWarning>
+      <body className={`${switzer.className} text-slate-900 antialiased overflow-x-hidden`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}

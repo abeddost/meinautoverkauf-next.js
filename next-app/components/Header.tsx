@@ -65,7 +65,10 @@ const Header: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
+      // data-solid: scrolled or menu open. Without it, pages with the photo hero
+      // (data-hero-photo) show a transparent header with white text; see globals.css.
+      data-solid={isScrolled || isMenuOpen ? '' : undefined}
+      className={`site-header sticky top-0 z-50 transition-colors duration-300 ${
         isScrolled
           ? 'bg-white border-b border-slate-200 shadow-sm'
           : 'bg-transparent border-b border-white/40 backdrop-blur-md'
@@ -79,11 +82,22 @@ const Header: React.FC = () => {
           aria-label="Meinautoverkauf Startseite"
         >
           <img
+            src="/logo-white-295.webp"
+            srcSet="/logo-white-295.webp 295w, /logo-white.webp 700w"
+            sizes="(max-width: 1023px) 220px, 295px"
+            alt="MeinAutoVerkauf.de"
+            className="logo-light h-20 lg:h-24 w-auto"
+            width={1260}
+            height={410}
+            loading="eager"
+            decoding="async"
+          />
+          <img
             src="/logo.webp"
             srcSet="/logo-295.webp 295w, /logo.webp 700w"
             sizes="(max-width: 1023px) 220px, 295px"
             alt="MeinAutoVerkauf.de"
-            className="h-20 lg:h-24 w-auto"
+            className="logo-dark h-20 lg:h-24 w-auto"
             width={1260}
             height={410}
             loading="eager"
@@ -103,9 +117,9 @@ const Header: React.FC = () => {
           aria-controls="mobile-nav"
           aria-label="Menü umschalten"
         >
-          <div className={`w-6 h-0.5 bg-slate-700 transition-transform duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-          <div className={`w-6 h-0.5 bg-slate-700 transition-opacity duration-300 ${isMenuOpen ? 'opacity-0' : 'opacity-100'}`} />
-          <div className={`w-6 h-0.5 bg-slate-700 transition-transform duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+          <div className={`menu-bar w-6 h-0.5 bg-slate-700 transition-transform duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+          <div className={`menu-bar w-6 h-0.5 bg-slate-700 transition-opacity duration-300 ${isMenuOpen ? 'opacity-0' : 'opacity-100'}`} />
+          <div className={`menu-bar w-6 h-0.5 bg-slate-700 transition-transform duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
         </button>
 
         {/* Desktop Navigation */}
@@ -114,8 +128,9 @@ const Header: React.FC = () => {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-semibold transition-colors ${
-                isActive(link.href) ? 'text-brand-orange' : 'text-slate-700 hover:text-brand-orange'
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              className={`nav-link text-sm font-semibold transition-colors ${
+                isActive(link.href) ? 'text-brand-orange-contrast' : 'text-slate-700 hover:text-brand-orange-contrast'
               }`}
             >
               {link.label}
@@ -123,7 +138,7 @@ const Header: React.FC = () => {
           ))}
           <button
             onClick={handleBewertenClick}
-            className="bg-brand-orange text-white px-6 py-3 sm:py-2.5 rounded-full text-sm font-bold hover:brightness-105 transition-all shadow-lg active:scale-95 min-h-[44px] sm:min-h-0 flex items-center justify-center"
+            className="bg-brand-orange text-brand-dark px-6 py-3 sm:py-2.5 rounded-full text-sm font-bold hover:brightness-105 transition-all shadow-lg active:scale-95 min-h-[44px] sm:min-h-0 flex items-center justify-center"
           >
             Auto verkaufen
           </button>
@@ -143,8 +158,9 @@ const Header: React.FC = () => {
               key={link.href}
               href={link.href}
               onClick={() => setIsMenuOpen(false)}
+              aria-current={isActive(link.href) ? 'page' : undefined}
               className={`text-left font-semibold text-base border-b border-slate-200 pb-2 ${
-                isActive(link.href) ? 'text-brand-orange' : 'text-slate-700'
+                isActive(link.href) ? 'text-brand-orange-contrast' : 'text-slate-700'
               }`}
             >
               {link.label}

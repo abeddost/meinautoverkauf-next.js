@@ -329,7 +329,7 @@ const RatgeberGuidePage: React.FC<Props> = ({
                 <p className="text-slate-600 font-medium leading-relaxed">
                   Verwandter Fokus:
                   {' '}
-                  <Link href={getGuidePath(intentBoundaryGuide.slug)} className="text-brand-orange font-bold hover:underline">
+                  <Link href={getGuidePath(intentBoundaryGuide.slug)} className="text-brand-orange-contrast font-bold hover:underline">
                     {intentBoundary.otherLabel}
                   </Link>
                   . So bleiben Informations- und Conversion-Intent klar getrennt und Sie landen schneller auf der passenden Seite.

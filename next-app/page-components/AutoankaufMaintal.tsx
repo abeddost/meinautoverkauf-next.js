@@ -234,14 +234,14 @@ const AutoankaufMaintalPage: React.FC<Props> = ({ onCtaClick }) => {
           <h2 className="text-xl font-black text-brand-dark mb-4">Interne Links für den nächsten Schritt</h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">
             Nutzen Sie direkt die{' '}
-            <Link href="/auto-bewerten" className="text-brand-orange font-bold hover:underline">
+            <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">
               kostenlose Online-Bewertung
             </Link>{' '}
             und erhalten Sie eine erste Preisorientierung für Ihr Fahrzeug in Maintal.
           </p>
           <p className="text-slate-600 font-medium leading-relaxed">
             Für den regionalen Vergleich im östlichen Rhein-Main-Korridor finden Sie auf unserer{' '}
-            <Link href="/autoankauf-hanau" className="text-brand-orange font-bold hover:underline">
+            <Link href="/autoankauf-hanau" className="text-brand-orange-contrast font-bold hover:underline">
               Seite Autoankauf Hanau
             </Link>{' '}
             zusätzliche Informationen zu Ablauf und Marktumfeld.

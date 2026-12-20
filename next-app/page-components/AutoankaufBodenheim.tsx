@@ -59,7 +59,7 @@ const AutoankaufBodenheimPage: React.FC<Props> = ({ onCtaClick }) => {
               href={GOOGLE_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brand-orange font-bold hover:underline"
+              className="text-brand-orange-contrast font-bold hover:underline"
             >
               Google
             </a>{' '}
@@ -187,14 +187,14 @@ const AutoankaufBodenheimPage: React.FC<Props> = ({ onCtaClick }) => {
           <h2 className="text-xl font-black text-brand-dark mb-4">Interne Links für den nächsten Schritt</h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">
             Starten Sie mit der{' '}
-            <Link href="/auto-bewerten" className="text-brand-orange font-bold hover:underline">
+            <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">
               kostenlosen Online-Bewertung
             </Link>{' '}
             und erhalten Sie eine erste Preisorientierung.
           </p>
           <p className="text-slate-600 font-medium leading-relaxed">
             Für Fahrzeuge aus dem nahen Mainz lohnt sich zusätzlich der Blick auf unsere{' '}
-            <Link href="/autoankauf-mainz" className="text-brand-orange font-bold hover:underline">
+            <Link href="/autoankauf-mainz" className="text-brand-orange-contrast font-bold hover:underline">
               Seite Autoankauf Mainz
             </Link>{' '}
             mit ergänzenden Hinweisen zur Region.

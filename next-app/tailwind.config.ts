@@ -15,6 +15,9 @@ const config: Config = {
         'brand-orange': '#ff7a1a',
         'brand-orange-contrast': '#b53e00',
       },
+      fontFamily: {
+        sans: ['var(--font-switzer)', 'ui-sans-serif', 'system-ui', 'Helvetica Neue', 'Arial', 'sans-serif'],
+      },
       animation: {
         'in': 'fadeIn 0.3s ease-in-out',
       },

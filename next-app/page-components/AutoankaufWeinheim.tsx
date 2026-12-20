@@ -234,14 +234,14 @@ const AutoankaufWeinheimPage: React.FC<Props> = ({ onCtaClick }) => {
           <h2 className="text-xl font-black text-brand-dark mb-4">Interne Links für den nächsten Schritt</h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">
             Nutzen Sie die{' '}
-            <Link href="/auto-bewerten" className="text-brand-orange font-bold hover:underline">
+            <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">
               kostenlose Online-Bewertung
             </Link>{' '}
             und erhalten Sie schnell eine erste Preisorientierung für Ihr Fahrzeug.
           </p>
           <p className="text-slate-600 font-medium leading-relaxed">
             Für die direkte regionale Einordnung finden Sie auf unserer{' '}
-            <Link href="/autoankauf-mannheim" className="text-brand-orange font-bold hover:underline">
+            <Link href="/autoankauf-mannheim" className="text-brand-orange-contrast font-bold hover:underline">
               Seite Autoankauf Mannheim
             </Link>{' '}
             zusätzliche Informationen zu Ablauf und Marktumfeld.

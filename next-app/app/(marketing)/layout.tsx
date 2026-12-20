@@ -7,6 +7,12 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
   return (
     <>
     <div className="bg-gray-50 flex flex-col min-h-screen selection:bg-brand-orange selection:text-white">
+      <a
+        href="#inhalt"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-brand-dark focus:shadow-lg"
+      >
+        Zum Inhalt springen
+      </a>
       <ScrollToContent />
       {/* dot-grid background matching Vite App.tsx */}
       <div
@@ -18,7 +24,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         }}
       />
       <Header />
-      <main className="flex-1 relative z-10 pb-20 md:pb-0">{children}</main>
+      <main id="inhalt" className="flex-1 relative z-10 pb-20 md:pb-0">{children}</main>
       <Footer showBrandLinks />
       <ConsentManager />
     </div>

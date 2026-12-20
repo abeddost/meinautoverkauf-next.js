@@ -232,14 +232,14 @@ const AutoankaufStuttgartPage: React.FC<Props> = ({ onCtaClick }) => {
           <h2 className="text-xl font-black text-brand-dark mb-4">Interne Links für den nächsten Schritt</h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">
             Starten Sie mit der{' '}
-            <Link href="/auto-bewerten" className="text-brand-orange font-bold hover:underline">
+            <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">
               kostenlosen Online-Bewertung
             </Link>{' '}
             und erhalten Sie schnell eine belastbare Preisorientierung.
           </p>
           <p className="text-slate-600 font-medium leading-relaxed">
             Für den regionalen Vergleich im Südwesten finden Sie auf unserer{' '}
-            <Link href="/autoankauf-heidelberg" className="text-brand-orange font-bold hover:underline">
+            <Link href="/autoankauf-heidelberg" className="text-brand-orange-contrast font-bold hover:underline">
               Seite Autoankauf Heidelberg
             </Link>{' '}
             weitere Informationen zum Verkaufsablauf.

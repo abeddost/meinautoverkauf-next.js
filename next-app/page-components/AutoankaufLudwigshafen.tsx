@@ -211,11 +211,11 @@ const AutoankaufLudwigshafenPage: React.FC<Props> = ({ onCtaClick }) => {
           <h2 className="text-xl font-black text-brand-dark mb-4">Autoankauf Ludwigshafen mit kurzen Wegen</h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">
             Wenn Sie den Verkaufsprozess sofort starten möchten, können Sie direkt mit der{' '}
-            <Link href="/auto-bewerten" className="text-brand-orange font-bold hover:underline">
+            <Link href="/auto-bewerten" className="text-brand-orange-contrast font-bold hover:underline">
               kostenlosen Fahrzeugbewertung
             </Link>{' '}
             beginnen. Für Eigentümer im Rhein-Neckar-Raum ist außerdem unser{' '}
-            <Link href="/autoankauf-mannheim" className="text-brand-orange font-bold hover:underline">
+            <Link href="/autoankauf-mannheim" className="text-brand-orange-contrast font-bold hover:underline">
               Autoankauf Mannheim
             </Link>{' '}
             relevant, wenn Sie häufig zwischen beiden Städten pendeln.
