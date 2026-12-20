@@ -1,0 +1,417 @@
+.astra-home {
+  --space: clamp(60px, 6vw, 94px);
+}
+.astra-home .editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: 8%;
+  align-items: center;
+  padding-block: var(--space);
+}
+.astra-home .text-link svg,
+.astra-home .astra-button svg {
+  flex: none;
+}
+
+/* The road runs the full height of the list. Only the introduction sticks. */
+.drive {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 3%;
+  align-items: start;
+}
+.drive-intro {
+  position: sticky;
+  top: calc(var(--header) + 10vh);
+  padding-block: var(--space);
+}
+.drive-intro p {
+  max-width: 325px;
+}
+.drive-stages {
+  position: relative;
+  padding-left: 35%;
+}
+.drive-road {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 32%;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 7%, black 93%, transparent);
+}
+.drive-car {
+  display: block;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 15%;
+  aspect-ratio: 90/178;
+  background: url('/home/coupe.svg') center/contain no-repeat;
+  filter: drop-shadow(2px 3px 2px #0009);
+  will-change: transform;
+}
+.drive-stages ol {
+  padding-block: var(--space);
+}
+.drive-stages li {
+  padding: 0 0 clamp(40px, 4.3vw, 72px) 57px;
+}
+.drive-stages li:last-child {
+  padding-bottom: 0;
+}
+.drive-stages li > span {
+  position: absolute;
+  margin-left: -57px;
+  margin-top: -3px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  aspect-ratio: 1;
+  background: #f0f1f3;
+  color: #505968;
+  font-weight: 650;
+  border-radius: 50%;
+}
+.drive-stages [data-reached] > span {
+  background: var(--accent);
+  color: var(--ink);
+}
+.drive h3,
+.home-trust dt {
+  font-size: clamp(20px, 1.75vw, 26px);
+  font-weight: 625;
+  line-height: 1.23;
+  letter-spacing: -.032em;
+}
+.astra-home section.drive .drive-stages p {
+  margin-top: 10px;
+}
+.home-why,
+.home-trust {
+  background: var(--warm);
+}
+.astra-home .home-why .astra-wrap {
+  padding-block: calc(var(--space) * .78);
+}
+.astra-home .home-why h2 {
+  overflow-wrap: anywhere;
+}
+.astra-home section.home-why .astra-wrap p {
+  margin-top: 0;
+  text-wrap: pretty;
+}
+.home-why .text-link {
+  margin-top: 12px;
+}
+
+/* Interactive side elevation */
+.value-guide {
+  background: var(--ink);
+  color: #fff;
+}
+.astra-home section.value-guide .astra-wrap p {
+  color: #dce1ea;
+}
+.astra-home .value-guide .editorial-split {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  column-gap: 5%;
+  row-gap: 28px;
+}
+.value-model {
+  grid-area: 1 / 2 / span 2;
+  position: relative;
+  background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+  background-size: 40px 40px;
+  padding-block: 36px;
+}
+.vehicle-art {
+  width: 100%;
+  display: block;
+}
+.value-model button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.value-model span,
+#value-factors button span {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  aspect-ratio: 1;
+  font-weight: 650;
+  font-size: 15px;
+  background: white;
+  color: var(--ink);
+}
+.value-model span {
+  box-shadow: 0 1px 5px #0f172a66, 0 0 0 6px #ffffff38;
+}
+.value-model [aria-pressed=true] span,
+.value-model button:hover span {
+  background: var(--accent);
+  box-shadow: 0 1px 5px #0f172a66, 0 0 0 7px #ff7a1a48;
+}
+.value-guide button:focus-visible,
+.value-guide a:focus-visible {
+  outline-color: var(--accent);
+}
+#value-factors > div {
+  border-top: 1px solid #ffffff38;
+}
+#value-factors button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  letter-spacing: -.02em;
+  font-weight: 555;
+  width: 100%;
+  padding: 15px 0;
+  font-size: clamp(18px, 1.4vw, 21px);
+}
+#value-factors button span {
+  background: #293448;
+  color: white;
+  flex: none;
+}
+#value-factors button[aria-expanded=true] span {
+  background: var(--accent);
+  color: var(--ink);
+}
+#value-factors button::after {
+  content: '+';
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 22px;
+}
+#value-factors button[aria-expanded=true]::after {
+  content: '−';
+}
+.astra-home section.value-guide #value-factors p {
+  margin: -2px 0 20px 45px;
+  font-size: 16px;
+}
+.value-guide .text-link:hover,
+.value-guide .text-link svg,
+#value-factors button:hover {
+  color: var(--accent);
+}
+.home-damage .vehicle-art {
+  grid-area: 1 / 1;
+}
+.astra-home .home-damage {
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+}
+.home-trust dl > div {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  gap: 4%;
+  padding-block: 23px;
+  border-bottom: 1px solid #d6d5d1;
+}
+.home-trust dl > div:first-child {
+  border-top: 1px solid #d6d5d1;
+}
+.home-trust dt {
+  font-size: clamp(18px, 1.45vw, 21px);
+}
+.home-trust dd {
+  color: var(--muted);
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+
+/* Pins share the projection used by the local Natural Earth outline. */
+.city-section > div:first-child {
+  align-self: end;
+}
+.city-section p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.city-map {
+  position: relative;
+  width: min(94%, 424px);
+  margin: auto;
+  aspect-ratio: 4/5;
+  grid-area: 1 / 2 / span 2;
+  background: url('/home/germany.svg') center/contain no-repeat;
+}
+.city-map button {
+  position: absolute;
+  transform: translate(-20px, -50%);
+  min-height: 44px;
+  padding-left: 33px;
+  font-weight: 570;
+  font-size: 15px;
+}
+.city-map button::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 8px);
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  background: var(--ink);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #0f172a38;
+}
+.city-map button span {
+  display: block;
+  padding: 4px 10px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px #0f172a19;
+}
+.city-map button[aria-pressed=true]::before,
+.city-map button:hover::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 6px #ff7a1a44;
+}
+.city-map button[aria-pressed=true] span,
+.city-map button:hover span {
+  background: var(--ink);
+  color: #fff;
+}
+.city-picker {
+  align-self: start;
+  display: grid;
+  justify-items: start;
+  margin-top: 30px;
+}
+.city-picker label {
+  font-size: 15px;
+  font-weight: 590;
+}
+.city-picker select,
+.city-picker .astra-button {
+  width: min(100%, 390px);
+}
+.city-picker select {
+  min-height: 54px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #b5bdc9;
+  margin: 8px 0 12px;
+}
+.city-picker .text-link {
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drive-stages li > span,
+  .value-model span {
+    transition: background-color .22s, box-shadow .22s;
+  }
+}
+@media (max-width: 1080px) {
+  .drive-stages li {
+    padding-left: 46px;
+  }
+  .drive-stages li > span {
+    width: 32px;
+    margin-left: -46px;
+  }
+  .home-trust dl > div {
+    display: block;
+  }
+  .home-trust dd {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 860px) {
+  .astra-home {
+    --space: 46px;
+  }
+  .astra-home .editorial-split,
+  .astra-home .value-guide .editorial-split,
+  .astra-home .home-damage {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+  }
+  .drive {
+    display: block;
+  }
+  .drive-intro {
+    position: static;
+    padding-bottom: 0;
+  }
+  .drive-intro p {
+    max-width: none;
+  }
+  .drive-intro .text-link {
+    margin-top: 8px;
+  }
+  .drive-stages {
+    padding-left: min(29%, 170px);
+  }
+  .drive-road {
+    width: min(33%, 182px);
+    left: -4%;
+  }
+  .drive-stages ol {
+    padding-block: 34px 54px;
+  }
+  .value-model,
+  .city-map,
+  .home-damage .vehicle-art {
+    grid-area: auto;
+  }
+  .value-model {
+    padding-block: 10px;
+  }
+  .home-damage .vehicle-art {
+    width: min(100%, 520px);
+    justify-self: center;
+  }
+  .city-map {
+    width: min(100%, 335px);
+  }
+  .city-picker {
+    margin: 0;
+  }
+  .city-picker .astra-button,
+  .city-picker select {
+    width: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .drive-road {
+    width: 42%;
+    left: -9%;
+  }
+  .drive-trees {
+    display: none;
+  }
+  .drive-stages {
+    padding-left: 29%;
+  }
+  .drive-stages li {
+    padding-left: 0;
+    padding-bottom: 36px;
+  }
+  .drive-stages li > span {
+    position: static;
+    margin: 0 0 10px;
+    width: 29px;
+    font-size: 15px;
+  }
+  .drive-stages li:last-child {
+    padding-bottom: 10px;
+  }
+  .city-map button {
+    font-size: 13px;
+  }
+  .city-map button span {
+    max-width: 152px;
+  }
+  .astra-home .home-why h2 {
+    font-size: clamp(23px, 7.3vw, 32px);
+  }
+}

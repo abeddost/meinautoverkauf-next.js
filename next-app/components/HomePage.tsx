@@ -3,25 +3,10 @@ import RouteHero from './RouteHero';
 import FAQSection from './FAQSection';
 import ComparisonMobile from './home/ComparisonMobile';
 import { Arrow } from './Arrow';
-
-const steps = [
-  [
-    'Online bewerten',
-    'Geben Sie Marke, Modell, Kilometerstand und Zustand an. Sie erhalten kostenlos eine unverbindliche Preisspanne.',
-  ],
-  [
-    'Termin zur Prüfung buchen',
-    'Wählen Sie online den Standort und den Termin für die Fahrzeugprüfung. Im Rhein-Main-Gebiet ist nach Absprache auch eine Abholung möglich.',
-  ],
-  [
-    'Angebot vor Ort prüfen',
-    'Wir prüfen Ihr Fahrzeug gemeinsam mit Ihnen und nennen Ihnen den verbindlichen Kaufpreis. Sie entscheiden, ob Sie verkaufen.',
-  ],
-  [
-    'Kaufvertrag und Auszahlung',
-    'Wenn Sie das Angebot annehmen, erhalten Sie eine Kopie des Kaufvertrags und Ihr Geld per Überweisung oder bar. Wir melden Ihr Auto kostenlos ab.',
-  ],
-];
+import ScrollJourney from './home/ScrollJourney';
+import ValuationGuide from './home/ValuationGuide';
+import VehicleArt from './home/VehicleArt';
+import CityMap from './home/CityMap';
 
 /* Honest comparison. Every claim in the Meinautoverkauf column is taken from the existing site copy. */
 const COMPARISON_COLUMNS = ['Privat inserieren', 'Händler vor Ort', 'Meinautoverkauf.de'] as const;
@@ -73,21 +58,15 @@ export default function HomePage() {
         subheadline="Autoankauf in Deutschland – Wir kaufen Ihr Auto zum fairen Preis"
         accent="home"
       />
-      <section id="evaluate" className="astra-wrap home-process">
-        <div>
-          <h2>So läuft der Verkauf ab</h2>
-          <p>Sie entscheiden erst nach der Prüfung vor Ort, ob Sie Ihr Auto verkaufen.</p>
-          <Link className="text-link" href="/auto-verkaufen">
-            Mehr zum Verkauf <Arrow />
-          </Link>
-        </div>
-        <div>
-          {steps.map(([title, description], index) => (
-            <details key={title} name="verkaufsablauf" open={index === 0}>
-              <summary>{title}</summary>
-              <p>{description}</p>
-            </details>
-          ))}
+      <ScrollJourney />
+
+      <section id="warum" className="home-why">
+        <div className="astra-wrap editorial-split">
+          <h2>Warum Meinautoverkauf.de?</h2>
+          <div>
+            <p>Sie sparen sich das Inserat, die Anrufe und die Probefahrten mit fremden Interessenten. Wir kaufen Ihr Auto direkt und kümmern uns um die Abmeldung.</p>
+            <Link className="text-link" href="/auto-verkaufen">Mehr zum Verkauf <Arrow /></Link>
+          </div>
         </div>
       </section>
 
@@ -152,31 +131,45 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <section className="home-more">
-        <div className="astra-wrap">
-          <div id="ki">
-            <h2>Was bestimmt den Wert?</h2>
-            <p>
-              Unsere KI vergleicht Ihre Angaben mit aktuellen Marktdaten. Ausstattung, Laufleistung und Zustand
-              beeinflussen die Preisspanne.
-            </p>
-            <Link href="/auto-bewerten" className="text-link">
-              So entsteht die Bewertung <Arrow />
-            </Link>
+      <ValuationGuide>
+        <VehicleArt />
+      </ValuationGuide>
+
+      <section className="astra-wrap editorial-split home-damage" id="motorschaden">
+        <div>
+          <h2>Was ist Ihr Auto mit Motorschaden noch wert?</h2>
+          <p>Auch wenn der Motor streikt, können Karosserie, Getriebe und andere Teile noch wertvoll sein. Für ältere Modelle kommt auch ein Verkauf für den Export infrage.</p>
+          <p>Wir kaufen Unfallwagen, Autos ohne TÜV und nicht fahrbereite Fahrzeuge. Beschreiben Sie den Defekt im Formular und ergänzen Sie nach Möglichkeit Fotos.</p>
+          <Link className="text-link" href="/defektes-auto-verkaufen">Defektes Auto verkaufen <Arrow /></Link>
+        </div>
+        <VehicleArt service />
+      </section>
+
+      <section className="home-trust" id="transparenz">
+        <div className="astra-wrap editorial-split">
+          <div>
+            <h2>Vom Angebot bis zur Abmeldung</h2>
+            <p>Die Online-Bewertung dient Ihrer Orientierung. Vor Ort prüfen wir das Auto gemeinsam, erklären Ihnen den Kaufpreis und beantworten Ihre Fragen. Erst dann entscheiden Sie.</p>
+            <Link className="text-link" href="/ratgeber/unterlagen-autoverkauf-checkliste">Welche Unterlagen brauche ich? <Arrow /></Link>
           </div>
-          <div id="motorschaden">
-            <h2>Auch mit Schäden?</h2>
-            <p>
-              Wir kaufen auch Autos mit Motorschaden, Unfallwagen und Fahrzeuge ohne TÜV. Beschreiben Sie bekannte
-              Mängel im Formular und ergänzen Sie bei Bedarf Fotos.
-            </p>
-            <Link href="/defektes-auto-verkaufen" className="text-link">
-              Defektes Auto verkaufen <Arrow />
-            </Link>
-          </div>
+          <dl id="versprechen">
+            <div>
+              <dt>Kaufvertrag</dt>
+              <dd>Wir halten den vereinbarten Preis und den Zustand des Autos schriftlich fest. Sie erhalten eine Kopie für Ihre Unterlagen.</dd>
+            </div>
+            <div>
+              <dt>Auszahlung</dt>
+              <dd>Sie erhalten den Kaufpreis per Banküberweisung oder in bar.</dd>
+            </div>
+            <div>
+              <dt>Abmeldung</dt>
+              <dd>Wir melden Ihr Fahrzeug kostenlos bei der Zulassungsstelle ab. Den Behördengang können Sie sich sparen.</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
+      <CityMap />
       <FAQSection />
       <section id="zufriedenheit" className="astra-wrap home-final">
         <div>

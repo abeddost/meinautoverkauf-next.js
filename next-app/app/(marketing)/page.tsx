@@ -1,3 +1,4 @@
+import '../homepage.css';
 import type { Metadata } from 'next';
 import HomePageContent from '@/components/HomePage';
 import { HOME_FAQS } from '@/lib/faqContent';

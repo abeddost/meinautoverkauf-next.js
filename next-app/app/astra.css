@@ -752,55 +752,6 @@ html:has(.vehicle-picker[open]) {
   line-height: 1.5;
   color: var(--muted);
 }
-.home-process,
-.home-final,
-.home-more .astra-wrap {
-  display: grid;
-  grid-template-columns: 44% 1fr;
-  gap: 5%;
-  padding-block: clamp(56px, 4.5vw, 80px);
-}
-.home-process > div:first-child p {
-  max-width: 405px;
-}
-.home-process details {
-  border-bottom: 1px solid var(--rule);
-  padding-block: 24px;
-}
-.home-process details:first-child {
-  padding-top: 0;
-}
-.home-process summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  cursor: pointer;
-  font-size: clamp(18px, 1.5vw, 21px);
-  font-weight: 575;
-  letter-spacing: -0.026em;
-  list-style: none;
-}
-.home-process summary::-webkit-details-marker {
-  display: none;
-}
-.home-process summary::after {
-  content: '';
-  width: 17px;
-  height: 17px;
-  flex: none;
-  transition: transform 0.2s;
-  background:
-    linear-gradient(var(--ink), var(--ink)) center/1.6px 100% no-repeat,
-    linear-gradient(var(--ink), var(--ink)) center/100% 1.6px no-repeat;
-}
-.home-process details[open] summary::after {
-  transform: rotate(45deg);
-}
-.home-process details p {
-  max-width: 490px;
-  padding-right: 24px;
-}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -814,29 +765,13 @@ html:has(.vehicle-picker[open]) {
   color: #b53e00;
 }
 .home-compare {
-  border-top: 1px solid var(--rule);
   padding-block: clamp(50px, 6vw, 88px);
 }
 .home-compare > p {
   max-width: 700px;
 }
-.home-more {
-  background: var(--ink);
-  color: white;
-}
-.astra-home .home-more .astra-wrap p {
-  color: #dce1ea;
-}
-.home-more .text-link svg,
-.home-more .text-link:hover {
-  color: var(--accent);
-}
-.home-more .astra-wrap,
 .home-final {
-  grid-template-columns: 1fr 1fr;
-  gap: 8%;
-}
-.home-final {
+  padding-block: clamp(56px, 4.5vw, 80px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -865,13 +800,6 @@ html:has(.vehicle-picker[open]) {
   padding-block: 12px;
 }
 @media (max-width: 860px) {
-  .home-process,
-  .home-more .astra-wrap,
-  .home-final {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .home-process,
   .home-final {
     padding-block: 42px;
   }

@@ -1,0 +1,166 @@
+<header id="start"><div class="wrap bar">
+  <a class="logo" href="#start"><img alt="Meinautoverkauf.de" src="@logo"></a>
+  <nav id="links"><a href="#ablauf">So funktioniert’s</a><a href="#region">Standorte</a><a href="#ratgeber">Ratgeber</a><a href="#faq">Häufige Fragen</a></nav>
+  <a class="phone" aria-label="0178 2415897 anrufen" href="tel:+491782415897"><i data-symbol="phone"></i><span>0178 2415897</span></a>
+  <button id="menu" aria-label="Menü" aria-expanded="false" aria-controls="links"><i data-symbol="menu"></i></button>
+</div></header>
+<main>
+<section class="courtyardHero"><div class="wrap">
+  <div class="pitch"><h1>Auto verkaufen<br>ohne Inserat.</h1>
+  <p>Kostenlose Bewertung vom Autohaus HF in Bodenheim.</p></div>
+  <img alt="" class="photo courtyard" src="@hero">
+  <form class="quote" id="quote"></form>
+</div></section>
+
+<section id="ablauf" class="journey wrap">
+  <h2>So läuft der Verkauf ab</h2>
+  <div class="journey-body">
+    <div class="stage">
+      <div class="frames">
+        <figure class="frame current">
+          <img alt="Fahrzeugbewertung auf einem Smartphone" src="@art/valuation">
+          <svg class="layer" viewBox="0 0 500 375" aria-hidden="true">
+            <g transform="translate(234 253.5) rotate(8)">
+              <path class="sliderTrack" d="M-52 0H52" stroke="#fd7317" stroke-width="8"/>
+              <circle cx="25" r="8" fill="#fff1d9" stroke="none"/><path d="M16 0H34" stroke="#fd7317" stroke-width="8"/><circle class="thumb" r="13" fill="#0f172a" stroke="#fff" stroke-width="3"/>
+            </g>
+          </svg>
+        </figure>
+        <figure class="frame">
+          <img alt="Eine Anzeige mit einem orange markierten Preisbereich" src="@art/price">
+          <svg class="layer" viewBox="0 0 500 375" aria-hidden="true">
+            <g class="needle">
+              <path d="M240 209 247 53 254 209Z" fill="#ff7614" stroke="#16223b" stroke-width="2"/>
+              <circle cx="247" cy="183" r="14" fill="#142137" stroke="#fff" stroke-width="2"/>
+              <circle cx="247" cy="183" r="5" fill="#f17421" stroke="none"/>
+            </g>
+          </svg>
+        </figure>
+        <figure class="frame">
+          <img alt="Kalender zur Terminwahl" src="@art/calendar">
+          <svg class="layer" viewBox="0 0 500 375" aria-hidden="true">
+            <path class="write mark" pathLength="1" d="M276 148l12 12 27-38" stroke="#11233a" stroke-width="7"/>
+          </svg>
+        </figure>
+        <figure class="frame inspection">
+          <img alt="Einblick in die Fahrzeugprüfung" src="@art/check">
+          <button type="button" class="target" style="left:29%;top:48%" aria-label="Motor prüfen"></button>
+          <button type="button" class="target" style="left:59%;top:78%" aria-label="Reifen prüfen"></button>
+          <button type="button" class="target" style="left:79%;top:42%" aria-label="Karosserie prüfen"></button>
+        </figure>
+        <figure class="frame">
+          <img alt="Kaufvertrag mit Füller und Fahrzeugschlüssel" src="@art/sign">
+          <svg class="layer" viewBox="0 0 500 375" aria-hidden="true">
+            <path class="write autograph" pathLength="1" d="M150 322C180 284 205 303 169 313S189 274 210 277Q210 289 178 329L218 286Q200 331 219 313T236 303Q218 324 254 307" stroke="#11233a" stroke-width="2.4"/>
+          </svg>
+        </figure>
+      </div>
+      <div class="stage-controls">
+        <button id="previous" aria-label="Vorheriger Schritt" data-symbol="back"></button>
+        <button id="scene-action"></button>
+        <button id="forward" aria-label="Nächster Schritt" data-symbol="arrow"></button>
+      </div>
+      <div id="scene-info" role="status"></div>
+    </div>
+    <div class="route">
+      <svg id="road" aria-hidden="true">
+        <path class="shoulder"/><path class="tarmac"/><path class="dashes"/><path class="travelled"/>
+      </svg>
+      <svg class="vehicle" aria-hidden="true" viewBox="0 0 44 82">
+        <g fill="#ff791c" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round">
+          <path fill="#142237" d="M5 10H39V24H5ZM5 56H39V70H5Z"/>
+          <path d="M7 43 1 47V51L7 50M37 43 43 47V51L37 50"/>
+          <rect x="6" y="2" width="32" height="77" rx="10"/>
+          <path d="M10 14 34 14 32 25H12ZM12 41H32L35 53Q22 50 9 53Z" fill="#1e3750"/>
+          <path d="M9 22V42L12 39V27ZM35 22V42L32 39V27Z" fill="#142237" stroke-width="1"/>
+          <path d="M10 70h7v4h-6ZM34 70h-7v4h6Z" fill="#fff5d9" stroke-width="1"/>
+          <path d="M10 6h6M28 6h6M18 76h8"/>
+          <path d="M10 57v9M34 57v9M15 28h14" stroke="#ffca86" stroke-width="2"/>
+        </g>
+      </svg>
+      <ol>
+        <li><button>Fahrzeugdaten eingeben</button><p>Wählen Sie Marke und Modell. Halten Sie das Jahr der Erstzulassung und den Kilometerstand bereit.</p></li>
+        <li><button>Preisspanne sehen</button><p>Ihre Angaben zu Ausstattung und Zustand helfen uns bei der Einschätzung. Sie erhalten kostenlos eine unverbindliche Preisspanne.</p></li>
+        <li><button>Termin zur Prüfung wählen</button><p>Wählen Sie Bodenheim, Rüsselsheim oder Wiesbaden. Im Rhein-Main-Gebiet holen wir das Auto nach Absprache auch ab.</p></li>
+        <li><button>Verbindlichen Preis erfahren</button><p>Wir prüfen Ihr Auto vor Ort. Der Preis kann unter der Online-Schätzung liegen. Erst jetzt entscheiden Sie, ob Sie verkaufen.</p></li>
+        <li><button>Vertrag und Auszahlung</button><p>Sie unterschreiben den Kaufvertrag und erhalten Ihr Geld bar oder per Überweisung. Wir melden Ihr Auto kostenlos ab.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="region" id="region">
+  <div class="wrap"><h2>Hier in Rhein-Main<br>sind wir zu Hause.</h2>
+  <p>Wir prüfen Ihr Auto in Bodenheim, Rüsselsheim oder Wiesbaden. Nach Absprache holen wir es im Rhein-Main-Gebiet auch bei Ihnen ab.</p>
+  <a class="arrow" href="tel:+491782415897">Abholung besprechen <i data-symbol="arrow"></i></a></div>
+  <div class="vista">
+    <img alt="Illustration von Frankfurt und den Weinbergen am Rhein" src="@art/region">
+    <svg class="sky" viewBox="0 0 720 240" aria-hidden="true"></svg>
+    <button class="daylight" aria-pressed="false" aria-label="Abendstimmung einschalten"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+  </div>
+</section>
+<section id="ratgeber" class="library wrap">
+  <h2>Ratgeber zum Autoverkauf</h2>
+  <a class="arrow" href="https://www.meinautoverkauf.de/ratgeber">Alle Artikel <i data-symbol="arrow"></i></a>
+  <article>
+    <div class="play wash">
+      <img data-img="wash" alt="Handwäsche eines orangefarbenen Golf" src="@art/wash">
+      <canvas width="1000" height="500" aria-hidden="true"></canvas>
+      <button>Schaum auftragen</button>
+    </div>
+    <a href="https://www.meinautoverkauf.de/ratgeber/auto-fuer-verkauf-vorbereiten"><h3>Wie viel Vorbereitung lohnt sich? <i data-symbol="up"></i></h3></a>
+    <p>Von der Wäsche bis zur kleinen Reparatur. Was Sie vor dem Verkauf selbst erledigen können.</p>
+  </article>
+  <article>
+    <div class="play drive">
+      <img data-img="drive" alt="Blick aus einem Oldtimer auf die Landstraße am Rhein" src="@art/drive">
+      <canvas width="1000" height="500" aria-hidden="true"></canvas>
+      <button aria-pressed="false">Regen einschalten</button>
+    </div>
+    <a href="https://www.meinautoverkauf.de/ratgeber/wann-auto-verkaufen"><h3>Wann ist es Zeit zu verkaufen? <i data-symbol="up"></i></h3></a>
+    <p>Wie Kilometerstand, anstehende Wartungen und die Jahreszeit den Verkaufspreis beeinflussen.</p>
+  </article>
+</section>
+<section id="faq" class="answers wrap">
+  <div class="questions">
+   <h2>Häufige Fragen</h2>
+   <details><summary>Ist die Online-Bewertung verbindlich? <i data-symbol="plus"></i></summary><p>Nein. Die Preisspanne dient zur Orientierung. Nach der Prüfung vor Ort nennen wir den verbindlichen Preis.</p></details>
+   <details id="packing"><summary>Was muss ich zum Termin mitbringen? <i data-symbol="plus"></i></summary>
+    <fieldset><legend>Ihre Checkliste</legend>
+     <label><input type="checkbox">Fahrzeugschein und Fahrzeugbrief</label>
+     <label><input type="checkbox">Personalausweis</label>
+     <label><input type="checkbox">Alle Fahrzeugschlüssel</label>
+     <label><input type="checkbox">Serviceheft und TÜV-Berichte, falls vorhanden</label>
+     <progress value="0" max="4" aria-label="Unterlagen bereitgelegt"></progress>
+    </fieldset>
+   </details>
+   <details><summary>Kaufen Sie auch Autos mit Schäden? <i data-symbol="plus"></i></summary><p>Ja, auch Unfallwagen und Fahrzeuge mit Motorschaden kommen infrage. Geben Sie bekannte Schäden bei der Bewertung an.</p></details>
+   <details><summary>Wie bekomme ich mein Geld? <i data-symbol="plus"></i></summary><p>Nach Vertragsabschluss zahlen wir bar oder per Banküberweisung.</p></details>
+   <details><summary>Wer meldet mein Auto ab? <i data-symbol="plus"></i></summary><p>Das übernehmen wir nach dem Kauf kostenlos für Sie.</p></details>
+  </div>
+  <div class="owner">
+    <div><h2>Lieber direkt sprechen?</h2>
+    <p>Idris Sarwari · Inhaber des Autohauses HF</p>
+    <a class="number" href="tel:+491782415897">0178 2415897 <i data-symbol="up"></i></a></div>
+    <button type="button" class="key-action" aria-controls="packing">
+      <img data-img="key" src="@art/key" alt="Übergabe des Autoschlüssels">
+      <span>Checkliste zur Übergabe <i data-symbol="arrow"></i></span>
+    </button>
+  </div>
+</section>
+<section class="final"><div class="wrap">
+  <h2>Was ist Ihr Auto wert?</h2>
+  <button class="action launch">Kostenlos bewerten <i data-symbol="arrow"></i></button>
+</div></section>
+</main>
+<footer class="wrap summary">
+  <div class="directory">
+    <div><a class="logo" href="#start"><img src="@logo" alt="Meinautoverkauf.de"></a>
+      <address>Autohaus HF<br>Am Kümmerling 41a<br>55294 Bodenheim</address>
+    </div>
+    <div><h4>Autoverkauf</h4><a href="#quote">Auto bewerten</a><a href="#ablauf">Auto verkaufen</a><a href="#faq">Häufige Fragen</a><a href="#ratgeber">Ratgeber</a></div>
+    <div><h4>Autoankauf vor Ort</h4><a href="https://www.meinautoverkauf.de/autoankauf-frankfurt">Frankfurt</a><a href="https://www.meinautoverkauf.de/autoankauf-mainz">Mainz</a><a href="https://www.meinautoverkauf.de/autoankauf-wiesbaden">Wiesbaden</a><a href="https://www.meinautoverkauf.de/standorte">Alle Städte <i data-symbol="arrow"></i></a></div>
+    <div><h4>Marken</h4><a href="https://www.meinautoverkauf.de/audi-verkaufen">Audi</a><a href="https://www.meinautoverkauf.de/bmw-verkaufen">BMW</a><a href="https://www.meinautoverkauf.de/mercedes-verkaufen">Mercedes-Benz</a><a href="https://www.meinautoverkauf.de/vw-verkaufen">Volkswagen</a></div>
+    <div><h4>Kontakt</h4><a href="tel:+491782415897">0178 2415897</a><a href="mailto:info@meinautoverkauf.de">info@meinautoverkauf.de</a></div>
+  </div>
+  <div class="imprint"><span>© 2026 Autohaus HF</span><a href="https://www.meinautoverkauf.de/impressum">Impressum</a><a href="https://www.meinautoverkauf.de/datenschutz">Datenschutz</a></div>
+</footer>
